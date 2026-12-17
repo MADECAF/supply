@@ -11,6 +11,84 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+
+  // Polite screen-reader announcements for changes that have no visible toast
+  const liveRegion = document.createElement('div');
+  liveRegion.className = 'sr-only';
+  liveRegion.setAttribute('role', 'status');
+  liveRegion.setAttribute('aria-live', 'polite');
+  document.body.appendChild(liveRegion);
+  const announce = (message) => {
+    liveRegion.textContent = '';
+    window.setTimeout(() => { liveRegion.textContent = message; }, 50);
+  };
+
+  // =========================================================================
+  // 0. ACCESSIBLE DIALOGS (modals + cart drawer)
+  // Closed dialogs are `inert` so their controls cannot receive focus.
+  // =========================================================================
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const openDialogs = [];
+
+  const getFocusable = (container) => Array.from(container.querySelectorAll(FOCUSABLE))
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+
+  const openDialog = (dialog, opener = document.activeElement) => {
+    if (!dialog || openDialogs.some(d => d.el === dialog)) return;
+    dialog.removeAttribute('inert');
+    dialog.setAttribute('aria-hidden', 'false');
+    dialog.classList.add('active');
+    openDialogs.push({ el: dialog, opener });
+    document.body.style.overflow = 'hidden';
+    window.setTimeout(() => {
+      const target = dialog.querySelector('[data-autofocus]') || getFocusable(dialog)[0] || dialog;
+      target.focus({ preventScroll: true });
+    }, 60);
+  };
+
+  const closeDialog = (dialog, { restoreFocus = true } = {}) => {
+    const idx = openDialogs.findIndex(d => d.el === dialog);
+    if (idx === -1) return;
+    const [{ opener }] = openDialogs.splice(idx, 1);
+    dialog.classList.remove('active');
+    dialog.setAttribute('aria-hidden', 'true');
+    dialog.setAttribute('inert', '');
+    if (openDialogs.length === 0) document.body.style.overflow = '';
+    if (restoreFocus && opener && typeof opener.focus === 'function' && document.contains(opener)) {
+      opener.focus({ preventScroll: true });
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    const top = openDialogs[openDialogs.length - 1];
+    if (!top) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeDialog(top.el);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = getFocusable(top.el);
+      if (items.length === 0) { e.preventDefault(); return; }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !top.el.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !top.el.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }, true);
+
   // =========================================================================
   // 1. DATA & STATE MANAGEMENT
   // =========================================================================
@@ -91,7 +169,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span>&#10003;</span> <span>${message}</span>`;
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '\u2713';
+    const text = document.createElement('span');
+    text.textContent = message;
+    toast.append(icon, text);
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
@@ -115,25 +198,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartSubtotalEl = document.getElementById('cartSubtotal');
   const cartTotalEl = document.getElementById('cartTotal');
 
-  const openCart = () => {
-    cartSlideover.classList.add('active');
+  const openCart = (opener = openCartBtn) => {
+    if (!cartSlideover) return;
+    openDialog(cartSlideover, opener);
     cartBackdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (openCartBtn) openCartBtn.setAttribute('aria-expanded', 'true');
   };
 
-  const closeCart = () => {
-    cartSlideover.classList.remove('active');
+  const closeCart = (options) => {
+    if (!cartSlideover) return;
+    closeDialog(cartSlideover, options);
     cartBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
+    if (openCartBtn) openCartBtn.setAttribute('aria-expanded', 'false');
   };
 
-  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
-  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
-  if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
-  if (btnContinueShopping) btnContinueShopping.addEventListener('click', closeCart);
+  // Keep backdrop/button state in sync when Escape closes the drawer
+  if (cartSlideover) {
+    new MutationObserver(() => {
+      if (!cartSlideover.classList.contains('active')) {
+        cartBackdrop.classList.remove('active');
+        if (openCartBtn) openCartBtn.setAttribute('aria-expanded', 'false');
+      }
+    }).observe(cartSlideover, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  if (openCartBtn) openCartBtn.addEventListener('click', () => openCart(openCartBtn));
+  if (closeCartBtn) closeCartBtn.addEventListener('click', () => closeCart());
+  if (cartBackdrop) cartBackdrop.addEventListener('click', () => closeCart());
+  if (btnContinueShopping) btnContinueShopping.addEventListener('click', () => closeCart());
   if (btnContactFromCart) {
     btnContactFromCart.addEventListener('click', () => {
-      closeCart();
+      closeCart({ restoreFocus: false });
     });
   }
 
@@ -147,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cart.length === 0) {
       cartItemsList.innerHTML = `
         <div class="cart-empty-state">
-          <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -157,25 +252,29 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
     } else {
-      cartItemsList.innerHTML = cart.map((item, idx) => `
+      cartItemsList.innerHTML = cart.map((item, idx) => {
+        const name = escapeHtml(item.name);
+        const label = `${name}, ${escapeHtml(item.formatLabel)}`;
+        return `
         <div class="cart-item-card" data-index="${idx}">
           <div class="cart-item-top">
             <div>
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-format">${item.formatLabel}, Unit: RM ${item.price.toFixed(2)}</div>
+              <div class="cart-item-name">${name}</div>
+              <div class="cart-item-format">${escapeHtml(item.formatLabel)}, Unit: RM ${Number(item.price).toFixed(2)}</div>
             </div>
-            <button class="cart-item-remove" data-action="remove" data-index="${idx}" aria-label="Remove item">Remove</button>
+            <button type="button" class="cart-item-remove" data-action="remove" data-index="${idx}" aria-label="Remove ${label}">Remove</button>
           </div>
           <div class="cart-item-bottom">
-            <div class="qty-controls">
-              <button class="qty-btn" data-action="decrease" data-index="${idx}" aria-label="Decrease quantity">-</button>
+            <div class="qty-controls" role="group" aria-label="Quantity of ${label}">
+              <button type="button" class="qty-btn" data-action="decrease" data-index="${idx}" aria-label="Decrease quantity">-</button>
               <span class="qty-val">${item.quantity}</span>
-              <button class="qty-btn" data-action="increase" data-index="${idx}" aria-label="Increase quantity">+</button>
+              <button type="button" class="qty-btn" data-action="increase" data-index="${idx}" aria-label="Increase quantity">+</button>
             </div>
             <div class="cart-item-price">RM ${(item.price * item.quantity).toFixed(2)}</div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // Calculate totals
@@ -195,22 +294,34 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!target) return;
       const action = target.getAttribute('data-action');
       const index = parseInt(target.getAttribute('data-index'), 10);
+      const item = cart[index];
+      if (!item) return;
 
       if (action === 'increase') {
-        cart[index].quantity += 1;
+        item.quantity += 1;
         renderCart();
+        announce(`${item.name}: quantity ${item.quantity}`);
       } else if (action === 'decrease') {
-        if (cart[index].quantity > 1) {
-          cart[index].quantity -= 1;
+        if (item.quantity > 1) {
+          item.quantity -= 1;
+          renderCart();
+          announce(`${item.name}: quantity ${item.quantity}`);
         } else {
           cart.splice(index, 1);
+          renderCart();
+          announce(`${item.name} removed from cart`);
         }
-        renderCart();
       } else if (action === 'remove') {
         cart.splice(index, 1);
         renderCart();
         showToast('Item removed from cart');
       }
+
+      // Re-rendering replaces the buttons: keep keyboard focus inside the drawer
+      const sameControl = cartItemsList.querySelector(`[data-action="${action}"][data-index="${index}"]`)
+        || cartItemsList.querySelector('[data-action="remove"]')
+        || closeCartBtn;
+      if (sameControl) sameControl.focus();
     });
   }
 
@@ -242,37 +353,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderCart();
-    openCart();
+    openCart(document.activeElement);
     showToast(`Added ${product.name} (${formatKey}) to cart`);
   };
 
   // =========================================================================
   // 4. PRODUCT CATALOGUE CONTROLLERS (Tabs, Format Selector, Add to Cart)
   // =========================================================================
-  const productGrid = document.getElementById('productGrid');
   const catTabBtns = document.querySelectorAll('.cat-tab-btn');
+  const catalogueStatus = document.getElementById('catalogueStatus');
 
-  // Filter tabs
+  // Filter buttons (toggle buttons, announced via a live region)
   catTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       catTabBtns.forEach(b => {
         b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
+      btn.setAttribute('aria-pressed', 'true');
 
       const filter = btn.getAttribute('data-filter');
       const cards = document.querySelectorAll('.product-card');
+      let visible = 0;
 
       cards.forEach(card => {
         const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+        const show = filter === 'all' || cat === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
       });
+
+      if (catalogueStatus) {
+        catalogueStatus.textContent = `Showing ${visible} ${visible === 1 ? 'coffee' : 'coffees'}: ${btn.textContent.replace(/\s+/g, ' ').trim()}`;
+      }
     });
   });
 
@@ -286,8 +400,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     optButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        optButtons.forEach(b => b.classList.remove('active'));
+        optButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
 
         const format = btn.getAttribute('data-format');
         const product = PRODUCTS_DATA[productId];
@@ -347,7 +465,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const chapterBtns = document.querySelectorAll('.chapter-btn');
 
   let ctx = canvas ? canvas.getContext('2d') : null;
-  let isPlaying = true;
+  // Users who prefer reduced motion start on a still frame and can press Play
+  let isPlaying = !reduceMotion;
+  let cinemaVisible = true;
+  let lastAnnouncedSecond = -1;
+  let lastSceneTag = '';
   let currentTime = 0; // 0 to 40 seconds
   const DURATION = 40.0;
   let lastTimestamp = 0;
@@ -649,25 +771,33 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.restore();
   };
 
-  // Cinema loop
+  // Cinema loop (skips work while off-screen or in a background tab)
+  let needsRedraw = true;
   const updateCinema = (timestamp) => {
     if (!lastTimestamp) lastTimestamp = timestamp;
-    const dt = (timestamp - lastTimestamp) / 1000;
+    const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
     lastTimestamp = timestamp;
 
-    if (isPlaying) {
-      currentTime += dt;
-      if (currentTime >= DURATION) {
-        currentTime = 0; // Seamless loop
+    if (cinemaVisible && !document.hidden) {
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= DURATION) {
+          currentTime = 0; // Seamless loop
+        }
+        updateHud();
       }
-      updateHud();
-    }
 
-    drawScene(currentTime);
+      // With reduced motion, a paused reel is a still frame
+      if (isPlaying || !reduceMotion || needsRedraw) {
+        drawScene(currentTime);
+        needsRedraw = false;
+      }
+    }
     animationFrameId = requestAnimationFrame(updateCinema);
   };
 
   const updateHud = () => {
+    needsRedraw = true;
     // Progress fill & handle
     const pct = (currentTime / DURATION) * 100;
     if (progressBarFill) progressBarFill.style.width = `${pct}%`;
@@ -678,38 +808,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const formatted = `00:${secs < 10 ? '0' : ''}${secs} / 00:40`;
     if (hudTimer) hudTimer.textContent = formatted;
 
+    if (progressBarContainer && secs !== lastAnnouncedSecond) {
+      lastAnnouncedSecond = secs;
+      progressBarContainer.setAttribute('aria-valuenow', String(secs));
+      progressBarContainer.setAttribute('aria-valuetext', `${secs} of 40 seconds`);
+    }
+
     // Scene tag & ambient glow
     const scene = getSceneForTime(currentTime);
-    if (hudSceneTag) hudSceneTag.innerHTML = scene.tag;
-    if (cinemaGlow) cinemaGlow.style.background = `radial-gradient(circle, ${scene.glow} 0%, rgba(27, 33, 26, 0.2) 50%, transparent 70%)`;
+    if (scene.tag !== lastSceneTag) {
+      lastSceneTag = scene.tag;
+      if (hudSceneTag) hudSceneTag.textContent = scene.tag;
+      if (cinemaGlow) cinemaGlow.style.background = `radial-gradient(circle, ${scene.glow} 0%, rgba(27, 33, 26, 0.2) 50%, transparent 70%)`;
 
-    // Active Chapter button
-    chapterBtns.forEach(btn => {
-      const seek = parseFloat(btn.getAttribute('data-seek'));
-      if (currentTime >= seek && currentTime < seek + 10) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-      } else {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-selected', 'false');
-      }
-    });
+      // Active Chapter button
+      chapterBtns.forEach(btn => {
+        const seek = parseFloat(btn.getAttribute('data-seek'));
+        const isActive = currentTime >= seek && currentTime < seek + 10;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+  };
+
+  const syncPlayUI = () => {
+    const playIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-play') : null;
+    const pauseIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-pause') : null;
+    if (playIcon) playIcon.style.display = isPlaying ? 'none' : 'block';
+    if (pauseIcon) pauseIcon.style.display = isPlaying ? 'block' : 'none';
+    if (canvasPlayCenter) canvasPlayCenter.style.display = isPlaying ? 'none' : 'flex';
+    if (hudPlayToggle) hudPlayToggle.setAttribute('aria-label', isPlaying ? 'Pause origin reel' : 'Play origin reel');
   };
 
   const togglePlay = () => {
+    const centerHadFocus = document.activeElement === canvasPlayCenter;
     isPlaying = !isPlaying;
-    const playIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-play') : null;
-    const pauseIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-pause') : null;
-
-    if (isPlaying) {
-      if (playIcon) playIcon.style.display = 'none';
-      if (pauseIcon) pauseIcon.style.display = 'block';
-      if (canvasPlayCenter) canvasPlayCenter.style.display = 'none';
-    } else {
-      if (playIcon) playIcon.style.display = 'block';
-      if (pauseIcon) pauseIcon.style.display = 'none';
-      if (canvasPlayCenter) canvasPlayCenter.style.display = 'flex';
-    }
+    syncPlayUI();
+    // The centre button disappears while playing; keep focus on a visible control
+    if (centerHadFocus && isPlaying && hudPlayToggle) hudPlayToggle.focus();
   };
 
   if (hudPlayToggle) hudPlayToggle.addEventListener('click', togglePlay);
@@ -725,13 +861,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scrubbing via progress bar
+  // Scrubbing via the timeline slider (pointer + keyboard)
   if (progressBarContainer) {
     progressBarContainer.addEventListener('click', (e) => {
       const rect = progressBarContainer.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
       const pct = Math.max(0, Math.min(1, clickX / rect.width));
       currentTime = pct * DURATION;
+      updateHud();
+    });
+
+    progressBarContainer.addEventListener('keydown', (e) => {
+      const steps = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+      let next = null;
+      if (e.key in steps) next = currentTime + steps[e.key];
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = DURATION - 0.01;
+      if (next === null) return;
+      e.preventDefault();
+      currentTime = Math.max(0, Math.min(DURATION - 0.01, next));
       updateHud();
     });
   }
@@ -750,12 +898,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Start Cinema loop
   if (canvas) {
-    // Initial UI state
-    const playIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-play') : null;
-    const pauseIcon = hudPlayToggle ? hudPlayToggle.querySelector('.icon-pause') : null;
-    if (playIcon) playIcon.style.display = 'none';
-    if (pauseIcon) pauseIcon.style.display = 'block';
-    if (canvasPlayCenter) canvasPlayCenter.style.display = 'none';
+    syncPlayUI();
+    updateHud();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        cinemaVisible = entries[0].isIntersecting;
+      }).observe(canvas);
+    }
     animationFrameId = requestAnimationFrame(updateCinema);
   }
 
@@ -795,10 +944,6 @@ document.addEventListener('DOMContentLoaded', () => {
     customFlavourNotes.forEach(note => selected.push(note));
     return selected;
   };
-
-  const escapeHtml = (str) => str.replace(/[&<>"']/g, ch => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
-  ));
 
   const renderFlavourSelectionUI = () => {
     const selected = getSelectedFlavours();
@@ -890,6 +1035,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnDoneFlavours.addEventListener('click', () => {
         addCustomNoteFromInput();
         closeFlavourDropdown();
+          flavourDropdownTrigger.focus();
       });
     }
 
@@ -907,6 +1053,8 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
         renderFlavourSelectionUI();
+        const nextChip = flavourSelectedTags.querySelector('.flavour-tag-remove');
+        (nextChip || flavourDropdownTrigger).focus();
       });
     }
 
@@ -917,7 +1065,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeFlavourDropdown();
+      if (e.key === 'Escape' && flavourDropdown.classList.contains('open')) {
+        const hadFocusInside = flavourDropdown.contains(document.activeElement);
+        closeFlavourDropdown();
+        if (hadFocusInside) flavourDropdownTrigger.focus();
+      }
     });
 
     renderFlavourSelectionUI();
@@ -1017,7 +1169,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (matchResult) {
         matchResult.style.display = 'block';
-        matchResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        matchResult.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
+        matchResult.focus({ preventScroll: true });
       }
 
       if (matchmakerPrefillNotice) {
@@ -1031,6 +1184,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnCloseBrief && matchResult) {
     btnCloseBrief.addEventListener('click', () => {
       matchResult.style.display = 'none';
+      const submitBtn = document.getElementById('btnCalculateMatch');
+      if (submitBtn) submitBtn.focus();
     });
   }
 
@@ -1054,8 +1209,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const headerEl = document.getElementById('mainHeader');
       const headerOffset = headerEl ? headerEl.offsetHeight : 65;
       const topPos = Math.ceil(contactSection.getBoundingClientRect().top + window.scrollY - headerOffset);
-      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
-      if (nameInput) setTimeout(() => nameInput.focus(), 450);
+      window.scrollTo({ top: Math.max(0, topPos), behavior: scrollBehavior });
+      if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
     }
 
     showToast('Custom Sourcing Brief added to the Contact form.');
@@ -1092,7 +1247,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
       const total = subtotal;
 
-      const itemsSummary = cart.map(i => `- ${i.quantity}x ${i.name} (${i.formatLabel}): RM ${(i.price * i.quantity).toFixed(2)}`).join('<br>');
+      const itemsSummary = cart.map(i => `- ${i.quantity}x ${escapeHtml(i.name)} (${escapeHtml(i.formatLabel)}): RM ${(i.price * i.quantity).toFixed(2)}`).join('<br>');
 
       checkoutRecapBox.innerHTML = `
         <div style="font-weight:700; color:var(--c-botanical); margin-bottom:0.4rem;">Selected Sample Pouches (${cart.reduce((a, b) => a + b.quantity, 0)} items):</div>
@@ -1102,8 +1257,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      closeCart();
-      checkoutModal.classList.add('active');
+      closeCart({ restoreFocus: false });
+      openDialog(checkoutModal, openCartBtn);
     });
   }
 
@@ -1133,7 +1288,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `_Please confirm dispatch availability and courier invoice._`
       );
 
-      checkoutModal.classList.remove('active');
+      closeDialog(checkoutModal);
       showToast('Sample request transmitted! Opening WhatsApp desk...');
 
       // Reset cart
@@ -1165,8 +1320,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const headerEl = document.getElementById('mainHeader');
       const headerOffset = headerEl ? headerEl.offsetHeight : 65;
       const topPos = Math.ceil(contactSection.getBoundingClientRect().top + window.scrollY - headerOffset);
-      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
-      if (nameInput) setTimeout(() => nameInput.focus(), 450);
+      window.scrollTo({ top: Math.max(0, topPos), behavior: scrollBehavior });
+      if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
     }
 
     showToast(`Wholesale inquiry for ${selectedCoffee} loaded into the Contact form.`);
@@ -1174,40 +1329,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
   // 9. GENERAL MODALS (Privacy, Terms, Delivery, Refund, Close triggers)
+  // Escape is handled by the dialog manager (section 0).
   // =========================================================================
   document.querySelectorAll('[data-modal]').forEach(trigger => {
     trigger.addEventListener('click', () => {
       const modalId = trigger.getAttribute('data-modal');
-      const targetModal = document.getElementById(modalId);
-      if (targetModal) targetModal.classList.add('active');
+      openDialog(document.getElementById(modalId), trigger);
     });
   });
 
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
     btn.addEventListener('click', () => {
       const overlay = btn.closest('.modal-overlay');
-      if (overlay) overlay.classList.remove('active');
+      if (overlay) closeDialog(overlay);
     });
   });
 
   document.querySelectorAll('.modal-overlay').forEach(modal => {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('active');
-      }
+      if (e.target === modal) closeDialog(modal);
     });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.active').forEach(modal => {
-        modal.classList.remove('active');
-      });
-    }
   });
 
   // =========================================================================
   // 10. SOURCING CONTACT FORM & FEEDBACK FORM CONTROLLERS
+  // Static site: the enquiry is handed over to WhatsApp, prefilled.
   // =========================================================================
   const sourcingContactForm = document.getElementById('sourcingContactForm');
   const contactFeedback = document.getElementById('contactFeedback');
@@ -1219,11 +1365,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = document.getElementById('contactName').value.trim();
       const roastery = document.getElementById('contactRoastery').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const waText = encodeURIComponent(
+        `*MADECAF ENQUIRY*\n\n*Name:* ${name}\n*Company:* ${roastery}\n*Email:* ${email}\n\n${message}`
+      );
 
       contactFeedback.className = 'form-alert success';
       contactFeedback.innerHTML = `
-        <div style="font-weight: 700; margin-bottom: 0.25rem;">Thank you, ${name} (${roastery}).</div>
-        <p style="margin: 0; line-height: 1.5;">Your enquiry has been received. We will review your message and follow up at <strong>${email}</strong>.</p>
+        <div style="font-weight: 700; margin-bottom: 0.25rem;">Thank you, ${escapeHtml(name)} (${escapeHtml(roastery)}).</div>
+        <p style="margin: 0 0 0.5rem; line-height: 1.5;">Your enquiry is ready. We will follow up at <strong>${escapeHtml(email)}</strong>.</p>
+        <p style="margin: 0; line-height: 1.5;">
+          <a href="https://wa.me/601160808293?text=${waText}" target="_blank" rel="noopener noreferrer">Send it now via WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
       `;
       contactFeedback.style.display = 'block';
 
@@ -1239,7 +1393,7 @@ document.addEventListener('DOMContentLoaded', () => {
     siteFeedbackForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const feedbackName = document.getElementById('feedbackName').value.trim();
-      const greeting = feedbackName ? `Thank you, ${feedbackName}!` : 'Thank you for your feedback!';
+      const greeting = feedbackName ? `Thank you, ${escapeHtml(feedbackName)}!` : 'Thank you for your feedback!';
 
       if (siteFeedbackAlert) {
         siteFeedbackAlert.className = 'form-alert success';
@@ -1318,8 +1472,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const openDd = Array.from(navDropdowns).find(dd => dd.contains(document.activeElement));
+        const menuWasOpen = primaryNav && primaryNav.classList.contains('active');
         closeAllDropdowns();
         closeMobileMenu();
+        if (openDd) {
+          const trig = openDd.querySelector('.nav-dropdown-trigger');
+          if (trig && document.activeElement !== trig) trig.focus();
+        } else if (menuWasOpen && mobileToggle) {
+          mobileToggle.focus();
+        }
       }
     });
   }
@@ -1483,24 +1645,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Smooth anchor scrolling with exact sticky header offset
+  // Smooth anchor scrolling with exact sticky header offset; focus follows the
+  // target so keyboard and screen-reader users continue from the new position
   const scrollToAnchorTarget = (targetEl) => {
     if (!targetEl) return;
     const headerHeight = mainHeader ? mainHeader.offsetHeight : 65;
-    const isSection = targetEl.tagName === 'SECTION';
+    const isSection = targetEl.tagName === 'SECTION' || targetEl.tagName === 'MAIN';
     const extraOffset = isSection ? 0 : 18;
     const targetTop = Math.ceil(targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset);
     window.scrollTo({
       top: Math.max(0, targetTop),
-      behavior: 'smooth'
+      behavior: scrollBehavior
     });
+
+    if (!targetEl.matches(FOCUSABLE)) {
+      if (!targetEl.hasAttribute('tabindex')) targetEl.setAttribute('tabindex', '-1');
+      targetEl.setAttribute('data-anchor-target', '');
+    }
+    targetEl.focus({ preventScroll: true });
   };
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#' || !targetId.startsWith('#')) return;
-      const targetEl = document.querySelector(targetId);
+      const targetEl = document.getElementById(targetId.slice(1));
       if (targetEl) {
         e.preventDefault();
         scrollToAnchorTarget(targetEl);
@@ -1511,10 +1680,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 11B. SUBTLE PROGRESSIVE SCROLL REVEAL FOR SECTIONS
   // =========================================================================
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealTargets = document.querySelectorAll('main > section:not(#hero):not(.about-page-banner), .reveal-story');
 
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealTargets.length > 0) {
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length > 0) {
     revealTargets.forEach(el => el.classList.add('reveal-on-scroll'));
 
     const revealObserver = new IntersectionObserver((entries, observer) => {

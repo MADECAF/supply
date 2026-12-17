@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114228">
   <title>The MADECAF Journal | MADECAF</title>
   <meta name="description"
     content="Stories, history and knowledge behind Malagasy coffee, exploring Madagascar's coffee heritage, growing regions, processing methods and coffee culture.">
@@ -17,27 +18,30 @@
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=7">
   <link rel="stylesheet" href="assets/css/journal.css?v=2">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
 </head>
 
 <body class="bg-parchment text-botanical">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <!-- Sticky Glassmorphic Navigation -->
   <header class="navbar-wrapper" id="mainHeader">
     <nav class="navbar container" aria-label="Main Navigation">
       <!-- Brand Logo -->
-      <a href="index.html" class="brand-logo" aria-label="MADECAF Home">
+      <a href="index.html" class="brand-logo">
         <div class="logo-mark" aria-hidden="true">
-          <img src="assets/images/logo-madecaf.png" alt="MADECAF Logo" class="brand-logo-img">
+          <img src="assets/images/logo-madecaf.png" alt="" class="brand-logo-img" width="31" height="40">
         </div>
         <div class="brand-text">
           <span class="brand-name">MADECAF</span>
           <span class="brand-sub">MADAGASCAR</span>
+          <span class="sr-only"> home page</span>
         </div>
       </a>
 
       <!-- Desktop & Mobile Nav Links -->
       <ul class="nav-links" id="primaryNav">
         <li class="nav-item-dropdown" id="navAboutDropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true"
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false"
             aria-controls="navAboutMenu">
             <span>About Us</span>
             <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -45,15 +49,15 @@
               <polyline points="4 6 8 10 12 6"></polyline>
             </svg>
           </button>
-          <ul class="nav-dropdown-menu" id="navAboutMenu" role="menu">
-            <li role="none"><a href="our-story.html" class="nav-dropdown-link" role="menuitem">Our Story</a></li>
-            <li role="none"><a href="why-madagascar.html" class="nav-dropdown-link" role="menuitem">Why Madagascar?</a>
+          <ul class="nav-dropdown-menu" id="navAboutMenu">
+            <li><a href="our-story.html" class="nav-dropdown-link">Our Story</a></li>
+            <li><a href="why-madagascar.html" class="nav-dropdown-link">Why Madagascar?</a>
             </li>
-            <li role="none"><a href="journal.html" class="nav-dropdown-link" role="menuitem">MADECAF Journal</a></li>
+            <li><a href="journal.html" class="nav-dropdown-link">MADECAF Journal</a></li>
           </ul>
         </li>
         <li class="nav-item-dropdown" id="navProductsDropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true"
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false"
             aria-controls="navProductsMenu">
             <span>Products &amp; Services</span>
             <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -61,11 +65,11 @@
               <polyline points="4 6 8 10 12 6"></polyline>
             </svg>
           </button>
-          <ul class="nav-dropdown-menu" id="navProductsMenu" role="menu">
-            <li role="none"><a href="index.html#catalogue" class="nav-dropdown-link" role="menuitem">Coffee Collection</a></li>
-            <li role="none"><a href="index.html#embeddedMatchmaker" class="nav-dropdown-link" role="menuitem">Coffee
+          <ul class="nav-dropdown-menu" id="navProductsMenu">
+            <li><a href="index.html#catalogue" class="nav-dropdown-link">Coffee Collection</a></li>
+            <li><a href="index.html#embeddedMatchmaker" class="nav-dropdown-link">Coffee
                 Matchmaker</a></li>
-            <li role="none"><a href="index.html#equipment" class="nav-dropdown-link" role="menuitem">Partner Equipment</a></li>
+            <li><a href="index.html#equipment" class="nav-dropdown-link">Partner Equipment</a></li>
           </ul>
         </li>
         <li><a href="index.html#model" class="nav-link">Value Chain</a></li>
@@ -75,9 +79,9 @@
       <!-- Action Group -->
       <div class="nav-actions">
         <!-- Discreet Social Media Icons (Configure TikTok & LinkedIn URLs in data-social-url when available) -->
-        <div class="nav-social-group" aria-label="Social Media">
+        <div class="nav-social-group" role="group" aria-label="Social media">
           <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link" aria-label="MADECAF on Instagram" title="Instagram">
+            class="nav-social-link" aria-label="MADECAF on Instagram (opens in a new tab)" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -110,17 +114,18 @@
         </div>
 
         <!-- Mobile Menu Toggle -->
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false"
+          aria-controls="primaryNav">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
   </header>
 
 
-  <main id="mainContent">
+  <main id="mainContent" tabindex="-1">
 
     <!-- 1. Warm Editorial Masthead / Opening Spread -->
     <section class="jnl-masthead" aria-labelledby="journalTitle">
@@ -157,7 +162,7 @@
     <section class="jnl-feature-band" aria-labelledby="storyHistoryTitle">
       <div class="jnl-wrap">
         <article class="jnl-lead-article">
-          <a href="journal-article.html" class="jnl-lead-media-link" aria-label="Read Madagascar's Coffee Story">
+          <a href="journal-article.html" class="jnl-lead-media-link" tabindex="-1">
             <figure class="jnl-figure">
               <div class="jnl-img-frame jnl-lead-frame">
                 <img src="assets/images/journal/journal-home-history.jpg"
@@ -215,7 +220,7 @@
               and what each brings to the roasting drum and cupping table.
             </p>
 
-            <div class="jnl-methods-strip" aria-label="Coffee processing methods overview">
+            <div class="jnl-methods-strip" role="group" aria-label="Coffee processing methods overview">
               <div>
                 <span class="jnl-method-name">Natural</span>
                 <span class="jnl-method-note">Whole cherries dried in the sun for depth and body.</span>
@@ -236,8 +241,7 @@
             </a>
           </div>
 
-          <a href="journal-processing.html" class="jnl-second-media jnl-second-media-link"
-            aria-label="Explore Natural, Washed and Honey processing guide">
+          <a href="journal-processing.html" class="jnl-second-media jnl-second-media-link" tabindex="-1">
             <figure class="jnl-figure">
               <div class="jnl-img-frame jnl-second-frame">
                 <img src="assets/images/journal/journal-home-processing.jpg"
@@ -269,28 +273,62 @@
 
   </main>
 
-  <!-- Apple Inspired Footer -->
+  <!-- Site Footer -->
   <footer class="footer-apple">
     <div class="container">
 
-      <!-- Footer Brand Header -->
-      <div class="footer-brand-header"
-        style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="MADECAF Logo" class="footer-logo-img">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
         </div>
         <div>
-          <span class="footer-brand-name">MADECAF</span>
-          <p class="footer-tagline" style="margin-bottom: 0;">"Discover Madagascar, One bean at a time"</p>
+          <p class="footer-brand-name">MADECAF</p>
+          <p class="footer-tagline">"Discover Madagascar, One bean at a time"</p>
         </div>
       </div>
 
-      <!-- Minimalist Footer Columns: BUSINESS POLICIES & FEEDBACK only -->
-      <div class="footer-grid footer-grid-simplified">
+      <div class="footer-grid footer-grid-extended">
 
-        <!-- Column 1: BUSINESS POLICIES -->
+        <nav class="footer-col" aria-labelledby="footerExploreHeading">
+          <h2 class="footer-heading" id="footerExploreHeading">EXPLORE</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#catalogue">Coffee Collection</a></li>
+            <li><a href="index.html#embeddedMatchmaker">Coffee Matchmaker</a></li>
+            <li><a href="index.html#model">Value Chain</a></li>
+            <li><a href="index.html#equipment">Partner Equipment</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="footerAboutHeading">
+          <h2 class="footer-heading" id="footerAboutHeading">ABOUT MADECAF</h2>
+          <ul class="footer-links">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="why-madagascar.html">Why Madagascar?</a></li>
+            <li><a href="journal.html">MADECAF Journal</a></li>
+            <li><a href="journal-processing.html">Coffee Processing Guide</a></li>
+          </ul>
+        </nav>
+
         <div class="footer-col">
-          <h4 class="footer-heading">BUSINESS POLICIES</h4>
+          <h2 class="footer-heading">CONTACT</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="https://wa.me/601160808293" target="_blank" rel="noopener noreferrer">
+                WhatsApp: +60 11 6080 8293<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer">
+                Instagram: @madecafmadagascar<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li><a href="index.html#contact">Enquiry form</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">BUSINESS POLICIES</h2>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-modal="modalPrivacy">Privacy Policy</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modalTerms">Terms &amp; Conditions</button>
@@ -303,9 +341,8 @@
           </ul>
         </div>
 
-        <!-- Column 2: FEEDBACK -->
         <div class="footer-col">
-          <h4 class="footer-heading">FEEDBACK</h4>
+          <h2 class="footer-heading">FEEDBACK</h2>
           <ul class="footer-links">
             <li>
               <button type="button" class="footer-feedback-btn" id="btnOpenFeedback" data-modal="modalFeedback">
@@ -318,23 +355,24 @@
 
       </div>
 
-      <!-- Bottom Disclaimer & Copyright -->
       <div class="footer-bottom">
         <p class="copyright-text">
           &copy; 2026 MADECAF. All rights reserved. Academic project: green coffee sourcing between Madagascar
           and Malaysia.
         </p>
+        <a href="#mainContent" class="footer-back-top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
+    </div>
   </footer>
 
 
   <!-- Modal: Share Your Feedback -->
   <div class="modal-overlay" id="modalFeedback" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-compact">
       <div class="modal-header">
         <h3 class="modal-title" id="feedbackModalTitle">Share Your Feedback</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -371,11 +409,11 @@
 
   <!-- Legal Modal 1: Privacy Policy -->
   <div class="modal-overlay" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="privacyTitle">Privacy Policy &amp; Client Data Protection</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Information Collected</h4>
@@ -409,11 +447,11 @@
 
   <!-- Legal Modal 2: Terms & Conditions -->
   <div class="modal-overlay" id="modalTerms" role="dialog" aria-modal="true" aria-labelledby="termsTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="termsTitle">Terms &amp; Conditions (B2B Green Coffee Sourcing)</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Scope &amp; Nature of Service</h4>
@@ -446,11 +484,11 @@
 
   <!-- Legal Modal 3: Delivery Policy -->
   <div class="modal-overlay" id="modalDelivery" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="deliveryTitle">Delivery Policy &amp; Shipping Guidelines</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Sample &amp; Pilot Order Delivery (1 kg &amp; 5 kg)</h4>
@@ -483,11 +521,11 @@
 
   <!-- Legal Modal 4: Refund & Cancellation Policy -->
   <div class="modal-overlay" id="modalRefund" role="dialog" aria-modal="true" aria-labelledby="refundTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="refundTitle">Refund &amp; Cancellation Policy</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Order Cancellation Prior to Dispatch</h4>
@@ -519,11 +557,11 @@
 
   <!-- Legal Modal 5: AI Use & Disclosure -->
   <div class="modal-overlay" id="modalAiDisclosure" role="dialog" aria-modal="true" aria-labelledby="aiDisclosureTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-compact modal-ai-policy">
       <div class="modal-header">
         <h3 class="modal-title" id="aiDisclosureTitle">AI Use &amp; Disclosure</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <p>
@@ -549,10 +587,10 @@
   </div>
 
   <!-- Toast Notification System -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=3"></script>
 
 </body>
 

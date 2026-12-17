@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114228">
   <title>MADECAF | Discover Madagascar, One bean at a time | Fine Robusta Green Coffee B2B Sourcing</title>
   <meta name="description"
     content="Explore Malagasy Robusta green coffee for Malaysian coffee businesses. Sample-First B2B sourcing platform connecting Madagascar origin directly to specialty roasters in Malaysia.">
@@ -31,9 +32,11 @@
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
 </head>
 
 <body class="bg-parchment text-botanical">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
 
   <!-- Announcement Banner -->
   <aside class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
@@ -54,20 +57,21 @@
   <header class="navbar-wrapper" id="mainHeader">
     <nav class="navbar container" aria-label="Main Navigation">
       <!-- Brand Logo -->
-      <a href="#" class="brand-logo" aria-label="MADECAF Home">
+      <a href="#" class="brand-logo">
         <div class="logo-mark" aria-hidden="true">
-          <img src="assets/images/logo-madecaf.png" alt="MADECAF Logo" class="brand-logo-img">
+          <img src="assets/images/logo-madecaf.png" alt="" class="brand-logo-img" width="31" height="40">
         </div>
         <div class="brand-text">
           <span class="brand-name">MADECAF</span>
           <span class="brand-sub">MADAGASCAR</span>
+          <span class="sr-only"> home page</span>
         </div>
       </a>
 
       <!-- Desktop & Mobile Nav Links -->
       <ul class="nav-links" id="primaryNav">
         <li class="nav-item-dropdown" id="navAboutDropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true"
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false"
             aria-controls="navAboutMenu">
             <span>About Us</span>
             <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -75,15 +79,15 @@
               <polyline points="4 6 8 10 12 6"></polyline>
             </svg>
           </button>
-          <ul class="nav-dropdown-menu" id="navAboutMenu" role="menu">
-            <li role="none"><a href="our-story.html" class="nav-dropdown-link" role="menuitem">Our Story</a></li>
-            <li role="none"><a href="why-madagascar.html" class="nav-dropdown-link" role="menuitem">Why Madagascar?</a>
+          <ul class="nav-dropdown-menu" id="navAboutMenu">
+            <li><a href="our-story.html" class="nav-dropdown-link">Our Story</a></li>
+            <li><a href="why-madagascar.html" class="nav-dropdown-link">Why Madagascar?</a>
             </li>
-            <li role="none"><a href="journal.html" class="nav-dropdown-link" role="menuitem">MADECAF Journal</a></li>
+            <li><a href="journal.html" class="nav-dropdown-link">MADECAF Journal</a></li>
           </ul>
         </li>
         <li class="nav-item-dropdown" id="navProductsDropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true"
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false"
             aria-controls="navProductsMenu">
             <span>Products &amp; Services</span>
             <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -91,11 +95,11 @@
               <polyline points="4 6 8 10 12 6"></polyline>
             </svg>
           </button>
-          <ul class="nav-dropdown-menu" id="navProductsMenu" role="menu">
-            <li role="none"><a href="#catalogue" class="nav-dropdown-link" role="menuitem">Coffee Collection</a></li>
-            <li role="none"><a href="#embeddedMatchmaker" class="nav-dropdown-link" role="menuitem">Coffee
+          <ul class="nav-dropdown-menu" id="navProductsMenu">
+            <li><a href="#catalogue" class="nav-dropdown-link">Coffee Collection</a></li>
+            <li><a href="#embeddedMatchmaker" class="nav-dropdown-link">Coffee
                 Matchmaker</a></li>
-            <li role="none"><a href="#equipment" class="nav-dropdown-link" role="menuitem">Partner Equipment</a></li>
+            <li><a href="#equipment" class="nav-dropdown-link">Partner Equipment</a></li>
           </ul>
         </li>
         <li><a href="#model" class="nav-link">Value Chain</a></li>
@@ -105,9 +109,9 @@
       <!-- Action Group -->
       <div class="nav-actions">
         <!-- Discreet Social Media Icons (Configure TikTok & LinkedIn URLs in data-social-url when available) -->
-        <div class="nav-social-group" aria-label="Social Media">
+        <div class="nav-social-group" role="group" aria-label="Social media">
           <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link" aria-label="MADECAF on Instagram" title="Instagram">
+            class="nav-social-link" aria-label="MADECAF on Instagram (opens in a new tab)" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -142,7 +146,7 @@
         <!-- WhatsApp Direct Pill -->
         <a href="https://wa.me/601160808293?text=Hello%20MADECAF%2C%20I%20am%20a%20Malaysian%20coffee%20roaster%20interested%20in%20sampling%20Madagascar%20green%20coffee."
           target="_blank" rel="noopener noreferrer" class="nav-wa-pill" id="navWaBtn"
-          aria-label="Contact MADECAF on WhatsApp">
+          aria-label="WhatsApp MADECAF: +60 11 6080 8293 (opens in a new tab)">
           <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.05 7.42C8.88 7.42 8.6 7.49 8.36 7.74C8.13 8 7.48 8.61 7.48 9.85C7.48 11.09 8.38 12.29 8.51 12.46C8.64 12.63 10.28 15.15 12.79 16.23C14.88 17.13 15.3 16.95 15.75 16.91C16.2 16.87 17.2 16.32 17.41 15.74C17.62 15.16 17.62 14.67 17.56 14.56C17.5 14.45 17.34 14.39 17.09 14.26C16.84 14.14 15.62 13.54 15.39 13.46C15.16 13.37 15 13.33 14.83 13.58C14.66 13.83 14.19 14.39 14.04 14.56C13.89 14.72 13.75 14.74 13.5 14.62C13.25 14.49 12.44 14.23 11.48 13.38C10.74 12.71 10.23 11.89 10.09 11.64C9.94 11.39 10.07 11.26 10.2 11.13C10.31 11.02 10.45 10.84 10.57 10.7C10.7 10.55 10.74 10.45 10.82 10.28C10.9 10.12 10.86 9.97 10.8 9.85C10.74 9.72 10.25 8.52 10.04 8.03C9.84 7.55 9.64 7.62 9.49 7.61C9.35 7.61 9.2 7.42 9.05 7.42Z" />
@@ -151,7 +155,8 @@
         </a>
 
         <!-- Cart Capsule Trigger -->
-        <button class="cart-pill-btn" id="openCartBtn" aria-label="Open Shopping Cart Drawer">
+        <button type="button" class="cart-pill-btn" id="openCartBtn" aria-controls="cartSlideover"
+          aria-expanded="false">
           <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -160,19 +165,21 @@
           </svg>
           <span class="cart-btn-label">My Cart</span>
           <span class="cart-counter" id="cartCounter">0</span>
+          <span class="sr-only"> items</span>
         </button>
 
         <!-- Mobile Menu Toggle -->
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false"
+          aria-controls="primaryNav">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
   </header>
 
-  <main id="mainContent">
+  <main id="mainContent" tabindex="-1">
 
     <!-- Hero Section (Full-Bleed Colorful Madagascar Harvest Photography & Progressive Botanical Veil) -->
     <section class="hero-section hero-editorial-forest" id="hero">
@@ -180,7 +187,7 @@
       <div class="hero-integrated-media" aria-hidden="true">
         <img src="assets/images/hero-madagascar-harvest.jpg"
           alt="Ripe red and orange coffee cherries, green Robusta beans, dried beans and coffee leaves from Madagascar"
-          class="hero-img-integrated">
+          class="hero-img-integrated" fetchpriority="high">
       </div>
 
       <div class="container hero-container">
@@ -234,7 +241,7 @@
                 <source src="assets/video/madecaf-promo.mp4" type="video/mp4">
               </video>
             -->
-            <canvas id="cinemaCanvas" width="1280" height="620"
+            <canvas id="cinemaCanvas" width="1280" height="620" role="img"
               aria-label="Animated story reel of Malagasy coffee origin, harvesting, sorting and cupping"></canvas>
 
             <!-- Center Play Overlay (Shown Only When Paused) -->
@@ -251,7 +258,9 @@
                 <span class="hud-timer" id="hudTimer">00:00 / 00:40</span>
               </div>
 
-              <div class="hud-progress-bar" id="progressBarContainer" role="progressbar" aria-label="Video timeline">
+              <div class="hud-progress-bar" id="progressBarContainer" role="slider" tabindex="0"
+                aria-label="Reel timeline" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"
+                aria-valuetext="0 of 40 seconds">
                 <div class="hud-progress-fill" id="progressBarFill">
                   <span class="hud-progress-handle" id="progressHandle"></span>
                 </div>
@@ -259,7 +268,7 @@
 
               <div class="hud-bottom-row">
                 <div class="hud-left-controls">
-                  <button type="button" class="hud-btn" id="hudPlayToggle" aria-label="Play or pause origin reel">
+                  <button type="button" class="hud-btn" id="hudPlayToggle" aria-label="Pause origin reel">
                     <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4"></polygon>
                     </svg>
@@ -269,14 +278,14 @@
                     </svg>
                   </button>
 
-                  <div class="hud-chapters" role="tablist" aria-label="Reel Chapters">
-                    <button type="button" class="chapter-btn active" data-seek="0" role="tab" aria-selected="true">01
+                  <div class="hud-chapters" role="group" aria-label="Reel chapters">
+                    <button type="button" class="chapter-btn active" data-seek="0" aria-pressed="true">01
                       Origin</button>
-                    <button type="button" class="chapter-btn" data-seek="10" role="tab" aria-selected="false">02
+                    <button type="button" class="chapter-btn" data-seek="10" aria-pressed="false">02
                       Harvest</button>
-                    <button type="button" class="chapter-btn" data-seek="20" role="tab" aria-selected="false">03
+                    <button type="button" class="chapter-btn" data-seek="20" aria-pressed="false">03
                       Roasting</button>
-                    <button type="button" class="chapter-btn" data-seek="30" role="tab" aria-selected="false">04
+                    <button type="button" class="chapter-btn" data-seek="30" aria-pressed="false">04
                       Cupping</button>
                   </div>
                 </div>
@@ -308,15 +317,23 @@
           </p>
 
           <!-- Tab Filter -->
-          <div class="catalogue-tabs" role="tablist" aria-label="Coffee Filter Tabs">
-            <button class="cat-tab-btn active" data-filter="all" role="tab" aria-selected="true">All Coffees</button>
-            <button class="cat-tab-btn" data-filter="natural" role="tab" aria-selected="false">Natural (Dry
-              Process)</button>
-            <button class="cat-tab-btn" data-filter="washed" role="tab" aria-selected="false">Washed (Wet
-              Process)</button>
-            <button class="cat-tab-btn" data-filter="honey" role="tab" aria-selected="false">Honey Process</button>
+          <div class="catalogue-tabs" role="group" aria-label="Filter coffees by process">
+            <button type="button" class="cat-tab-btn active" data-filter="all" aria-pressed="true">
+              <span class="cat-tab-name">All coffees</span> <span class="cat-tab-sub">Full collection</span>
+            </button>
+            <button type="button" class="cat-tab-btn" data-filter="natural" aria-pressed="false">
+              <span class="cat-tab-name">Natural</span> <span class="cat-tab-sub">Dry process</span>
+            </button>
+            <button type="button" class="cat-tab-btn" data-filter="washed" aria-pressed="false">
+              <span class="cat-tab-name">Washed</span> <span class="cat-tab-sub">Wet process</span>
+            </button>
+            <button type="button" class="cat-tab-btn" data-filter="honey" aria-pressed="false">
+              <span class="cat-tab-name">Honey</span> <span class="cat-tab-sub">Dried with mucilage</span>
+            </button>
           </div>
         </div>
+
+        <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite"></p>
 
         <!-- Product Grid: 3 Coffee Cards -->
         <div class="product-grid" id="productGrid">
@@ -327,7 +344,7 @@
 
             <div class="product-visual">
               <img src="assets/images/product-natural-robusta.png"
-                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo">
+                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
             </div>
 
             <div class="product-body">
@@ -340,17 +357,17 @@
 
               <!-- Format Selector -->
               <div class="format-selector" data-base-price="80.00" data-base-name="Highland Robusta">
-                <label class="format-label">Select Sourcing Format:</label>
-                <div class="format-options">
-                  <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+                <span class="format-label" id="formatLabelP1">Select Sourcing Format:</span>
+                <div class="format-options" role="group" aria-labelledby="formatLabelP1">
+                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
                     <span class="opt-name">1 kg Sample</span>
                     <span class="opt-price">RM 80.00</span>
                   </button>
-                  <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
                     <span class="opt-name">5 kg Pilot</span>
                     <span class="opt-price">RM 212.50</span>
                   </button>
-                  <button type="button" class="format-opt format-wholesale" data-format="60kg"
+                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
                     data-label="Wholesale (min. 60 kg)">
                     <span class="opt-name">Wholesale</span>
                     <span class="opt-price">Min. 60 kg</span>
@@ -360,13 +377,14 @@
 
               <!-- Card Action Row -->
               <div class="product-action-row">
-                <div class="price-display">
+                <div class="price-display" aria-live="polite">
                   <span class="price-currency">RM</span>
                   <span class="price-amount" data-current-price="80.00">80.00</span>
                   <span class="price-unit">/ 1 kg sample</span>
                 </div>
-                <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP1">
+                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP1">
                   <span class="btn-text">Add to Cart</span>
+                  <span class="sr-only">: Highland Robusta</span>
                   <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path
                       d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
@@ -382,7 +400,7 @@
 
             <div class="product-visual">
               <img src="assets/images/product-washed-robusta.png"
-                alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo">
+                alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
             </div>
 
             <div class="product-body">
@@ -395,17 +413,17 @@
 
               <!-- Format Selector -->
               <div class="format-selector" data-base-price="80.00" data-base-name="Select Robusta">
-                <label class="format-label">Select Sourcing Format:</label>
-                <div class="format-options">
-                  <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+                <span class="format-label" id="formatLabelP2">Select Sourcing Format:</span>
+                <div class="format-options" role="group" aria-labelledby="formatLabelP2">
+                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
                     <span class="opt-name">1 kg Sample</span>
                     <span class="opt-price">RM 80.00</span>
                   </button>
-                  <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
                     <span class="opt-name">5 kg Pilot</span>
                     <span class="opt-price">RM 212.50</span>
                   </button>
-                  <button type="button" class="format-opt format-wholesale" data-format="60kg"
+                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
                     data-label="Wholesale (min. 60 kg)">
                     <span class="opt-name">Wholesale</span>
                     <span class="opt-price">Min. 60 kg</span>
@@ -415,13 +433,14 @@
 
               <!-- Card Action Row -->
               <div class="product-action-row">
-                <div class="price-display">
+                <div class="price-display" aria-live="polite">
                   <span class="price-currency">RM</span>
                   <span class="price-amount" data-current-price="80.00">80.00</span>
                   <span class="price-unit">/ 1 kg sample</span>
                 </div>
-                <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP2">
+                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP2">
                   <span class="btn-text">Add to Cart</span>
+                  <span class="sr-only">: Select Robusta</span>
                   <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path
                       d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
@@ -437,7 +456,7 @@
 
             <div class="product-visual">
               <img src="assets/images/product-honey-robusta.png"
-                alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo">
+                alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
             </div>
 
             <div class="product-body">
@@ -450,17 +469,17 @@
 
               <!-- Format Selector -->
               <div class="format-selector" data-base-price="80.00" data-base-name="Signature Robusta">
-                <label class="format-label">Select Sourcing Format:</label>
-                <div class="format-options">
-                  <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+                <span class="format-label" id="formatLabelP3">Select Sourcing Format:</span>
+                <div class="format-options" role="group" aria-labelledby="formatLabelP3">
+                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
                     <span class="opt-name">1 kg Sample</span>
                     <span class="opt-price">RM 80.00</span>
                   </button>
-                  <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
                     <span class="opt-name">5 kg Pilot</span>
                     <span class="opt-price">RM 212.50</span>
                   </button>
-                  <button type="button" class="format-opt format-wholesale" data-format="60kg"
+                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
                     data-label="Wholesale (min. 60 kg)">
                     <span class="opt-name">Wholesale</span>
                     <span class="opt-price">Min. 60 kg</span>
@@ -470,13 +489,14 @@
 
               <!-- Card Action Row -->
               <div class="product-action-row">
-                <div class="price-display">
+                <div class="price-display" aria-live="polite">
                   <span class="price-currency">RM</span>
                   <span class="price-amount" data-current-price="80.00">80.00</span>
                   <span class="price-unit">/ 1 kg sample</span>
                 </div>
-                <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP3">
+                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP3">
                   <span class="btn-text">Add to Cart</span>
+                  <span class="sr-only">: Signature Robusta</span>
                   <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path
                       d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
@@ -630,7 +650,7 @@
               <div class="service-photo-wrap">
                 <img src="assets/images/coffee-matchmaker-visual.jpg"
                   alt="Madagascar coffee highlands with green coffee beans, ripe cherries and Coffee Matchmaker icons"
-                  class="service-card-photo">
+                  class="service-card-photo" loading="lazy" decoding="async">
               </div>
 
               <div class="service-card-header">
@@ -729,7 +749,7 @@
                     <span class="crit-label-small" id="flavourGroupLabel">Desired Flavour Notes</span>
                     <div class="flavour-dropdown" id="flavourDropdown">
                       <button type="button" class="select-apple flavour-dropdown-trigger" id="flavourDropdownTrigger"
-                        aria-haspopup="listbox" aria-expanded="false"
+                        aria-expanded="false" aria-controls="flavourDropdownPanel"
                         aria-labelledby="flavourGroupLabel flavourDropdownSummary">
                         <span class="flavour-dropdown-summary" id="flavourDropdownSummary">Almond, Dark
                           Chocolate</span>
@@ -746,8 +766,8 @@
                       <div class="flavour-dropdown-panel" id="flavourDropdownPanel" role="region"
                         aria-label="Select desired flavour notes by category">
                         <div class="flavour-dropdown-scroll">
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Fruity</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatFruity">
+                            <div class="flavour-cat-heading" id="flavourCatFruity">Fruity</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Citrus"><span>Citrus</span></label>
@@ -762,8 +782,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Sweet</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatSweet">
+                            <div class="flavour-cat-heading" id="flavourCatSweet">Sweet</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Caramel"><span>Caramel</span></label>
@@ -776,8 +796,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Nutty</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatNutty">
+                            <div class="flavour-cat-heading" id="flavourCatNutty">Nutty</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox" value="Almond"
                                   checked><span>Almond</span></label>
@@ -788,8 +808,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Chocolate</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatChocolate">
+                            <div class="flavour-cat-heading" id="flavourCatChocolate">Chocolate</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox" value="Dark Chocolate"
                                   checked><span>Dark Chocolate</span></label>
@@ -800,8 +820,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Floral</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatFloral">
+                            <div class="flavour-cat-heading" id="flavourCatFloral">Floral</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Jasmine"><span>Jasmine</span></label>
@@ -810,8 +830,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Spicy</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatSpicy">
+                            <div class="flavour-cat-heading" id="flavourCatSpicy">Spicy</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Cinnamon"><span>Cinnamon</span></label>
@@ -822,8 +842,8 @@
                             </div>
                           </div>
 
-                          <div class="flavour-cat-group">
-                            <div class="flavour-cat-heading">Other</div>
+                          <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatOther">
+                            <div class="flavour-cat-heading" id="flavourCatOther">Other</div>
                             <div class="flavour-check-grid">
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Earthy"><span>Earthy</span></label>
@@ -861,7 +881,8 @@
               </form>
 
               <!-- Custom Sourcing Brief Result Box -->
-              <div class="match-result-box" id="matchResult" style="display: none;">
+              <div class="match-result-box" id="matchResult" style="display: none;" role="region"
+                aria-labelledby="resultCoffeeName" tabindex="-1">
                 <div class="match-result-header">
                   <span class="match-result-title" id="resultCoffeeName">Custom Sourcing Brief</span>
                   <div class="match-result-header-actions">
@@ -915,7 +936,7 @@
               </p>
               <a href="equipment-demo.html?category=sample-roasters" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Sample Roasters (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -934,7 +955,7 @@
               </p>
               <a href="equipment-demo.html?category=commercial-grinders" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Commercial Grinders (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -953,10 +974,96 @@
               </p>
               <a href="equipment-demo.html?category=brewing-espresso" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Brewing and Espresso Equipment (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (static, native disclosure widgets) -->
+    <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title" id="faqTitle">Frequently Asked Questions</h2>
+          <p class="section-sub">
+            Key information on samples, wholesale orders, delivery and payment for Malaysian coffee businesses.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">Which sample formats can I order?</summary>
+            <div class="faq-answer">
+              <p>Each coffee is available as a <strong>1 kg evaluation pouch (RM 80.00)</strong> or a
+                <strong>5 kg pilot order (RM 212.50)</strong>. Samples let you cup and roast the coffee before
+                committing to a larger volume. Prices are indicative and shown in Malaysian Ringgit.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">What is the minimum quantity for a wholesale order?</summary>
+            <div class="faq-answer">
+              <p>Wholesale orders start at <strong>60 kg</strong> (one standard jute bag). Custom volume contracts can
+                be discussed on FOB Toamasina or CIF Port Klang terms. Select &ldquo;Wholesale&rdquo; on a coffee card to
+                pre-fill a quote request in the <a href="#contact">contact form</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">How long does delivery to Malaysia take?</summary>
+            <div class="faq-answer">
+              <p>Samples travel by international express air courier, with an estimated <strong>3 to 7 business
+                  days</strong> from dispatch. Wholesale shipments travel by scheduled ocean freight from Toamasina to
+                Port Klang, typically <strong>20 to 35 days</strong> depending on shipping line schedules.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">What is the difference between Natural, Washed and Honey coffees?</summary>
+            <div class="faq-answer">
+              <p>The processing method shapes the cup. Our <strong>Highland Robusta</strong> is Natural (dry process),
+                <strong>Select Robusta</strong> is Washed (wet process) and <strong>Signature Robusta</strong> is
+                Honey processed. Read our <a href="journal-processing.html">coffee processing guide</a> for details.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">I am not sure which coffee suits my business. Where do I start?</summary>
+            <div class="faq-answer">
+              <p>Use the <a href="#embeddedMatchmaker">Coffee Matchmaker</a> to describe your roast profile,
+                application, body, acidity and flavour preferences. It turns your answers into a sourcing brief that
+                you can send to MADECAF through the contact form.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">How does payment work?</summary>
+            <div class="faq-answer">
+              <p>Payment terms are agreed when a quotation is accepted, using standard trade instruments such as
+                Telegraphic Transfer, Letter of Credit or local Malaysian business banking.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Which documents accompany a shipment?</summary>
+            <div class="faq-answer">
+              <p>Green coffee leaving Madagascar is accompanied by a Phytosanitary Certificate and a Certificate of
+                Origin, prepared in line with Malaysian Department of Agriculture (DOA) import requirements.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">What happens if my sample arrives damaged?</summary>
+            <div class="faq-answer">
+              <p>Send us photos within <strong>48 hours</strong> of receipt and MADECAF will arrange a replacement
+                after verification. Samples delivered in good condition cannot be returned because of phytosanitary
+                restrictions. See the
+                <button type="button" class="faq-inline-link" data-modal="modalRefund">Refund &amp; Cancellation
+                  Policy</button>.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -974,22 +1081,23 @@
           </div>
 
           <div class="contact-card form-card contact-card-centered">
-            <form id="sourcingContactForm" class="b2b-form">
+            <form id="sourcingContactForm" class="b2b-form" aria-describedby="contactRequiredNote">
+              <p class="form-required-note" id="contactRequiredNote">Fields marked * are required.</p>
               <div class="form-row">
                 <div class="form-group">
                   <label for="contactName">Name *</label>
-                  <input type="text" id="contactName" class="form-input" placeholder="Your full name" required>
+                  <input type="text" id="contactName" class="form-input" placeholder="Your full name" autocomplete="name" required>
                 </div>
                 <div class="form-group">
                   <label for="contactRoastery">Company *</label>
                   <input type="text" id="contactRoastery" class="form-input" placeholder="Roastery or coffee business"
-                    required>
+                    autocomplete="organization" required>
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="contactEmail">Email *</label>
-                <input type="email" id="contactEmail" class="form-input" placeholder="you@company.com" required>
+                <input type="email" id="contactEmail" class="form-input" placeholder="you@company.com" autocomplete="email" required>
               </div>
 
               <!-- Optional Matchmaker Brief Prefill Helper -->
@@ -1020,28 +1128,62 @@
 
   </main>
 
-  <!-- Apple Inspired Footer -->
+  <!-- Site Footer -->
   <footer class="footer-apple">
     <div class="container">
 
-      <!-- Footer Brand Header -->
-      <div class="footer-brand-header"
-        style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="MADECAF Logo" class="footer-logo-img">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
         </div>
         <div>
-          <span class="footer-brand-name">MADECAF</span>
-          <p class="footer-tagline" style="margin-bottom: 0;">"Discover Madagascar, One bean at a time"</p>
+          <p class="footer-brand-name">MADECAF</p>
+          <p class="footer-tagline">"Discover Madagascar, One bean at a time"</p>
         </div>
       </div>
 
-      <!-- Minimalist Footer Columns: BUSINESS POLICIES & FEEDBACK only -->
-      <div class="footer-grid footer-grid-simplified">
+      <div class="footer-grid footer-grid-extended">
 
-        <!-- Column 1: BUSINESS POLICIES -->
+        <nav class="footer-col" aria-labelledby="footerExploreHeading">
+          <h2 class="footer-heading" id="footerExploreHeading">EXPLORE</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#catalogue">Coffee Collection</a></li>
+            <li><a href="index.html#embeddedMatchmaker">Coffee Matchmaker</a></li>
+            <li><a href="index.html#model">Value Chain</a></li>
+            <li><a href="index.html#equipment">Partner Equipment</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="footerAboutHeading">
+          <h2 class="footer-heading" id="footerAboutHeading">ABOUT MADECAF</h2>
+          <ul class="footer-links">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="why-madagascar.html">Why Madagascar?</a></li>
+            <li><a href="journal.html">MADECAF Journal</a></li>
+            <li><a href="journal-processing.html">Coffee Processing Guide</a></li>
+          </ul>
+        </nav>
+
         <div class="footer-col">
-          <h4 class="footer-heading">BUSINESS POLICIES</h4>
+          <h2 class="footer-heading">CONTACT</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="https://wa.me/601160808293" target="_blank" rel="noopener noreferrer">
+                WhatsApp: +60 11 6080 8293<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer">
+                Instagram: @madecafmadagascar<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li><a href="index.html#contact">Enquiry form</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">BUSINESS POLICIES</h2>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-modal="modalPrivacy">Privacy Policy</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modalTerms">Terms &amp; Conditions</button>
@@ -1054,9 +1196,8 @@
           </ul>
         </div>
 
-        <!-- Column 2: FEEDBACK -->
         <div class="footer-col">
-          <h4 class="footer-heading">FEEDBACK</h4>
+          <h2 class="footer-heading">FEEDBACK</h2>
           <ul class="footer-links">
             <li>
               <button type="button" class="footer-feedback-btn" id="btnOpenFeedback" data-modal="modalFeedback">
@@ -1069,26 +1210,27 @@
 
       </div>
 
-      <!-- Bottom Disclaimer & Copyright -->
       <div class="footer-bottom">
         <p class="copyright-text">
           &copy; 2026 MADECAF. All rights reserved. Academic project: green coffee sourcing between Madagascar
           and Malaysia.
         </p>
+        <a href="#mainContent" class="footer-back-top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
+    </div>
   </footer>
 
   <!-- Section F: Interactive Shopping Cart Slide-Over Drawer -->
   <div class="cart-drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
   <aside class="cart-slideover" id="cartSlideover" role="dialog" aria-modal="true" aria-labelledby="cartTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
 
     <div class="cart-header">
       <div class="cart-title-group">
         <h2 class="cart-title" id="cartTitle">SHOPPING CART</h2>
         <p class="cart-subtitle">Review your selected MADECAF products and adjust quantities before proceeding.</p>
       </div>
-      <button class="cart-close-btn" id="closeCartBtn" aria-label="Close Shopping Cart">
+      <button type="button" class="cart-close-btn" id="closeCartBtn" aria-label="Close Shopping Cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1130,11 +1272,11 @@
 
       <!-- Required Buttons -->
       <div class="cart-actions-stack">
-        <button class="btn btn-primary btn-block btn-checkout" id="btnProceedCheckout">
+        <button type="button" class="btn btn-primary btn-block btn-checkout" id="btnProceedCheckout">
           Proceed to Sample Checkout
         </button>
         <div class="cart-secondary-actions">
-          <button class="btn btn-outline btn-block" id="btnContinueShopping">
+          <button type="button" class="btn btn-outline btn-block" id="btnContinueShopping">
             Continue Shopping
           </button>
           <a href="#contact" class="btn btn-secondary btn-block text-center" id="btnContactFromCart">
@@ -1148,14 +1290,14 @@
 
   <!-- Modal: B2B Sample Checkout Confirmation -->
   <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <div>
           <span class="modal-eyebrow">B2B SAMPLE ORDER CONFIRMATION</span>
           <h3 class="modal-title" id="checkoutModalTitle">Complete Sample Dispatch Request</h3>
         </div>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -1171,35 +1313,35 @@
           <div class="form-row">
             <div class="form-group">
               <label for="chkRoasteryName">Roastery / Coffee Business Name *</label>
-              <input type="text" id="chkRoasteryName" class="form-input" required
+              <input type="text" id="chkRoasteryName" class="form-input" autocomplete="organization" required
                 placeholder="e.g. Nusantara Roasters KL">
             </div>
             <div class="form-group">
               <label for="chkContactPerson">Contact Person *</label>
-              <input type="text" id="chkContactPerson" class="form-input" required placeholder="e.g. Alex Lim">
+              <input type="text" id="chkContactPerson" class="form-input" autocomplete="name" required placeholder="e.g. Alex Lim">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="chkEmail">Email Address *</label>
-              <input type="email" id="chkEmail" class="form-input" required placeholder="alex@nusantaracoffee.my">
+              <input type="email" id="chkEmail" class="form-input" autocomplete="email" required placeholder="alex@nusantaracoffee.my">
             </div>
             <div class="form-group">
               <label for="chkPhone">WhatsApp / Mobile Number *</label>
-              <input type="tel" id="chkPhone" class="form-input" required placeholder="+60 12 345 6789">
+              <input type="tel" id="chkPhone" class="form-input" autocomplete="tel" required placeholder="+60 12 345 6789">
             </div>
           </div>
 
           <div class="form-group">
             <label for="chkAddress">Delivery Address in Malaysia (Peninsular / Sabah / Sarawak) *</label>
-            <textarea id="chkAddress" rows="2" class="form-input" required
+            <textarea id="chkAddress" rows="2" class="form-input" autocomplete="street-address" required
               placeholder="Street address, unit, postal code, state (e.g. Bangsar, 59100 Kuala Lumpur)"></textarea>
           </div>
 
           <div class="modal-actions">
             <button type="submit" class="btn btn-primary btn-block">Confirm Dispatch Order &amp; Transmit via
-              WhatsApp</button>
+              WhatsApp<span class="sr-only"> (opens in a new tab)</span></button>
             <button type="button" class="btn btn-outline btn-block" data-close-modal>Cancel</button>
           </div>
         </form>
@@ -1209,11 +1351,11 @@
 
   <!-- Modal: Share Your Feedback -->
   <div class="modal-overlay" id="modalFeedback" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-compact">
       <div class="modal-header">
         <h3 class="modal-title" id="feedbackModalTitle">Share Your Feedback</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -1223,12 +1365,12 @@
         <form id="siteFeedbackForm" class="b2b-form">
           <div class="form-group">
             <label for="feedbackName">Name <span class="label-optional">(Optional)</span></label>
-            <input type="text" id="feedbackName" class="form-input" placeholder="Your name">
+            <input type="text" id="feedbackName" class="form-input" placeholder="Your name" autocomplete="name">
           </div>
 
           <div class="form-group">
             <label for="feedbackEmail">Email <span class="label-optional">(Optional)</span></label>
-            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com">
+            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com" autocomplete="email">
           </div>
 
           <div class="form-group">
@@ -1250,11 +1392,11 @@
 
   <!-- Legal Modal 1: Privacy Policy -->
   <div class="modal-overlay" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="privacyTitle">Privacy Policy &amp; Client Data Protection</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Information Collected</h4>
@@ -1288,11 +1430,11 @@
 
   <!-- Legal Modal 2: Terms & Conditions -->
   <div class="modal-overlay" id="modalTerms" role="dialog" aria-modal="true" aria-labelledby="termsTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="termsTitle">Terms &amp; Conditions (B2B Green Coffee Sourcing)</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Scope &amp; Nature of Service</h4>
@@ -1325,11 +1467,11 @@
 
   <!-- Legal Modal 3: Delivery Policy -->
   <div class="modal-overlay" id="modalDelivery" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="deliveryTitle">Delivery Policy &amp; Shipping Guidelines</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Sample &amp; Pilot Order Delivery (1 kg &amp; 5 kg)</h4>
@@ -1362,11 +1504,11 @@
 
   <!-- Legal Modal 4: Refund & Cancellation Policy -->
   <div class="modal-overlay" id="modalRefund" role="dialog" aria-modal="true" aria-labelledby="refundTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="refundTitle">Refund &amp; Cancellation Policy</h3>
-        <button class="modal-close" data-close-modal>&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Order Cancellation Prior to Dispatch</h4>
@@ -1398,11 +1540,11 @@
 
   <!-- Legal Modal 5: AI Use & Disclosure -->
   <div class="modal-overlay" id="modalAiDisclosure" role="dialog" aria-modal="true" aria-labelledby="aiDisclosureTitle"
-    aria-hidden="true">
+    aria-hidden="true" inert>
     <div class="modal-card modal-compact modal-ai-policy">
       <div class="modal-header">
         <h3 class="modal-title" id="aiDisclosureTitle">AI Use &amp; Disclosure</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <p>
@@ -1428,10 +1570,10 @@
   </div>
 
   <!-- Toast Notification System -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=3"></script>
 </body>
 
 </html>
