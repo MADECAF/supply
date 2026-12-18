@@ -31,7 +31,8 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -108,33 +109,6 @@
       <!-- Action Group -->
       <div class="nav-actions">
         <!-- Discreet Social Media Icons (Configure TikTok & LinkedIn URLs in data-social-url when available) -->
-        <div class="nav-social-group" aria-label="Social Media">
-          <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link" aria-label="MADECAF on Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          <a href="#" data-social-platform="TikTok" data-social-url="" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link social-icon-configurable" aria-label="MADECAF on TikTok (Coming soon)"
-            title="TikTok">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.94a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.2 8.2 0 0 0 4.76 1.52V6.8a4.82 4.82 0 0 1-1-.11z" />
-            </svg>
-          </a>
-          <a href="#" data-social-platform="LinkedIn" data-social-url="" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link social-icon-configurable" aria-label="MADECAF on LinkedIn (Coming soon)"
-            title="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-            </svg>
-          </a>
-        </div>
 
         <!-- Currency Badge -->
         <div class="currency-tag" title="Default Transaction Currency: Malaysian Ringgit">
@@ -334,8 +308,6 @@
 
         <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite"></p>
 
-        <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite"></p>
-
         <!-- Product Grid: 3 Simplified Visual Coffee Cards -->
         <div class="product-grid" id="productGrid">
 
@@ -344,164 +316,68 @@
             <a href="product.html?id=p1" class="product-visual product-visual-link"
               aria-label="View details for Highland Robusta">
               <img src="assets/images/product-natural-robusta.png"
-                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo">
-        </div>
+                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo"
+                width="654" height="652" loading="lazy" decoding="async">
+            </a>
 
-        <div class="product-body">
-          <div class="product-top-row">
-            <h3 class="product-title">Highland Robusta</h3>
-          </div>
-          <p class="product-desc">
-            Full-bodied with earthy notes, suitable for everyday coffee blends.
-          </p>
+            <div class="product-body product-body-compact">
+              <h3 class="product-title"><a href="product.html?id=p1">Highland Robusta</a></h3>
+              <p class="product-origin-line">Madagascar</p>
 
-          <!-- Format Selector -->
-          <div class="format-selector" data-base-price="80.00" data-base-name="Highland Robusta">
-            <label class="format-label">Select Sourcing Format:</label>
-            <div class="format-options">
-              <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
-                <span class="opt-name">1 kg Sample</span>
-                <span class="opt-price">RM 80.00</span>
-              </button>
-              <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
-                <span class="opt-name">5 kg Pilot</span>
-                <span class="opt-price">RM 212.50</span>
-              </button>
-              <button type="button" class="format-opt format-wholesale" data-format="60kg"
-                data-label="Wholesale (min. 60 kg)">
-                <span class="opt-name">Wholesale</span>
-                <span class="opt-price">Min. 60 kg</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card Action Row -->
-          <div class="product-action-row">
-            <div class="price-display">
-              <span class="price-currency">RM</span>
-              <span class="price-amount" data-current-price="80.00">80.00</span>
-              <span class="price-unit">/ 1 kg sample</span>
-            </div>
-            <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP1">
-              <span class="btn-text">Add to Cart</span>
-              <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        </article>
-
-        <!-- Product 2: Select Robusta -->
-        <article class="product-card product-card-compact" data-category="washed" data-id="p2" id="product-p2">
-          <a href="product.html?id=p2" class="product-visual product-visual-link"
-            aria-label="View details for Select Robusta">
-            <img src="assets/images/product-washed-robusta.png"
-              alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo">
-      </div>
-
-      <div class="product-body">
-        <div class="product-top-row">
-          <h3 class="product-title">Select Robusta</h3>
-        </div>
-        <p class="product-desc">
-          A balanced coffee option for roasters seeking a versatile Robusta with a distinctive Malagasy origin.
-        </p>
-
-        <!-- Format Selector -->
-        <div class="format-selector" data-base-price="80.00" data-base-name="Select Robusta">
-          <label class="format-label">Select Sourcing Format:</label>
-          <div class="format-options">
-            <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
-              <span class="opt-name">1 kg Sample</span>
-              <span class="opt-price">RM 80.00</span>
-            </button>
-            <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
-              <span class="opt-name">5 kg Pilot</span>
-              <span class="opt-price">RM 212.50</span>
-            </button>
-            <button type="button" class="format-opt format-wholesale" data-format="60kg"
-              data-label="Wholesale (min. 60 kg)">
-              <span class="opt-name">Wholesale</span>
-              <span class="opt-price">Min. 60 kg</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card Action Row -->
-        <div class="product-action-row">
-          <div class="price-display">
-            <span class="price-currency">RM</span>
-            <span class="price-amount" data-current-price="80.00">80.00</span>
-            <span class="price-unit">/ 1 kg sample</span>
-          </div>
-          <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP2">
-            <span class="btn-text">Add to Cart</span>
-            <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      </article>
-
-      <!-- Product 3: Signature Robusta -->
-      <article class="product-card product-card-compact" data-category="honey" data-id="p3" id="product-p3">
-        <a href="product.html?id=p3" class="product-visual product-visual-link"
-          aria-label="View details for Signature Robusta">
-          <img src="assets/images/product-honey-robusta.png"
-            alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo">
-          </div>
-
-          <div class="product-body">
-            <div class="product-top-row">
-              <h3 class="product-title">Signature Robusta</h3>
-            </div>
-            <p class="product-desc">
-              A distinctive specialty option for roasters exploring different processing methods and signature blends.
-            </p>
-
-            <!-- Format Selector -->
-            <div class="format-selector" data-base-price="80.00" data-base-name="Signature Robusta">
-              <label class="format-label">Select Sourcing Format:</label>
-              <div class="format-options">
-                <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
-                  <span class="opt-name">1 kg Sample</span>
-                  <span class="opt-price">RM 80.00</span>
-                </button>
-                <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
-                  <span class="opt-name">5 kg Pilot</span>
-                  <span class="opt-price">RM 212.50</span>
-                </button>
-                <button type="button" class="format-opt format-wholesale" data-format="60kg"
-                  data-label="Wholesale (min. 60 kg)">
-                  <span class="opt-name">Wholesale</span>
-                  <span class="opt-price">Min. 60 kg</span>
-                </button>
+              <div class="product-compact-footer">
+                <span class="product-indicative-price">From RM 80.00</span>
+                <a href="product.html?id=p1" class="btn btn-outline product-view-btn">
+                  View Details <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Card Action Row -->
-            <div class="product-action-row">
-              <div class="price-display">
-                <span class="price-currency">RM</span>
-                <span class="price-amount" data-current-price="80.00">80.00</span>
-                <span class="price-unit">/ 1 kg sample</span>
+          <!-- Product 2: Select Robusta -->
+          <article class="product-card product-card-compact" data-category="washed" data-id="p2" id="product-p2">
+            <a href="product.html?id=p2" class="product-visual product-visual-link"
+              aria-label="View details for Select Robusta">
+              <img src="assets/images/product-washed-robusta.png"
+                alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo"
+                width="654" height="652" loading="lazy" decoding="async">
+            </a>
+
+            <div class="product-body product-body-compact">
+              <h3 class="product-title"><a href="product.html?id=p2">Select Robusta</a></h3>
+              <p class="product-origin-line">Madagascar</p>
+
+              <div class="product-compact-footer">
+                <span class="product-indicative-price">From RM 80.00</span>
+                <a href="product.html?id=p2" class="btn btn-outline product-view-btn">
+                  View Details <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
-              <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP3">
-                <span class="btn-text">Add to Cart</span>
-                <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                </svg>
-              </button>
             </div>
-          </div>
-      </article>
+          </article>
 
-      </div>
+          <!-- Product 3: Signature Robusta -->
+          <article class="product-card product-card-compact" data-category="honey" data-id="p3" id="product-p3">
+            <a href="product.html?id=p3" class="product-visual product-visual-link"
+              aria-label="View details for Signature Robusta">
+              <img src="assets/images/product-honey-robusta.png"
+                alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo"
+                width="654" height="652" loading="lazy" decoding="async">
+            </a>
+
+            <div class="product-body product-body-compact">
+              <h3 class="product-title"><a href="product.html?id=p3">Signature Robusta</a></h3>
+              <p class="product-origin-line">Madagascar</p>
+
+              <div class="product-compact-footer">
+                <span class="product-indicative-price">From RM 80.00</span>
+                <a href="product.html?id=p3" class="btn btn-outline product-view-btn">
+                  View Details <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
 
       </div>
     </section>
@@ -645,12 +521,15 @@
         <div class="services-bento-grid services-stacked-layout">
 
           <!-- Service 1: Personalised Coffee Sourcing (with embedded Coffee Matchmaker) -->
-          <article class="service-card service-card-featured service-card-horizontal" id="serviceSourcingCard">
-            <div class="service-horizontal-lead">
-              <div class="service-photo-wrap">
-                <img src="assets/images/coffee-matchmaker-visual.jpg"
-                  alt="Madagascar coffee highlands with green coffee beans, ripe cherries and Coffee Matchmaker icons"
-                  class="service-card-photo">
+          <article class="service-card service-card-featured service-card-horizontal mm-editorial-grid"
+            id="serviceSourcingCard">
+
+            <!-- Left Column: Clean Editorial Identity -->
+            <div class="mm-intro-col">
+              <div class="mm-mobile-photo" aria-hidden="true">
+                <img src="assets/images/matchmaker-madagascar-editorial.jpg"
+                  alt="Madagascar green coffee beans spilling from a jute sack with ripe cherries and highland mountains"
+                  loading="lazy" decoding="async">
               </div>
 
               <div class="mm-eyebrow">
@@ -1054,94 +933,6 @@
     </section>
 
     <!-- Frequently Asked Questions (static, native disclosure widgets) -->
-    <section class="faq-section" id="faq" aria-labelledby="faqTitle">
-      <div class="container">
-        <div class="section-header text-center">
-          <h2 class="section-title" id="faqTitle">Frequently Asked Questions</h2>
-          <p class="section-sub">
-            Key information on samples, wholesale orders, delivery and payment for Malaysian coffee businesses.
-          </p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-question">Which sample formats can I order?</summary>
-            <div class="faq-answer">
-              <p>Each coffee is available as a <strong>1 kg evaluation pouch (RM 80.00)</strong> or a
-                <strong>5 kg pilot order (RM 212.50)</strong>. Samples let you cup and roast the coffee before
-                committing to a larger volume. Prices are indicative and shown in Malaysian Ringgit.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">What is the minimum quantity for a wholesale order?</summary>
-            <div class="faq-answer">
-              <p>Wholesale orders start at <strong>60 kg</strong> (one standard jute bag). Custom volume contracts can
-                be discussed on FOB Toamasina or CIF Port Klang terms. Select &ldquo;Wholesale&rdquo; on a coffee card
-                to
-                pre-fill a quote request in the <a href="#contact">contact form</a>.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">How long does delivery to Malaysia take?</summary>
-            <div class="faq-answer">
-              <p>Samples travel by international express air courier, with an estimated <strong>3 to 7 business
-                  days</strong> from dispatch. Wholesale shipments travel by scheduled ocean freight from Toamasina to
-                Port Klang, typically <strong>20 to 35 days</strong> depending on shipping line schedules.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">What is the difference between Natural, Washed and Honey coffees?</summary>
-            <div class="faq-answer">
-              <p>The processing method shapes the cup. Our <strong>Highland Robusta</strong> is Natural (dry process),
-                <strong>Select Robusta</strong> is Washed (wet process) and <strong>Signature Robusta</strong> is
-                Honey processed. Read our <a href="journal-processing.html">coffee processing guide</a> for details.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">I am not sure which coffee suits my business. Where do I start?</summary>
-            <div class="faq-answer">
-              <p>Use the <a href="#embeddedMatchmaker">Coffee Matchmaker</a> to describe your roast profile,
-                application, body, acidity and flavour preferences. It turns your answers into a sourcing brief that
-                you can send to MADECAF through the contact form.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">How does payment work?</summary>
-            <div class="faq-answer">
-              <p>Payment terms are agreed when a quotation is accepted, using standard trade instruments such as
-                Telegraphic Transfer, Letter of Credit or local Malaysian business banking.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">Which documents accompany a shipment?</summary>
-            <div class="faq-answer">
-              <p>Green coffee leaving Madagascar is accompanied by a Phytosanitary Certificate and a Certificate of
-                Origin, prepared in line with Malaysian Department of Agriculture (DOA) import requirements.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-question">What happens if my sample arrives damaged?</summary>
-            <div class="faq-answer">
-              <p>Send us photos within <strong>48 hours</strong> of receipt and MADECAF will arrange a replacement
-                after verification. Samples delivered in good condition cannot be returned because of phytosanitary
-                restrictions. See the
-                <button type="button" class="faq-inline-link" data-modal="modalRefund">Refund &amp; Cancellation
-                  Policy</button>.
-              </p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
 
     <!-- Section H: Simplified Single Contact Section -->
     <section class="contact-section contact-section-clean" id="contact">
@@ -1211,8 +1002,7 @@
 
       <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40"
-            loading="lazy">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
         </div>
         <div>
           <p class="footer-brand-name">MADECAF</p>
@@ -1220,12 +1010,51 @@
         </div>
       </div>
 
-      <!-- Minimalist Footer Columns: BUSINESS POLICIES & FEEDBACK only -->
-      <div class="footer-grid footer-grid-simplified">
+      <div class="footer-grid footer-grid-extended">
 
-        <!-- Column 1: BUSINESS POLICIES -->
+        <nav class="footer-col" aria-labelledby="footerExploreHeading">
+          <h2 class="footer-heading" id="footerExploreHeading">EXPLORE</h2>
+          <ul class="footer-links">
+            <li><a href="#catalogue">Coffee Collection</a></li>
+            <li><a href="#embeddedMatchmaker">Coffee Matchmaker</a></li>
+            <li><a href="#model">Value Chain</a></li>
+            <li><a href="#equipment">Partner Equipment</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+
         <div class="footer-col">
-          <h4 class="footer-heading">BUSINESS POLICIES</h4>
+          <h2 class="footer-heading">LET&rsquo;S CONNECT</h2>
+          <div class="footer-social-links" aria-label="MADECAF Social Media">
+            <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon-link" aria-label="MADECAF on Instagram (opens in a new tab)" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@madecaf.madagascar?_r=1&_t=ZG-9CJjVNuMcUR" target="_blank"
+              rel="noopener noreferrer" class="footer-social-icon-link"
+              aria-label="MADECAF on TikTok (opens in a new tab)" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.94a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.2 8.2 0 0 0 4.76 1.52V6.8a4.82 4.82 0 0 1-1-.11z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/madecaf-madagascar-0412b2457" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon-link" aria-label="MADECAF on LinkedIn (opens in a new tab)" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">BUSINESS POLICIES</h2>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-modal="modalPrivacy">Privacy Policy</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modalTerms">Terms &amp; Conditions</button>
@@ -1257,7 +1086,7 @@
           &copy; 2026 MADECAF. All rights reserved. Academic project: green coffee sourcing between Madagascar
           and Malaysia.
         </p>
-        <a href="#mainContent" class="footer-back-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        <a href="#hero" class="footer-back-top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </div>
   </footer>
@@ -1626,7 +1455,7 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 
 </html>
