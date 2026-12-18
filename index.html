@@ -32,7 +32,6 @@
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -109,9 +108,9 @@
       <!-- Action Group -->
       <div class="nav-actions">
         <!-- Discreet Social Media Icons (Configure TikTok & LinkedIn URLs in data-social-url when available) -->
-        <div class="nav-social-group" role="group" aria-label="Social media">
+        <div class="nav-social-group" aria-label="Social Media">
           <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer"
-            class="nav-social-link" aria-label="MADECAF on Instagram (opens in a new tab)" title="Instagram">
+            class="nav-social-link" aria-label="MADECAF on Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -335,178 +334,174 @@
 
         <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite"></p>
 
-        <!-- Product Grid: 3 Coffee Cards -->
+        <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite"></p>
+
+        <!-- Product Grid: 3 Simplified Visual Coffee Cards -->
         <div class="product-grid" id="productGrid">
 
           <!-- Product 1: Highland Robusta -->
-          <article class="product-card" data-category="natural" data-id="p1" id="product-p1">
-            <div class="product-tag-float">Natural (Dry Process)</div>
-
-            <div class="product-visual">
+          <article class="product-card product-card-compact" data-category="natural" data-id="p1" id="product-p1">
+            <a href="product.html?id=p1" class="product-visual product-visual-link"
+              aria-label="View details for Highland Robusta">
               <img src="assets/images/product-natural-robusta.png"
-                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
-            </div>
-
-            <div class="product-body">
-              <div class="product-top-row">
-                <h3 class="product-title">Highland Robusta</h3>
-              </div>
-              <p class="product-desc">
-                Full-bodied with earthy notes, suitable for everyday coffee blends.
-              </p>
-
-              <!-- Format Selector -->
-              <div class="format-selector" data-base-price="80.00" data-base-name="Highland Robusta">
-                <span class="format-label" id="formatLabelP1">Select Sourcing Format:</span>
-                <div class="format-options" role="group" aria-labelledby="formatLabelP1">
-                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
-                    <span class="opt-name">1 kg Sample</span>
-                    <span class="opt-price">RM 80.00</span>
-                  </button>
-                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
-                    <span class="opt-name">5 kg Pilot</span>
-                    <span class="opt-price">RM 212.50</span>
-                  </button>
-                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
-                    data-label="Wholesale (min. 60 kg)">
-                    <span class="opt-name">Wholesale</span>
-                    <span class="opt-price">Min. 60 kg</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card Action Row -->
-              <div class="product-action-row">
-                <div class="price-display" aria-live="polite">
-                  <span class="price-currency">RM</span>
-                  <span class="price-amount" data-current-price="80.00">80.00</span>
-                  <span class="price-unit">/ 1 kg sample</span>
-                </div>
-                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP1">
-                  <span class="btn-text">Add to Cart</span>
-                  <span class="sr-only">: Highland Robusta</span>
-                  <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2: Select Robusta -->
-          <article class="product-card" data-category="washed" data-id="p2" id="product-p2">
-            <div class="product-tag-float">Washed (Wet Process)</div>
-
-            <div class="product-visual">
-              <img src="assets/images/product-washed-robusta.png"
-                alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
-            </div>
-
-            <div class="product-body">
-              <div class="product-top-row">
-                <h3 class="product-title">Select Robusta</h3>
-              </div>
-              <p class="product-desc">
-                A balanced coffee option for roasters seeking a versatile Robusta with a distinctive Malagasy origin.
-              </p>
-
-              <!-- Format Selector -->
-              <div class="format-selector" data-base-price="80.00" data-base-name="Select Robusta">
-                <span class="format-label" id="formatLabelP2">Select Sourcing Format:</span>
-                <div class="format-options" role="group" aria-labelledby="formatLabelP2">
-                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
-                    <span class="opt-name">1 kg Sample</span>
-                    <span class="opt-price">RM 80.00</span>
-                  </button>
-                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
-                    <span class="opt-name">5 kg Pilot</span>
-                    <span class="opt-price">RM 212.50</span>
-                  </button>
-                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
-                    data-label="Wholesale (min. 60 kg)">
-                    <span class="opt-name">Wholesale</span>
-                    <span class="opt-price">Min. 60 kg</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card Action Row -->
-              <div class="product-action-row">
-                <div class="price-display" aria-live="polite">
-                  <span class="price-currency">RM</span>
-                  <span class="price-amount" data-current-price="80.00">80.00</span>
-                  <span class="price-unit">/ 1 kg sample</span>
-                </div>
-                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP2">
-                  <span class="btn-text">Add to Cart</span>
-                  <span class="sr-only">: Select Robusta</span>
-                  <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 3: Signature Robusta -->
-          <article class="product-card" data-category="honey" data-id="p3" id="product-p3">
-            <div class="product-tag-float">Honey Process</div>
-
-            <div class="product-visual">
-              <img src="assets/images/product-honey-robusta.png"
-                alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo" width="654" height="652" loading="lazy" decoding="async">
-            </div>
-
-            <div class="product-body">
-              <div class="product-top-row">
-                <h3 class="product-title">Signature Robusta</h3>
-              </div>
-              <p class="product-desc">
-                A distinctive specialty option for roasters exploring different processing methods and signature blends.
-              </p>
-
-              <!-- Format Selector -->
-              <div class="format-selector" data-base-price="80.00" data-base-name="Signature Robusta">
-                <span class="format-label" id="formatLabelP3">Select Sourcing Format:</span>
-                <div class="format-options" role="group" aria-labelledby="formatLabelP3">
-                  <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg" data-label="1 kg Sample">
-                    <span class="opt-name">1 kg Sample</span>
-                    <span class="opt-price">RM 80.00</span>
-                  </button>
-                  <button type="button" class="format-opt" aria-pressed="false" data-format="5kg" data-label="5 kg Pilot Order">
-                    <span class="opt-name">5 kg Pilot</span>
-                    <span class="opt-price">RM 212.50</span>
-                  </button>
-                  <button type="button" class="format-opt format-wholesale" aria-pressed="false" data-format="60kg"
-                    data-label="Wholesale (min. 60 kg)">
-                    <span class="opt-name">Wholesale</span>
-                    <span class="opt-price">Min. 60 kg</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card Action Row -->
-              <div class="product-action-row">
-                <div class="price-display" aria-live="polite">
-                  <span class="price-currency">RM</span>
-                  <span class="price-amount" data-current-price="80.00">80.00</span>
-                  <span class="price-unit">/ 1 kg sample</span>
-                </div>
-                <button type="button" class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP3">
-                  <span class="btn-text">Add to Cart</span>
-                  <span class="sr-only">: Signature Robusta</span>
-                  <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
+                alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-bean-photo">
         </div>
+
+        <div class="product-body">
+          <div class="product-top-row">
+            <h3 class="product-title">Highland Robusta</h3>
+          </div>
+          <p class="product-desc">
+            Full-bodied with earthy notes, suitable for everyday coffee blends.
+          </p>
+
+          <!-- Format Selector -->
+          <div class="format-selector" data-base-price="80.00" data-base-name="Highland Robusta">
+            <label class="format-label">Select Sourcing Format:</label>
+            <div class="format-options">
+              <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+                <span class="opt-name">1 kg Sample</span>
+                <span class="opt-price">RM 80.00</span>
+              </button>
+              <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+                <span class="opt-name">5 kg Pilot</span>
+                <span class="opt-price">RM 212.50</span>
+              </button>
+              <button type="button" class="format-opt format-wholesale" data-format="60kg"
+                data-label="Wholesale (min. 60 kg)">
+                <span class="opt-name">Wholesale</span>
+                <span class="opt-price">Min. 60 kg</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Action Row -->
+          <div class="product-action-row">
+            <div class="price-display">
+              <span class="price-currency">RM</span>
+              <span class="price-amount" data-current-price="80.00">80.00</span>
+              <span class="price-unit">/ 1 kg sample</span>
+            </div>
+            <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP1">
+              <span class="btn-text">Add to Cart</span>
+              <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        </article>
+
+        <!-- Product 2: Select Robusta -->
+        <article class="product-card product-card-compact" data-category="washed" data-id="p2" id="product-p2">
+          <a href="product.html?id=p2" class="product-visual product-visual-link"
+            aria-label="View details for Select Robusta">
+            <img src="assets/images/product-washed-robusta.png"
+              alt="Select Robusta Washed wet-process green coffee beans from Madagascar" class="product-bean-photo">
+      </div>
+
+      <div class="product-body">
+        <div class="product-top-row">
+          <h3 class="product-title">Select Robusta</h3>
+        </div>
+        <p class="product-desc">
+          A balanced coffee option for roasters seeking a versatile Robusta with a distinctive Malagasy origin.
+        </p>
+
+        <!-- Format Selector -->
+        <div class="format-selector" data-base-price="80.00" data-base-name="Select Robusta">
+          <label class="format-label">Select Sourcing Format:</label>
+          <div class="format-options">
+            <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+              <span class="opt-name">1 kg Sample</span>
+              <span class="opt-price">RM 80.00</span>
+            </button>
+            <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+              <span class="opt-name">5 kg Pilot</span>
+              <span class="opt-price">RM 212.50</span>
+            </button>
+            <button type="button" class="format-opt format-wholesale" data-format="60kg"
+              data-label="Wholesale (min. 60 kg)">
+              <span class="opt-name">Wholesale</span>
+              <span class="opt-price">Min. 60 kg</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Action Row -->
+        <div class="product-action-row">
+          <div class="price-display">
+            <span class="price-currency">RM</span>
+            <span class="price-amount" data-current-price="80.00">80.00</span>
+            <span class="price-unit">/ 1 kg sample</span>
+          </div>
+          <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP2">
+            <span class="btn-text">Add to Cart</span>
+            <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      </article>
+
+      <!-- Product 3: Signature Robusta -->
+      <article class="product-card product-card-compact" data-category="honey" data-id="p3" id="product-p3">
+        <a href="product.html?id=p3" class="product-visual product-visual-link"
+          aria-label="View details for Signature Robusta">
+          <img src="assets/images/product-honey-robusta.png"
+            alt="Signature Robusta Honey-process coffee beans drying in Madagascar" class="product-bean-photo">
+          </div>
+
+          <div class="product-body">
+            <div class="product-top-row">
+              <h3 class="product-title">Signature Robusta</h3>
+            </div>
+            <p class="product-desc">
+              A distinctive specialty option for roasters exploring different processing methods and signature blends.
+            </p>
+
+            <!-- Format Selector -->
+            <div class="format-selector" data-base-price="80.00" data-base-name="Signature Robusta">
+              <label class="format-label">Select Sourcing Format:</label>
+              <div class="format-options">
+                <button type="button" class="format-opt active" data-format="1kg" data-label="1 kg Sample">
+                  <span class="opt-name">1 kg Sample</span>
+                  <span class="opt-price">RM 80.00</span>
+                </button>
+                <button type="button" class="format-opt" data-format="5kg" data-label="5 kg Pilot Order">
+                  <span class="opt-name">5 kg Pilot</span>
+                  <span class="opt-price">RM 212.50</span>
+                </button>
+                <button type="button" class="format-opt format-wholesale" data-format="60kg"
+                  data-label="Wholesale (min. 60 kg)">
+                  <span class="opt-name">Wholesale</span>
+                  <span class="opt-price">Min. 60 kg</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Action Row -->
+            <div class="product-action-row">
+              <div class="price-display">
+                <span class="price-currency">RM</span>
+                <span class="price-amount" data-current-price="80.00">80.00</span>
+                <span class="price-unit">/ 1 kg sample</span>
+              </div>
+              <button class="btn btn-add-cart" data-action="add-to-cart" id="btnAddP3">
+                <span class="btn-text">Add to Cart</span>
+                <svg class="cart-add-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.24-1.2A1 1 0 005.04 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+      </article>
+
+      </div>
 
       </div>
     </section>
@@ -638,10 +633,15 @@
       </div>
     </section>
 
-    <!-- Section 6: Coffee Matchmaker -->
-    <section class="matchmaker-standalone-section" id="matchmaker-section">
+    <!-- Section 6: Coffee Matchmaker (Luminous Ivory & Forest Green Editorial Design) -->
+    <section class="matchmaker-standalone-section mm-editorial-section" id="matchmaker-section">
+      <!-- Organic Left-Edge Madagascar Coffee Photograph -->
+      <div class="mm-bg-visual" aria-hidden="true">
+        <img src="assets/images/matchmaker-madagascar-editorial.jpg" alt="" class="mm-bg-img" loading="lazy"
+          decoding="async">
+      </div>
+
       <div class="container">
-        <!-- Horizontal Stacked Services: Personalised Sourcing (with Matchmaker) then Coffee Equipment -->
         <div class="services-bento-grid services-stacked-layout">
 
           <!-- Service 1: Personalised Coffee Sourcing (with embedded Coffee Matchmaker) -->
@@ -650,36 +650,49 @@
               <div class="service-photo-wrap">
                 <img src="assets/images/coffee-matchmaker-visual.jpg"
                   alt="Madagascar coffee highlands with green coffee beans, ripe cherries and Coffee Matchmaker icons"
-                  class="service-card-photo" loading="lazy" decoding="async">
+                  class="service-card-photo">
               </div>
 
-              <div class="service-card-header">
-                <h3 class="service-title">Personalised Coffee Sourcing</h3>
-                <p class="service-desc">
-                  Define your qualitative cup preferences below. MADECAF organises your criteria into a clear sourcing
-                  brief and reviews suitable Malagasy coffee options with you.
-                </p>
+              <div class="mm-eyebrow">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+                  <path
+                    d="M15.6 3.3c-3.1-1-6.9.7-8.7 4-1.7 3.2-1.1 7.1 1.3 9.1.4.3.9.2 1.1-.2.5-1.1 1.4-2.8 2.6-4.5 1.3-1.8 2.7-3.4 3.8-4.5.3-.3.3-.8 0-1.1-.3-.3-.8-.3-1.1 0-1.1 1.1-2.6 2.8-3.9 4.7-1 1.4-1.8 2.8-2.3 3.9-1.4-1.7-1.7-4.5-.4-6.9 1.4-2.6 4.4-4 6.9-3.2 2.4.8 3.6 3.7 2.4 6.6-1.2 2.9-4.2 5.2-7.1 5.1-.5 0-.9.4-.9.9s.4.9.9.9c3.7.1 7.3-2.6 8.7-6.2 1.6-3.7.1-7.6-3.3-8.6z" />
+                </svg>
+                <span>COFFEE MATCHMAKER</span>
               </div>
+
+              <h2 class="mm-hero-title">Find Your<br>Ideal Coffee</h2>
+              <p class="mm-hero-desc">
+                Tell us what you&rsquo;re looking for, and we&rsquo;ll turn your preferences into a tailored sourcing
+                brief with the right Malagasy options.
+              </p>
             </div>
 
-            <!-- Embedded Coffee Matchmaker (Qualitative Preferences Only) -->
-            <div class="matchmaker-embedded" id="embeddedMatchmaker">
-              <div class="matchmaker-embedded-title">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"
-                  style="color: var(--c-terracotta);">
-                  <path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z" />
-                </svg>
-                Coffee Matchmaker
-              </div>
-              <p class="matchmaker-embedded-sub">
-                Tell us what you look for in a coffee. We&rsquo;ll help shape your preferences into a sourcing brief.
-              </p>
+            <!-- Right Column: Elevated Luminous Form Card (100% Preserved Form IDs & Logic) -->
+            <div class="matchmaker-embedded mm-form-card" id="embeddedMatchmaker">
+              <!-- Delicate Botanical Leaf Watermark -->
+              <svg class="mm-leaf-watermark" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1.2"
+                aria-hidden="true">
+                <path d="M20 165 C55 125, 95 85, 150 35" />
+                <path d="M58 125 C45 95, 62 72, 94 74 C90 105, 76 122, 58 125 Z" />
+                <path d="M88 94 C82 64, 102 44, 134 50 C128 80, 110 94, 88 94 Z" />
+                <path d="M72 112 C102 106, 126 118, 136 142 C106 146, 84 134, 72 112 Z" />
+                <path d="M108 74 C132 68, 154 78, 166 96 C142 102, 120 92, 108 74 Z" />
+              </svg>
+
+              <h3 class="mm-card-title">Build Your Coffee Profile</h3>
 
               <form id="matchmakerForm" class="matchmaker-embedded-form">
-                <div class="matchmaker-embedded-grid">
-                  <!-- 1. Roasting profile -->
+                <div class="matchmaker-embedded-grid mm-grid-3">
+                  <!-- 1. Roasting Profile -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critRoast">Roasting Profile</label>
+                    <label class="crit-label-small mm-field-label" for="critRoast">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(-25 12 12)" />
+                        <path d="M9.5 5.5c2 3.5 2 9.5 4.5 13" />
+                      </svg>
+                      <span>Roasting Profile</span>
+                    </label>
                     <select id="critRoast" class="select-apple" required>
                       <option value="Light">Light</option>
                       <option value="Medium" selected>Medium</option>
@@ -688,9 +701,16 @@
                     </select>
                   </div>
 
-                  <!-- 2. Preferred processing -->
+                  <!-- 2. Processing Method -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critProcess">Preferred Processing</label>
+                    <label class="crit-label-small mm-field-label" for="critProcess">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      </svg>
+                      <span>Processing Method</span>
+                    </label>
                     <select id="critProcess" class="select-apple" required>
                       <option value="No preference" selected>No preference</option>
                       <option value="Natural">Natural</option>
@@ -699,9 +719,16 @@
                     </select>
                   </div>
 
-                  <!-- 3. Intended application -->
+                  <!-- 3. Intended Application -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critApplication">Intended Application</label>
+                    <label class="crit-label-small mm-field-label" for="critApplication">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                        <path d="M2 8h16v6a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V8z" />
+                        <line x1="6" y1="21" x2="14" y2="21" />
+                      </svg>
+                      <span>Intended Application</span>
+                    </label>
                     <select id="critApplication" class="select-apple" required>
                       <option value="Espresso" selected>Espresso</option>
                       <option value="Filter">Filter</option>
@@ -712,7 +739,17 @@
 
                   <!-- 4. Body -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critBody">Body</label>
+                    <label class="crit-label-small mm-field-label" for="critBody">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="9" cy="8" r="2" />
+                        <circle cx="15" cy="8" r="2" />
+                        <circle cx="6" cy="13" r="2" />
+                        <circle cx="12" cy="13" r="2" />
+                        <circle cx="18" cy="13" r="2" />
+                        <circle cx="12" cy="18" r="2" />
+                      </svg>
+                      <span>Body</span>
+                    </label>
                     <select id="critBody" class="select-apple" required>
                       <option value="Light">Light</option>
                       <option value="Medium">Medium</option>
@@ -722,7 +759,13 @@
 
                   <!-- 5. Acidity -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critAcidity">Acidity</label>
+                    <label class="crit-label-small mm-field-label" for="critAcidity">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 15 8 9 13 14 21 6" />
+                      </svg>
+                      <span>Acidity</span>
+                    </label>
                     <select id="critAcidity" class="select-apple" required>
                       <option value="Low" selected>Low</option>
                       <option value="Medium">Medium</option>
@@ -732,21 +775,41 @@
 
                   <!-- 6. Estimated Budget (RM) -->
                   <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critBudget">Estimated Budget (RM)</label>
+                    <label class="crit-label-small mm-field-label" for="critBudget">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <ellipse cx="12" cy="6" rx="7" ry="3" />
+                        <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+                        <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+                      </svg>
+                      <span>Estimated Budget (RM)</span>
+                    </label>
                     <input type="number" id="critBudget" class="select-apple matchmaker-num-input" min="0" step="any"
-                      placeholder="e.g. 2500">
+                      placeholder="e.g. 2,500">
                   </div>
 
-                  <!-- 7. Desired Quantity (kg) -->
-                  <div class="filter-step-mini">
-                    <label class="crit-label-small" for="critQuantity">Desired Quantity (kg)</label>
+                  <!-- 7. Desired Quantity (KG) -->
+                  <div class="filter-step-mini mm-qty-col">
+                    <label class="crit-label-small mm-field-label" for="critQuantity">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M6 7h12l1.5 13H4.5L6 7z" />
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+                      </svg>
+                      <span>Desired Quantity (KG)</span>
+                    </label>
                     <input type="number" id="critQuantity" class="select-apple matchmaker-num-input" min="1" step="any"
                       placeholder="e.g. 60">
                   </div>
 
-                  <!-- 8. Desired Flavour Notes (Compact Multi-Select Dropdown by Category + Custom Note) -->
+                  <!-- 8. Desired Flavour Notes (Multi-Select Dropdown + Chips) -->
                   <div class="filter-step-mini filter-step-full">
-                    <span class="crit-label-small" id="flavourGroupLabel">Desired Flavour Notes</span>
+                    <span class="crit-label-small mm-field-label" id="flavourGroupLabel">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                          d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75" />
+                      </svg>
+                      <span>Desired Flavour Notes</span>
+                    </span>
                     <div class="flavour-dropdown" id="flavourDropdown">
                       <button type="button" class="select-apple flavour-dropdown-trigger" id="flavourDropdownTrigger"
                         aria-expanded="false" aria-controls="flavourDropdownPanel"
@@ -875,8 +938,13 @@
                   </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block" id="btnCalculateMatch">
-                  Generate Custom Sourcing Brief
+                <button type="submit" class="btn btn-primary btn-block mm-submit-btn" id="btnCalculateMatch">
+                  <svg class="mm-sparkle-icon" viewBox="0 0 24 24" fill="currentColor" width="15" height="15"
+                    aria-hidden="true">
+                    <path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z" />
+                  </svg>
+                  <span>Generate Custom Sourcing Brief</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </button>
               </form>
 
@@ -936,7 +1004,8 @@
               </p>
               <a href="equipment-demo.html?category=sample-roasters" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Sample Roasters (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Sample Roasters (opens in a new tab)</span> <span
+                  aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -955,7 +1024,8 @@
               </p>
               <a href="equipment-demo.html?category=commercial-grinders" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Commercial Grinders (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Commercial Grinders (opens in a new tab)</span> <span
+                  aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -974,7 +1044,8 @@
               </p>
               <a href="equipment-demo.html?category=brewing-espresso" target="_blank" rel="noopener noreferrer"
                 class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Brewing and Espresso Equipment (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span>
+                View on Partner Website<span class="sr-only">: Brewing and Espresso Equipment (opens in a new
+                  tab)</span> <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </article>
@@ -998,7 +1069,8 @@
             <div class="faq-answer">
               <p>Each coffee is available as a <strong>1 kg evaluation pouch (RM 80.00)</strong> or a
                 <strong>5 kg pilot order (RM 212.50)</strong>. Samples let you cup and roast the coffee before
-                committing to a larger volume. Prices are indicative and shown in Malaysian Ringgit.</p>
+                committing to a larger volume. Prices are indicative and shown in Malaysian Ringgit.
+              </p>
             </div>
           </details>
 
@@ -1006,7 +1078,8 @@
             <summary class="faq-question">What is the minimum quantity for a wholesale order?</summary>
             <div class="faq-answer">
               <p>Wholesale orders start at <strong>60 kg</strong> (one standard jute bag). Custom volume contracts can
-                be discussed on FOB Toamasina or CIF Port Klang terms. Select &ldquo;Wholesale&rdquo; on a coffee card to
+                be discussed on FOB Toamasina or CIF Port Klang terms. Select &ldquo;Wholesale&rdquo; on a coffee card
+                to
                 pre-fill a quote request in the <a href="#contact">contact form</a>.</p>
             </div>
           </details>
@@ -1025,7 +1098,8 @@
             <div class="faq-answer">
               <p>The processing method shapes the cup. Our <strong>Highland Robusta</strong> is Natural (dry process),
                 <strong>Select Robusta</strong> is Washed (wet process) and <strong>Signature Robusta</strong> is
-                Honey processed. Read our <a href="journal-processing.html">coffee processing guide</a> for details.</p>
+                Honey processed. Read our <a href="journal-processing.html">coffee processing guide</a> for details.
+              </p>
             </div>
           </details>
 
@@ -1061,7 +1135,8 @@
                 after verification. Samples delivered in good condition cannot be returned because of phytosanitary
                 restrictions. See the
                 <button type="button" class="faq-inline-link" data-modal="modalRefund">Refund &amp; Cancellation
-                  Policy</button>.</p>
+                  Policy</button>.
+              </p>
             </div>
           </details>
         </div>
@@ -1086,7 +1161,8 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="contactName">Name *</label>
-                  <input type="text" id="contactName" class="form-input" placeholder="Your full name" autocomplete="name" required>
+                  <input type="text" id="contactName" class="form-input" placeholder="Your full name"
+                    autocomplete="name" required>
                 </div>
                 <div class="form-group">
                   <label for="contactRoastery">Company *</label>
@@ -1097,7 +1173,8 @@
 
               <div class="form-group">
                 <label for="contactEmail">Email *</label>
-                <input type="email" id="contactEmail" class="form-input" placeholder="you@company.com" autocomplete="email" required>
+                <input type="email" id="contactEmail" class="form-input" placeholder="you@company.com"
+                  autocomplete="email" required>
               </div>
 
               <!-- Optional Matchmaker Brief Prefill Helper -->
@@ -1134,7 +1211,8 @@
 
       <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40"
+            loading="lazy">
         </div>
         <div>
           <p class="footer-brand-name">MADECAF</p>
@@ -1142,48 +1220,12 @@
         </div>
       </div>
 
-      <div class="footer-grid footer-grid-extended">
+      <!-- Minimalist Footer Columns: BUSINESS POLICIES & FEEDBACK only -->
+      <div class="footer-grid footer-grid-simplified">
 
-        <nav class="footer-col" aria-labelledby="footerExploreHeading">
-          <h2 class="footer-heading" id="footerExploreHeading">EXPLORE</h2>
-          <ul class="footer-links">
-            <li><a href="index.html#catalogue">Coffee Collection</a></li>
-            <li><a href="index.html#embeddedMatchmaker">Coffee Matchmaker</a></li>
-            <li><a href="index.html#model">Value Chain</a></li>
-            <li><a href="index.html#equipment">Partner Equipment</a></li>
-            <li><a href="index.html#faq">FAQ</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-labelledby="footerAboutHeading">
-          <h2 class="footer-heading" id="footerAboutHeading">ABOUT MADECAF</h2>
-          <ul class="footer-links">
-            <li><a href="our-story.html">Our Story</a></li>
-            <li><a href="why-madagascar.html">Why Madagascar?</a></li>
-            <li><a href="journal.html">MADECAF Journal</a></li>
-            <li><a href="journal-processing.html">Coffee Processing Guide</a></li>
-          </ul>
-        </nav>
-
+        <!-- Column 1: BUSINESS POLICIES -->
         <div class="footer-col">
-          <h2 class="footer-heading">CONTACT</h2>
-          <ul class="footer-links">
-            <li>
-              <a href="https://wa.me/601160808293" target="_blank" rel="noopener noreferrer">
-                WhatsApp: +60 11 6080 8293<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/madecafmadagascar/" target="_blank" rel="noopener noreferrer">
-                Instagram: @madecafmadagascar<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li><a href="index.html#contact">Enquiry form</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h2 class="footer-heading">BUSINESS POLICIES</h2>
+          <h4 class="footer-heading">BUSINESS POLICIES</h4>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-modal="modalPrivacy">Privacy Policy</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modalTerms">Terms &amp; Conditions</button>
@@ -1297,7 +1339,8 @@
           <span class="modal-eyebrow">B2B SAMPLE ORDER CONFIRMATION</span>
           <h3 class="modal-title" id="checkoutModalTitle">Complete Sample Dispatch Request</h3>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -1318,18 +1361,21 @@
             </div>
             <div class="form-group">
               <label for="chkContactPerson">Contact Person *</label>
-              <input type="text" id="chkContactPerson" class="form-input" autocomplete="name" required placeholder="e.g. Alex Lim">
+              <input type="text" id="chkContactPerson" class="form-input" autocomplete="name" required
+                placeholder="e.g. Alex Lim">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="chkEmail">Email Address *</label>
-              <input type="email" id="chkEmail" class="form-input" autocomplete="email" required placeholder="alex@nusantaracoffee.my">
+              <input type="email" id="chkEmail" class="form-input" autocomplete="email" required
+                placeholder="alex@nusantaracoffee.my">
             </div>
             <div class="form-group">
               <label for="chkPhone">WhatsApp / Mobile Number *</label>
-              <input type="tel" id="chkPhone" class="form-input" autocomplete="tel" required placeholder="+60 12 345 6789">
+              <input type="tel" id="chkPhone" class="form-input" autocomplete="tel" required
+                placeholder="+60 12 345 6789">
             </div>
           </div>
 
@@ -1355,7 +1401,8 @@
     <div class="modal-card modal-compact">
       <div class="modal-header">
         <h3 class="modal-title" id="feedbackModalTitle">Share Your Feedback</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -1370,7 +1417,8 @@
 
           <div class="form-group">
             <label for="feedbackEmail">Email <span class="label-optional">(Optional)</span></label>
-            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com" autocomplete="email">
+            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com"
+              autocomplete="email">
           </div>
 
           <div class="form-group">
@@ -1396,7 +1444,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="privacyTitle">Privacy Policy &amp; Client Data Protection</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Information Collected</h4>
@@ -1434,7 +1483,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="termsTitle">Terms &amp; Conditions (B2B Green Coffee Sourcing)</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Scope &amp; Nature of Service</h4>
@@ -1471,7 +1521,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="deliveryTitle">Delivery Policy &amp; Shipping Guidelines</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Sample &amp; Pilot Order Delivery (1 kg &amp; 5 kg)</h4>
@@ -1508,7 +1559,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="refundTitle">Refund &amp; Cancellation Policy</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Order Cancellation Prior to Dispatch</h4>
@@ -1544,7 +1596,8 @@
     <div class="modal-card modal-compact modal-ai-policy">
       <div class="modal-header">
         <h3 class="modal-title" id="aiDisclosureTitle">AI Use &amp; Disclosure</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <p>
@@ -1573,7 +1626,7 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=2"></script>
 </body>
 
 </html>

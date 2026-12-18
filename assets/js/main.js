@@ -99,6 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
       origin: 'Madagascar',
       type: 'Green Robusta',
       process: 'Natural (Dry Process)',
+      image: 'assets/images/product-natural-robusta.png',
+      imageAlt: 'Highland Robusta Natural dry-process coffee cherries from Madagascar',
       description: 'Full-bodied with earthy notes, suitable for everyday coffee blends.',
       basePrice: 80.00,
       formats: {
@@ -113,6 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
       origin: 'Madagascar',
       type: 'Green Robusta',
       process: 'Washed (Wet Process)',
+      image: 'assets/images/product-washed-robusta.png',
+      imageAlt: 'Select Robusta Washed wet-process green coffee beans from Madagascar',
       description: 'A balanced coffee option for roasters seeking a versatile Robusta with a distinctive Malagasy origin.',
       basePrice: 80.00,
       formats: {
@@ -127,6 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
       origin: 'Madagascar',
       type: 'Green Robusta',
       process: 'Honey Process',
+      image: 'assets/images/product-honey-robusta.png',
+      imageAlt: 'Signature Robusta Honey-process coffee beans drying in Madagascar',
       description: 'A distinctive specialty option for roasters exploring different processing methods and signature blends.',
       basePrice: 80.00,
       formats: {
@@ -358,8 +364,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // =========================================================================
-  // 4. PRODUCT CATALOGUE CONTROLLERS (Tabs, Format Selector, Add to Cart)
+  // 4. PRODUCT DETAIL PAGE HYDRATION & CATALOGUE CONTROLLERS
   // =========================================================================
+  const productGrid = document.getElementById('productGrid');
   const catTabBtns = document.querySelectorAll('.cat-tab-btn');
   const catalogueStatus = document.getElementById('catalogueStatus');
 
@@ -1035,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnDoneFlavours.addEventListener('click', () => {
         addCustomNoteFromInput();
         closeFlavourDropdown();
-          flavourDropdownTrigger.focus();
+        flavourDropdownTrigger.focus();
       });
     }
 
@@ -1311,21 +1318,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageInput = document.getElementById('contactMessage');
     const nameInput = document.getElementById('contactName');
     const selectedCoffee = coffeeName || 'Malagasy Green Robusta';
+    const prefillText = `WHOLESALE INQUIRY: ${selectedCoffee} (MOQ 60 kg)\n\nHello MADECAF team, we would like to discuss wholesale availability and shipping terms for ${selectedCoffee}.`;
+
+    if (!contactSection) {
+      try {
+        sessionStorage.setItem('madecaf_wholesale_prefill', prefillText);
+      } catch (e) { /* ignore storage errors */ }
+      window.location.href = 'index.html#contact';
+      return;
+    }
 
     if (messageInput) {
-      messageInput.value = `WHOLESALE INQUIRY: ${selectedCoffee} (MOQ 60 kg)\n\nHello MADECAF team, we would like to discuss wholesale availability and shipping terms for ${selectedCoffee}.`;
+      messageInput.value = prefillText;
     }
 
     if (contactSection) {
       const headerEl = document.getElementById('mainHeader');
       const headerOffset = headerEl ? headerEl.offsetHeight : 65;
       const topPos = Math.ceil(contactSection.getBoundingClientRect().top + window.scrollY - headerOffset);
-      window.scrollTo({ top: Math.max(0, topPos), behavior: scrollBehavior });
-      if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+      if (nameInput) setTimeout(() => nameInput.focus(), 450);
     }
 
     showToast(`Wholesale inquiry for ${selectedCoffee} loaded into the Contact form.`);
   };
+
+  // Apply any cross-page wholesale inquiry prefill (e.g. from product.html)
+  try {
+    const pendingWholesale = sessionStorage.getItem('madecaf_wholesale_prefill');
+    const contactMsgEl = document.getElementById('contactMessage');
+    if (pendingWholesale && contactMsgEl) {
+      contactMsgEl.value = pendingWholesale;
+      sessionStorage.removeItem('madecaf_wholesale_prefill');
+    }
+  } catch (e) { /* ignore storage errors */ }
 
   // =========================================================================
   // 9. GENERAL MODALS (Privacy, Terms, Delivery, Refund, Close triggers)

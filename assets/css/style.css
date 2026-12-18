@@ -9400,3 +9400,615 @@ main>section:not(.hero-editorial-forest) .section-header {
     height: 245px;
   }
 }
+
+/* ==========================================================================
+   15H. SIMPLIFIED CATALOGUE CARDS, PRODUCT DETAIL PAGE & MOBILE VALUE CHAIN
+   ========================================================================== */
+
+/* --- Simplified Visual Catalogue Cards (index.html & product.html) --- */
+.product-card-compact .product-visual-link {
+  display: block;
+  text-decoration: none;
+}
+
+.product-card-compact .product-visual-link:hover .product-bean-photo {
+  transform: scale(1.03);
+}
+
+.product-card-compact .product-bean-photo {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-body-compact {
+  padding: 1.15rem 1.25rem 1.25rem !important;
+}
+
+.product-card-compact .product-title {
+  min-height: auto;
+  margin-bottom: 0.2rem !important;
+}
+
+.product-card-compact .product-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.product-card-compact .product-title a:hover {
+  color: #68311F;
+}
+
+.product-origin-line {
+  font-size: 0.84rem;
+  color: #55665B;
+  margin: 0 0 1rem;
+}
+
+.product-compact-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(19, 58, 39, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-indicative-price {
+  font-family: var(--font-editorial);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #133A27;
+}
+
+.product-view-btn {
+  padding: 0.45rem 0.9rem !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap;
+}
+
+/* --- Dedicated Product Detail Page (product.html) --- */
+.product-detail-section {
+  background-color: #F6F2EA;
+  padding: 2rem 0 3.25rem;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.10);
+}
+
+.product-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #133A27;
+  margin-bottom: 1.4rem;
+  transition: color 0.2s ease;
+}
+
+.product-detail-back:hover {
+  color: #68311F;
+}
+
+.product-detail-card {
+  display: grid !important;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.75rem;
+  align-items: start;
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(19, 58, 39, 0.12) !important;
+  border-radius: 4px !important;
+  padding: 2rem;
+}
+
+.product-detail-media {
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: #EFEAE0;
+  aspect-ratio: 1 / 1;
+}
+
+.product-detail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-detail-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-detail-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: #133A27;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.product-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  margin-bottom: 1.1rem;
+  border-top: 1px solid rgba(19, 58, 39, 0.12);
+  border-bottom: 1px solid rgba(19, 58, 39, 0.12);
+}
+
+.product-spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #68311F;
+  margin-bottom: 0.2rem;
+}
+
+.product-spec-val {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #14241B;
+}
+
+.product-detail-desc {
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: #374A3F;
+  margin: 0 0 1.35rem;
+}
+
+.product-detail-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #133A27;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.product-detail-guide-link:hover {
+  color: #68311F;
+}
+
+.other-coffees-section {
+  background-color: #FFFFFF;
+  padding: 2.75rem 0 3.25rem;
+}
+
+.other-coffees-heading {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  color: #133A27;
+  margin: 0 0 1.4rem;
+}
+
+.other-coffees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .product-detail-card {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.35rem;
+  }
+
+  .product-detail-media {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-specs-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .other-coffees-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Mobile-Only Value Chain Compaction (Desktop Untouched) --- */
+@media (max-width: 768px) {
+  .value-chain-timeline-section {
+    padding: 2.1rem 0 2.35rem !important;
+  }
+
+  .value-chain-timeline-section .section-header {
+    margin-bottom: 1.2rem;
+  }
+
+  .vc-timeline {
+    grid-template-columns: 1fr;
+    gap: 1.05rem;
+  }
+
+  .vc-step {
+    padding-bottom: 1.05rem;
+    border-bottom: 1px dashed rgba(150, 69, 46, 0.26);
+  }
+
+  .vc-step:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .vc-connector {
+    display: none;
+  }
+
+  .vc-step-top {
+    margin-bottom: 0.45rem;
+  }
+
+  .vc-step-illustration {
+    max-width: 132px;
+    height: 102px;
+  }
+
+  .vc-step-copy {
+    max-width: 340px;
+  }
+
+  .vc-step-title {
+    font-size: 1.02rem;
+    margin-bottom: 0.28rem;
+  }
+
+  .vc-step-desc {
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 420px) {
+  .vc-step-illustration {
+    max-width: 118px;
+    height: 92px;
+  }
+}
+
+/* ==========================================================================
+   15I. COFFEE MATCHMAKER — LUMINOUS IVORY & FOREST GREEN EDITORIAL REDESIGN
+   ========================================================================== */
+
+.matchmaker-standalone-section.mm-editorial-section {
+  position: relative;
+  background-color: #F6F2EA !important;
+  padding: 2.4rem 0 2.65rem !important;
+  border-top: 1px solid rgba(27, 59, 37, 0.08);
+  border-bottom: 1px solid rgba(27, 59, 37, 0.10) !important;
+  overflow: hidden;
+}
+
+/* Organic Left-Edge Madagascar Coffee Photograph */
+.mm-bg-visual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(30%, 380px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mm-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+
+.mm-bg-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(246, 242, 234, 0) 22%, rgba(246, 242, 234, 0.80) 64%, #F6F2EA 92%);
+}
+
+.mm-editorial-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Two-Column Editorial Composition */
+#serviceSourcingCard.mm-editorial-grid {
+  display: grid !important;
+  grid-template-columns: 0.86fr 1.14fr !important;
+  gap: 2rem !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Left Column: Pure Editorial Identity Placed Cleanly on Uniform Ivory */
+.mm-intro-col {
+  padding-left: clamp(3.5rem, 11vw, 9.5rem);
+  padding-right: 0.25rem;
+}
+
+.mm-mobile-photo {
+  display: none;
+}
+
+.mm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #6B4423;
+  margin-bottom: 0.55rem;
+}
+
+.mm-hero-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.62rem, 2.3vw, 2.12rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #1B3B25;
+  margin: 0 0 0.7rem;
+}
+
+.mm-hero-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2E3C34;
+  max-width: 30ch;
+  margin: 0;
+}
+
+/* Right Column: Compact Elevated Luminous Form Surface */
+#serviceSourcingCard .matchmaker-embedded.mm-form-card {
+  position: relative;
+  background-color: #FDFBF7 !important;
+  border: 1px solid rgba(27, 59, 37, 0.09) !important;
+  border-left: 1px solid rgba(27, 59, 37, 0.09) !important;
+  border-radius: 10px !important;
+  padding: 1.45rem 1.7rem !important;
+  box-shadow: 0 14px 34px -20px rgba(42, 34, 24, 0.15) !important;
+  overflow: visible;
+}
+
+.mm-leaf-watermark {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 3.75rem;
+  width: 120px;
+  height: 120px;
+  color: #8A7963;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mm-card-title,
+#serviceSourcingCard .matchmaker-embedded-form,
+#serviceSourcingCard .match-result-box {
+  position: relative;
+  z-index: 1;
+}
+
+.mm-card-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+  font-weight: 600;
+  color: #1B3B25;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+/* 3-Column Reference Form Grid */
+#serviceSourcingCard .matchmaker-embedded-grid.mm-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.78rem 0.95rem;
+  margin-bottom: 1.05rem;
+}
+
+#serviceSourcingCard .mm-qty-col {
+  grid-column: 1 / 2;
+}
+
+#serviceSourcingCard .filter-step-full {
+  grid-column: 1 / -1;
+}
+
+#serviceSourcingCard .crit-label-small.mm-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #1E2C23 !important;
+  margin-bottom: 0.32rem;
+}
+
+#serviceSourcingCard .mm-field-label svg {
+  width: 13px;
+  height: 13px;
+  color: #6B4423;
+  flex-shrink: 0;
+}
+
+#serviceSourcingCard .select-apple,
+#serviceSourcingCard .flavour-dropdown-trigger,
+#serviceSourcingCard .matchmaker-num-input {
+  background-color: #FFFFFF !important;
+  color: #1B2820 !important;
+  border: 1px solid rgba(27, 59, 37, 0.18) !important;
+  border-radius: 6px !important;
+  min-height: 36px;
+  padding-top: 0.38rem;
+  padding-bottom: 0.38rem;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 2px rgba(27, 59, 37, 0.03);
+}
+
+#serviceSourcingCard .select-apple:focus,
+#serviceSourcingCard .flavour-dropdown-trigger:focus,
+#serviceSourcingCard .matchmaker-num-input:focus {
+  border-color: #27462C !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(39, 70, 44, 0.12);
+}
+
+/* Selected Flavour Chips (Warm Sand / Cream Pills) */
+#serviceSourcingCard .flavour-selected-tags {
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+#serviceSourcingCard .flavour-tag-chip {
+  background-color: #EFE9D9 !important;
+  color: #2A362C !important;
+  border: 1px solid rgba(138, 121, 99, 0.25) !important;
+  border-radius: 5px !important;
+  padding: 0.22rem 0.52rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 500;
+}
+
+#serviceSourcingCard .flavour-tag-remove {
+  color: #A67C37 !important;
+}
+
+/* Deep Forest Green Primary CTA Button */
+#serviceSourcingCard #btnCalculateMatch.mm-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background-color: #27462C !important;
+  border: 1px solid #27462C !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  padding: 0.68rem 1.25rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -10px rgba(27, 59, 37, 0.45);
+}
+
+#serviceSourcingCard #btnCalculateMatch.mm-submit-btn:hover {
+  background-color: #1B3520 !important;
+  border-color: #1B3520 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+.mm-sparkle-icon {
+  color: #E5BC54;
+  flex-shrink: 0;
+}
+
+/* Harmonized Result Box Inside Luminous Card */
+#serviceSourcingCard .match-result-box {
+  background-color: #F6F2EA !important;
+  border: 1px solid rgba(27, 59, 37, 0.14) !important;
+  border-left: 3px solid #27462C !important;
+  border-radius: 6px !important;
+  margin-top: 1.25rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .mm-bg-visual {
+    display: none;
+  }
+
+  #serviceSourcingCard.mm-editorial-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+
+  .mm-intro-col {
+    padding: 0;
+  }
+
+  .mm-mobile-photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.35rem;
+    background-color: #EAE3D5;
+  }
+
+  .mm-mobile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+  }
+
+  .mm-hero-title br {
+    display: none;
+  }
+
+  .mm-hero-desc {
+    max-width: 54ch;
+  }
+
+  #serviceSourcingCard .matchmaker-embedded.mm-form-card {
+    border-top: 1px solid rgba(27, 59, 37, 0.09) !important;
+    padding: 1.65rem 1.5rem !important;
+  }
+
+  #serviceSourcingCard .matchmaker-embedded-grid.mm-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .matchmaker-standalone-section.mm-editorial-section {
+    padding: 2.35rem 0 2.65rem !important;
+  }
+
+  .mm-mobile-photo {
+    height: 185px;
+    margin-bottom: 1.1rem;
+  }
+
+  #serviceSourcingCard .matchmaker-embedded.mm-form-card {
+    padding: 1.35rem 1.15rem !important;
+  }
+
+  #serviceSourcingCard .matchmaker-embedded-grid.mm-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  #serviceSourcingCard .mm-qty-col {
+    grid-column: auto;
+  }
+
+  .mm-leaf-watermark {
+    display: none;
+  }
+}
