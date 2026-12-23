@@ -10191,7 +10191,16 @@ main>section:not(.hero-editorial-forest) .section-header {
   }
 }
 
-/* Full-screen Mobile Hero (desktop untouched) */
+/* Full-screen Hero (Desktop & Mobile) */
+@media (min-width: 769px) {
+  .hero-section.hero-editorial-forest {
+    min-height: calc(100vh - 68px) !important;
+    min-height: calc(100dvh - 68px) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-section.hero-editorial-forest {
     min-height: calc(100svh - 110px) !important;
