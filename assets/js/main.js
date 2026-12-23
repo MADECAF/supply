@@ -1201,14 +1201,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageInput = document.getElementById('contactMessage');
     const contactSection = document.getElementById('contact');
     const nameInput = document.getElementById('contactName');
+    const fullBriefText = `${lastMatch.formattedBrief}\n\nHello MADECAF team, please review our qualitative preferences above so we can discuss sourcing possibilities together.`;
+
+    if (!contactSection) {
+      try {
+        sessionStorage.setItem('madecaf_wholesale_prefill', fullBriefText);
+      } catch (e) { /* ignore storage errors */ }
+      window.location.href = 'contact.html';
+      return;
+    }
 
     if (messageInput) {
       if (!messageInput.value.includes('CUSTOM SOURCING BRIEF')) {
         messageInput.value = messageInput.value
           ? `${messageInput.value}\n\n${lastMatch.formattedBrief}`
-          : `${lastMatch.formattedBrief}\n\nHello MADECAF team, please review our qualitative preferences above so we can discuss sourcing possibilities together.`;
+          : fullBriefText;
       } else {
-        messageInput.value = `${lastMatch.formattedBrief}\n\nHello MADECAF team, please review our qualitative preferences above so we can discuss sourcing possibilities together.`;
+        messageInput.value = fullBriefText;
       }
     }
 
@@ -1324,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         sessionStorage.setItem('madecaf_wholesale_prefill', prefillText);
       } catch (e) { /* ignore storage errors */ }
-      window.location.href = 'index.html#contact';
+      window.location.href = 'contact.html';
       return;
     }
 
@@ -1343,13 +1352,14 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Wholesale inquiry for ${selectedCoffee} loaded into the Contact form.`);
   };
 
-  // Apply any cross-page wholesale inquiry prefill (e.g. from product.html)
+  // Apply any cross-page sourcing brief or wholesale inquiry prefill
   try {
     const pendingWholesale = sessionStorage.getItem('madecaf_wholesale_prefill');
     const contactMsgEl = document.getElementById('contactMessage');
     if (pendingWholesale && contactMsgEl) {
       contactMsgEl.value = pendingWholesale;
       sessionStorage.removeItem('madecaf_wholesale_prefill');
+      showToast('Your sourcing details have been loaded into the Contact form.');
     }
   } catch (e) { /* ignore storage errors */ }
 

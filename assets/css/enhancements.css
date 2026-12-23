@@ -416,7 +416,7 @@ html {
 }
 
 .footer-grid.footer-grid-extended {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem 2.75rem;
 }
 
@@ -535,79 +535,6 @@ html {
 
 .footer-apple .copyright-text {
   font-size: 0.76rem !important;
-}
-
-/* Compact Mobile Footer (tight line height, 2-column layout, fits 1 screen) */
-@media (max-width: 640px) {
-  .footer-apple {
-    padding: 1.5rem 0 1.1rem !important;
-  }
-
-  .footer-apple .footer-brand-header {
-    margin-bottom: 0.9rem !important;
-    padding-bottom: 0.75rem !important;
-    gap: 0.65rem !important;
-  }
-
-  .footer-apple .footer-brand-name {
-    font-size: 0.98rem !important;
-  }
-
-  .footer-apple .footer-tagline {
-    font-size: 0.76rem !important;
-  }
-
-  .footer-apple .footer-grid.footer-grid-extended {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1.05rem 1rem !important;
-    margin-bottom: 0.95rem !important;
-  }
-
-  .footer-apple .footer-heading {
-    margin-bottom: 0.35rem !important;
-    font-size: 0.68rem !important;
-  }
-
-  .footer-apple .footer-links {
-    gap: 0.16rem !important;
-  }
-
-  .footer-apple .footer-links li {
-    margin: 0 !important;
-  }
-
-  .footer-apple .footer-links a,
-  .footer-apple .footer-link-btn {
-    padding: 0.14rem 0 !important;
-    min-height: 0 !important;
-    font-size: 0.79rem !important;
-    line-height: 1.32 !important;
-  }
-
-  .footer-apple .footer-social-links {
-    gap: 0.45rem !important;
-    margin-top: 0.15rem !important;
-  }
-
-  .footer-apple .footer-social-icon-link {
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  .footer-apple .footer-feedback-btn {
-    padding: 0.42rem 0.7rem !important;
-    font-size: 0.76rem !important;
-  }
-
-  .footer-apple .footer-bottom {
-    padding-top: 0.7rem !important;
-    gap: 0.45rem !important;
-  }
-
-  .footer-apple .copyright-text {
-    font-size: 0.7rem !important;
-    line-height: 1.35 !important;
-  }
 }
 
 /* --- Dialogs & drawer: keep content within small viewports --- */

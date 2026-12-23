@@ -10190,3 +10190,13 @@ main>section:not(.hero-editorial-forest) .section-header {
     font-size: 0.85rem !important;
   }
 }
+
+/* Full-screen Mobile Hero (desktop untouched) */
+@media (max-width: 768px) {
+  .hero-section.hero-editorial-forest {
+    min-height: calc(100svh - 110px) !important;
+    min-height: calc(100dvh - 110px) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+}

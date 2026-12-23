@@ -247,11 +247,11 @@
       weight: 2.4,
       en: {
         body: 'Payment terms (TT, LC or Malaysian business banking) are confirmed upon quote acceptance. For lot-specific specs or custom volumes, message us directly on WhatsApp (<strong>+60 11 6080 8293</strong>) or via the contact form.',
-        link: { text: 'Go to Contact →', href: 'index.html#contact' }
+        link: { text: 'Go to Contact →', href: 'contact.html' }
       },
       fr: {
         body: 'Le paiement (TT, LC ou banque malaisienne) est confirmé à l’acceptation du devis. Pour des specs par lot ou des volumes spécifiques, écrivez-nous sur WhatsApp (<strong>+60 11 6080 8293</strong>) ou via le formulaire.',
-        link: { text: 'Aller au contact →', href: 'index.html#contact' }
+        link: { text: 'Aller au contact →', href: 'contact.html' }
       }
     },
     {
@@ -272,15 +272,15 @@
   const FALLBACK = {
     en: {
       body: 'I don’t have verified details for that specific question. Try asking about <em>harvest seasons, regions, Natural/Washed/Honey, roasting, storage</em> or <em>samples &amp; shipping</em> — or reach our team directly.',
-      link: { text: 'Ask MADECAF on Contact →', href: 'index.html#contact' }
+      link: { text: 'Ask MADECAF on Contact →', href: 'contact.html' }
     },
     fr: {
       body: 'Je n’ai pas d’information vérifiée pour cette question précise. Essayez par exemple <em>récoltes, régions, Natural/Washed/Honey, torréfaction, stockage</em> ou <em>échantillons</em> — ou contactez notre équipe.',
-      link: { text: 'Contacter MADECAF →', href: 'index.html#contact' }
+      link: { text: 'Contacter MADECAF →', href: 'contact.html' }
     },
     ms: {
       body: 'Saya tiada maklumat yang disahkan buat masa ini untuk soalan tersebut. Cuba tanya tentang <em>musim tuai, kawasan, pemprosesan, sangai</em> atau <em>sampel &amp; penghantaran</em> — atau hubungi pasukan kami.',
-      link: { text: 'Hubungi MADECAF →', href: 'index.html#contact' }
+      link: { text: 'Hubungi MADECAF →', href: 'contact.html' }
     }
   };
 
