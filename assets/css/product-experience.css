@@ -505,9 +505,10 @@ body[data-coffee="p3"] {
   }
 
   .product-detail-media {
-    height: 240px !important;
-    max-height: 240px !important;
-    aspect-ratio: auto;
+    max-width: 100% !important;
+    height: 205px !important;
+    max-height: 205px !important;
+    aspect-ratio: auto !important;
   }
 
   .pdp-stages-rail {

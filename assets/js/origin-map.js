@@ -109,6 +109,11 @@
         contentBox.style.animation = 'none';
         void contentBox.offsetHeight;
         contentBox.style.animation = '';
+
+        // On mobile, scroll gently to the revealed region info so it's immediately visible
+        if (window.innerWidth <= 900) {
+          contentBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
     };
 

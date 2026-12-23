@@ -410,6 +410,48 @@
 .meta-dot-shipping::before { background: #133A27; }
 
 @media (max-width: 600px) {
+  .about-page-banner {
+    padding: 1.05rem 0 1.15rem !important;
+  }
+
+  .about-page-banner .about-page-title {
+    font-size: 1.45rem !important;
+  }
+
+  .about-page-banner .about-page-subtitle {
+    font-size: 0.82rem !important;
+  }
+
+  .story-band.story-band-ivory {
+    padding: 1.25rem 0 1.75rem !important;
+  }
+
+  .madagascar-map-svg {
+    max-height: 320px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  .origin-map-visual {
+    padding: 0.85rem !important;
+  }
+
+  .harvest-calendar-box {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+  }
+
+  .origin-region-spotlight {
+    margin: 0.35rem 0 1rem;
+    padding-top: 0.85rem;
+  }
+
+  .spotlight-title {
+    font-size: 1.35rem;
+  }
+
   .spotlight-photo {
     height: 185px;
   }
