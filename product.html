@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#114228">
   <title>Coffee Details | MADECAF</title>
-  <meta name="description" content="Explore Malagasy Robusta green coffee specifications, sourcing formats and sample ordering options from MADECAF.">
+  <meta name="description"
+    content="Explore Malagasy Robusta green coffee specifications, sourcing formats and sample ordering options from MADECAF.">
   <meta name="keywords"
     content="green coffee, robusta coffee, madagascar coffee, malaysian roasters, coffee sourcing, fine robusta, sample cupping, B2B coffee">
   <meta name="author" content="MADECAF">
@@ -30,8 +31,10 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
+  <link rel="stylesheet" href="assets/css/product-experience.css?v=8">
+  <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -144,36 +147,68 @@
         <article class="product-card product-detail-card" data-id="p1" id="productDetailCard">
           <div class="product-detail-media">
             <img id="detailImage" src="assets/images/product-natural-robusta.png"
-              alt="Highland Robusta Natural dry-process coffee cherries from Madagascar"
-              class="product-detail-img">
+              alt="Highland Robusta Natural dry-process coffee cherries from Madagascar" class="product-detail-img">
           </div>
 
           <div class="product-detail-info">
+            <p class="pdp-meta-line">
+              <span id="detailType">Green Robusta</span>
+              <span class="pdp-meta-sep" aria-hidden="true">&middot;</span>
+              <span id="detailProcess">Natural (Dry Process)</span>
+            </p>
             <h1 class="product-detail-title" id="detailName">Highland Robusta</h1>
-
-            <div class="product-specs-grid" aria-label="Coffee specifications">
-              <div>
-                <span class="product-spec-label">Origin</span>
-                <span class="product-spec-val" id="detailOrigin">Madagascar</span>
-              </div>
-              <div>
-                <span class="product-spec-label">Coffee Type</span>
-                <span class="product-spec-val" id="detailType">Green Robusta</span>
-              </div>
-              <div>
-                <span class="product-spec-label">Processing Method</span>
-                <span class="product-spec-val" id="detailProcess">Natural (Dry Process)</span>
-              </div>
-            </div>
 
             <p class="product-detail-desc" id="detailDesc">
               Full-bodied with earthy notes, suitable for everyday coffee blends.
             </p>
 
+            <!-- Interactive Sensory Profile right beside the photo -->
+            <div class="pdp-sensory-inline" id="pdpSensoryBlock">
+              <div class="pdp-sensory-header">
+                <span class="pdp-sensory-title">Sensory Profile</span>
+                <div class="pdp-roast-tabs" role="group" aria-label="Select roast level">
+                  <button type="button" class="pdp-roast-tab" data-roast="light" aria-pressed="false">Light</button>
+                  <button type="button" class="pdp-roast-tab is-active" data-roast="medium" aria-pressed="true">Medium</button>
+                  <button type="button" class="pdp-roast-tab" data-roast="dark" aria-pressed="false">Dark</button>
+                </div>
+              </div>
+
+              <div class="pdp-sensory-visual-row">
+                <div class="pdp-flavor-wheel" id="pdpFlavorWheel" aria-hidden="true"></div>
+                <div class="pdp-bars-list">
+                  <div class="pdp-bar-row">
+                    <span class="pdp-bar-label">Body</span>
+                    <div class="pdp-bar-track"><div class="pdp-bar-fill" id="bar-body"></div></div>
+                    <span class="pdp-bar-word" id="word-body">Full</span>
+                  </div>
+                  <div class="pdp-bar-row">
+                    <span class="pdp-bar-label">Sweetness</span>
+                    <div class="pdp-bar-track"><div class="pdp-bar-fill" id="bar-sweetness"></div></div>
+                    <span class="pdp-bar-word" id="word-sweetness">High</span>
+                  </div>
+                  <div class="pdp-bar-row">
+                    <span class="pdp-bar-label">Clarity</span>
+                    <div class="pdp-bar-track"><div class="pdp-bar-fill" id="bar-clarity"></div></div>
+                    <span class="pdp-bar-word" id="word-clarity">Rounded</span>
+                  </div>
+                  <div class="pdp-bar-row">
+                    <span class="pdp-bar-label">Acidity</span>
+                    <div class="pdp-bar-track"><div class="pdp-bar-fill" id="bar-acidity"></div></div>
+                    <span class="pdp-bar-word" id="word-acidity">Low</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pdp-notes-row">
+                <span class="pdp-notes-pill">Taste Notes</span>
+                <div class="pdp-notes-icons" id="pdpNotesIcons" aria-label="Indicative taste notes"></div>
+              </div>
+              <p class="pdp-sensory-note">Indicative guide by process &amp; roast &mdash; not a guaranteed cupping score.</p>
+            </div>
+
             <!-- Format Selector (Reusing exact existing selector & cart logic) -->
             <div class="format-selector" data-base-price="80.00" data-base-name="Highland Robusta">
-              <span class="format-label" id="formatLabelDetail">Select Sourcing Format:</span>
-              <div class="format-options" role="group" aria-labelledby="formatLabelDetail">
+              <div class="format-options" role="group" aria-label="Select Sourcing Format">
                 <button type="button" class="format-opt active" aria-pressed="true" data-format="1kg"
                   data-label="1 kg Sample">
                   <span class="opt-name">1 kg Sample</span>
@@ -208,19 +243,68 @@
                 </svg>
               </button>
             </div>
-
-            <a href="journal-processing.html" class="product-detail-guide-link">
-              Learn about Natural, Washed &amp; Honey processing &rarr;
-            </a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="other-coffees-section" aria-labelledby="otherCoffeesTitle">
+    <!-- Frameless 4-Stage Grain Transformation Journey -->
+    <section class="pdp-experience-section" id="pdpExperience" aria-label="From Cherry to Cup">
       <div class="container">
-        <h2 class="other-coffees-heading" id="otherCoffeesTitle">Other Coffees in Our Collection</h2>
-        <div class="other-coffees-grid" id="otherCoffeesGrid"></div>
+        <div class="pdp-transform-wrap">
+          <div class="pdp-transform-head">
+            <h2 class="pdp-transform-title">From Cherry to Cup</h2>
+          </div>
+
+          <div class="pdp-stages-rail" role="group" aria-label="Coffee transformation stages">
+            <button type="button" class="pdp-stage-btn is-active" data-stage="0" aria-pressed="true">
+              <span class="pdp-stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="15" r="4"></circle>
+                  <circle cx="15" cy="15" r="4"></circle>
+                  <path d="M12 11c0-4 2-6 5-7"></path>
+                </svg>
+              </span>
+              <span class="pdp-stage-name">01 Cherry</span>
+            </button>
+
+            <button type="button" class="pdp-stage-btn" data-stage="1" aria-pressed="false">
+              <span class="pdp-stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <line x1="12" y1="3" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="21"></line>
+                  <line x1="3" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="21" y2="12"></line>
+                </svg>
+              </span>
+              <span class="pdp-stage-name">02 Processing</span>
+            </button>
+
+            <button type="button" class="pdp-stage-btn" data-stage="2" aria-pressed="false">
+              <span class="pdp-stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(-22 12 12)"></ellipse>
+                  <path d="M9.5 6.2c1.8 3.2 1.8 8.2 4.4 11.4"></path>
+                </svg>
+              </span>
+              <span class="pdp-stage-name">03 Green Bean</span>
+            </button>
+
+            <button type="button" class="pdp-stage-btn" data-stage="3" aria-pressed="false">
+              <span class="pdp-stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v6a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V8z"></path>
+                  <line x1="6" y1="21" x2="14" y2="21"></line>
+                </svg>
+              </span>
+              <span class="pdp-stage-name">04 Roasted Cup</span>
+            </button>
+          </div>
+
+          <p class="pdp-stage-caption" id="pdpStageCaption" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -232,7 +316,8 @@
 
       <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40"
+            loading="lazy">
         </div>
         <div>
           <p class="footer-brand-name">MADECAF</p>
@@ -398,7 +483,8 @@
           <span class="modal-eyebrow">B2B SAMPLE ORDER CONFIRMATION</span>
           <h3 class="modal-title" id="checkoutModalTitle">Complete Sample Dispatch Request</h3>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -419,18 +505,21 @@
             </div>
             <div class="form-group">
               <label for="chkContactPerson">Contact Person *</label>
-              <input type="text" id="chkContactPerson" class="form-input" autocomplete="name" required placeholder="e.g. Alex Lim">
+              <input type="text" id="chkContactPerson" class="form-input" autocomplete="name" required
+                placeholder="e.g. Alex Lim">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="chkEmail">Email Address *</label>
-              <input type="email" id="chkEmail" class="form-input" autocomplete="email" required placeholder="alex@nusantaracoffee.my">
+              <input type="email" id="chkEmail" class="form-input" autocomplete="email" required
+                placeholder="alex@nusantaracoffee.my">
             </div>
             <div class="form-group">
               <label for="chkPhone">WhatsApp / Mobile Number *</label>
-              <input type="tel" id="chkPhone" class="form-input" autocomplete="tel" required placeholder="+60 12 345 6789">
+              <input type="tel" id="chkPhone" class="form-input" autocomplete="tel" required
+                placeholder="+60 12 345 6789">
             </div>
           </div>
 
@@ -456,7 +545,8 @@
     <div class="modal-card modal-compact">
       <div class="modal-header">
         <h3 class="modal-title" id="feedbackModalTitle">Share Your Feedback</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
         <p class="modal-sub">
@@ -471,7 +561,8 @@
 
           <div class="form-group">
             <label for="feedbackEmail">Email <span class="label-optional">(Optional)</span></label>
-            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com" autocomplete="email">
+            <input type="email" id="feedbackEmail" class="form-input" placeholder="you@company.com"
+              autocomplete="email">
           </div>
 
           <div class="form-group">
@@ -497,7 +588,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="privacyTitle">Privacy Policy &amp; Client Data Protection</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Information Collected</h4>
@@ -535,7 +627,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="termsTitle">Terms &amp; Conditions (B2B Green Coffee Sourcing)</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Scope &amp; Nature of Service</h4>
@@ -572,7 +665,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="deliveryTitle">Delivery Policy &amp; Shipping Guidelines</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Sample &amp; Pilot Order Delivery (1 kg &amp; 5 kg)</h4>
@@ -609,7 +703,8 @@
     <div class="modal-card modal-lg">
       <div class="modal-header">
         <h3 class="modal-title" id="refundTitle">Refund &amp; Cancellation Policy</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <h4>1. Order Cancellation Prior to Dispatch</h4>
@@ -645,7 +740,8 @@
     <div class="modal-card modal-compact modal-ai-policy">
       <div class="modal-header">
         <h3 class="modal-title" id="aiDisclosureTitle">AI Use &amp; Disclosure</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span aria-hidden="true">&times;</span></button>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><span
+            aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body legal-text-content">
         <p>
@@ -674,7 +770,9 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/product-experience.js?v=4" defer></script>
+  <script src="assets/js/assistant.js?v=4" defer></script>
 </body>
 
 </html>

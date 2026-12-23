@@ -9633,7 +9633,7 @@ main>section:not(.hero-editorial-forest) .section-header {
   background: linear-gradient(90deg, rgba(246, 242, 234, 0) 22%, rgba(246, 242, 234, 0.80) 64%, #F6F2EA 92%);
 }
 
-.mm-editorial-section > .container {
+.mm-editorial-section>.container {
   position: relative;
   z-index: 1;
 }
@@ -9922,5 +9922,197 @@ main>section:not(.hero-editorial-forest) .section-header {
 
   .mm-leaf-watermark {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   15J. LANDING PAGE B2B SIMPLIFICATION POLISH
+   ========================================================================== */
+.product-card-compact .product-card-summary {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: #425348;
+  margin: 0.25rem 0 1.15rem;
+}
+
+.catalogue-tabs .cat-tab-btn {
+  padding: 0.55rem 1.1rem;
+  min-height: 40px;
+}
+
+.mm-editorial-section .mm-field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #1B3B25;
+}
+
+/* ==========================================================================
+   15K. HEADER SINGLE-LINE SAFETY (PUBLISHED SITE SIZING PRESERVED)
+   ========================================================================== */
+.nav-links {
+  flex-wrap: nowrap;
+}
+
+.nav-link,
+.nav-dropdown-trigger {
+  white-space: nowrap;
+}
+
+@media (max-width: 1160px) and (min-width: 769px) {
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-wa-pill .wa-label {
+    display: none;
+  }
+
+  .nav-wa-pill {
+    padding: 0.38rem 0.56rem;
+  }
+}
+
+/* ==========================================================================
+   15L. ORIGIN REEL SPLIT LAYOUT — TEXT LEFT, VIDEO RIGHT (DARK COFFEE BROWN)
+   ========================================================================== */
+.cinema-section {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #4B3427 0%, #3E2A1F 100%) !important;
+  padding: 2.85rem 0 3rem !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.cinema-section::before,
+.cinema-section::after {
+  content: none !important;
+}
+
+.cinema-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.cinema-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.cinema-editorial-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.cinema-section .cinema-lead-title {
+  font-family: var(--font-editorial, "Playfair Display", Georgia, serif) !important;
+  font-size: clamp(1.45rem, 1.95vw, 1.85rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.015em !important;
+  color: #F6F2EA !important;
+  margin: 0 !important;
+}
+
+.cinema-rule-left {
+  display: block;
+  width: 40px;
+  height: 1.5px;
+  background: #C47255;
+  opacity: 0.9;
+  margin: 1rem 0 1.05rem;
+}
+
+.cinema-intro-body {
+  border-left: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cinema-section .cinema-intro-body p {
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 0.94rem !important;
+  line-height: 1.58 !important;
+  color: #EDE4D6 !important;
+  margin: 0 !important;
+}
+
+.cinema-section .cinema-theater {
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.cinema-section .canvas-viewport-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #140D09 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 22px 52px -10px rgba(24, 14, 9, 0.48), 0 8px 18px rgba(24, 14, 9, 0.25) !important;
+  overflow: hidden;
+}
+
+.cinema-section .canvas-viewport-wrapper::after {
+  content: none;
+}
+
+.cinema-section .promo-video-player {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0 !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.cinema-section .cinema-glow {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .cinema-split-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cinema-section .cinema-lead-title {
+    font-size: clamp(1.38rem, 3.6vw, 1.7rem) !important;
+  }
+
+  .cinema-rule-left {
+    margin: 0.75rem 0 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinema-section {
+    padding: 1.85rem 0 2.15rem !important;
+  }
+
+  .cinema-section .cinema-lead-title {
+    font-size: 1.32rem !important;
+    line-height: 1.24 !important;
+  }
+
+  .cinema-section .cinema-intro-body p {
+    font-size: 0.9rem !important;
+    line-height: 1.52 !important;
   }
 }

@@ -31,8 +31,9 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=29">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
+  <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -99,7 +100,7 @@
             <li><a href="#catalogue" class="nav-dropdown-link">Coffee Collection</a></li>
             <li><a href="#embeddedMatchmaker" class="nav-dropdown-link">Coffee
                 Matchmaker</a></li>
-            <li><a href="#equipment" class="nav-dropdown-link">Partner Equipment</a></li>
+            <li><a href="equipment.html" class="nav-dropdown-link">Equipment &amp; Accessories</a></li>
           </ul>
         </li>
         <li><a href="#model" class="nav-link">Value Chain</a></li>
@@ -195,84 +196,27 @@
     <!-- Section 2: Immersive Cinema & Promotional Video Showcase (Reintroduced Original Video Slot) -->
     <section class="cinema-section" id="cinema" aria-label="The Madagascar Origin Reel">
       <div class="container">
-        <div class="cinema-header text-center">
-          <h2 class="cinema-title">The Madagascar Origin Reel</h2>
-        </div>
+        <div class="cinema-split-layout">
+          <div class="cinema-editorial-intro">
+            <h2 class="cinema-lead-title">Madagascar is home to extraordinary coffees, shaped by its diverse and distinctive terroirs.</h2>
+            <span class="cinema-rule-left" aria-hidden="true"></span>
+            <div class="cinema-intro-body">
+              <p>Yet, despite this richness and potential, Malagasy coffee remains largely underrepresented in the global specialty coffee scene.</p>
+              <p>At MADECAF, we believe it's time to change that and bring the richness of Madagascar's coffee closer to the world.</p>
+            </div>
+          </div>
 
-        <!-- Wide Immersive Video / Canvas Container (Ready for Future AI Promotional Video Drop-in) -->
-        <div class="cinema-theater" id="cinemaTheater" data-video-slot="madagascar-promo">
-          <div class="cinema-glow" id="cinemaGlow" aria-hidden="true"></div>
+          <!-- Wide Immersive Video Container -->
+          <div class="cinema-theater" id="cinemaTheater" data-video-slot="madagascar-promo">
+            <div class="cinema-glow" id="cinemaGlow" aria-hidden="true"></div>
 
-          <div class="canvas-viewport-wrapper">
-            <!--
-              PROMOTIONAL VIDEO DROP-IN SLOT:
-              To replace the interactive origin reel with your final AI promotional video,
-              place your file in assets/video/madecaf-promo.mp4 and uncomment the <video> tag below:
-
-              <video class="promo-video-player" autoplay muted loop playsinline controls
-                poster="assets/images/hero-madagascar-harvest.jpg">
+            <div class="canvas-viewport-wrapper">
+              <video class="promo-video-player" id="originReelVideo" autoplay muted loop playsinline controls
+                preload="auto" poster="assets/images/hero-madagascar-harvest.jpg"
+                aria-label="MADECAF brand film: Discover Madagascar, One bean at a time">
                 <source src="assets/video/madecaf-promo.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
               </video>
-            -->
-            <canvas id="cinemaCanvas" width="1280" height="620" role="img"
-              aria-label="Animated story reel of Malagasy coffee origin, harvesting, sorting and cupping"></canvas>
-
-            <!-- Center Play Overlay (Shown Only When Paused) -->
-            <button type="button" class="canvas-play-center" id="canvasPlayCenter" aria-label="Play Origin Reel">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="8 5 19 12 8 19 8 5"></polygon>
-              </svg>
-            </button>
-
-            <!-- Cinema Controls HUD -->
-            <div class="cinema-hud">
-              <div class="hud-top-row">
-                <span class="hud-scene-tag" id="hudSceneTag">SCENE 1 / 4: TERROIR &amp; INDIGENOUS CANOPY</span>
-                <span class="hud-timer" id="hudTimer">00:00 / 00:40</span>
-              </div>
-
-              <div class="hud-progress-bar" id="progressBarContainer" role="slider" tabindex="0"
-                aria-label="Reel timeline" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"
-                aria-valuetext="0 of 40 seconds">
-                <div class="hud-progress-fill" id="progressBarFill">
-                  <span class="hud-progress-handle" id="progressHandle"></span>
-                </div>
-              </div>
-
-              <div class="hud-bottom-row">
-                <div class="hud-left-controls">
-                  <button type="button" class="hud-btn" id="hudPlayToggle" aria-label="Pause origin reel">
-                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                    </svg>
-                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <rect x="6" y="4" width="4" height="16"></rect>
-                      <rect x="14" y="4" width="4" height="16"></rect>
-                    </svg>
-                  </button>
-
-                  <div class="hud-chapters" role="group" aria-label="Reel chapters">
-                    <button type="button" class="chapter-btn active" data-seek="0" aria-pressed="true">01
-                      Origin</button>
-                    <button type="button" class="chapter-btn" data-seek="10" aria-pressed="false">02
-                      Harvest</button>
-                    <button type="button" class="chapter-btn" data-seek="20" aria-pressed="false">03
-                      Roasting</button>
-                    <button type="button" class="chapter-btn" data-seek="30" aria-pressed="false">04
-                      Cupping</button>
-                  </div>
-                </div>
-
-                <button type="button" class="hud-btn" id="hudFullscreen" aria-label="Toggle fullscreen">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <polyline points="9 21 3 21 3 15"></polyline>
-                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                  </svg>
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -857,83 +801,6 @@
       </div>
     </section>
 
-    <!-- Dedicated Coffee Equipment & Accessories Section (Compact 3-Column Grid) -->
-    <section class="equipment-section equipment-editorial-section" id="equipment">
-      <div class="container">
-        <div class="section-header text-center">
-          <h2 class="section-title">Coffee Equipment &amp; Accessories</h2>
-          <p class="section-sub">
-            Explore coffee equipment and accessories to support your coffee preparation and
-            roasting needs.
-          </p>
-        </div>
-
-        <div class="equipment-compact-grid">
-          <!-- Equipment 1: Sample Roasters -->
-          <article class="equipment-compact-item">
-            <div class="equipment-compact-media">
-              <img src="assets/images/sample-roaster-studio.jpg" alt="Compact professional coffee sample roaster"
-                class="equipment-card-img" loading="lazy">
-            </div>
-            <div class="equipment-compact-content">
-              <h3 class="equipment-card-title">Sample Roasters</h3>
-              <p class="equipment-card-desc">
-                Compact sample roasters used to test coffee samples, evaluate bean batches, and develop roast profiles
-                before larger production.
-              </p>
-              <a href="equipment-demo.html?category=sample-roasters" target="_blank" rel="noopener noreferrer"
-                class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Sample Roasters (opens in a new tab)</span> <span
-                  aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Equipment 2: Commercial Grinders -->
-          <article class="equipment-compact-item">
-            <div class="equipment-compact-media">
-              <img src="assets/images/commercial-grinder.jpg" alt="Professional commercial coffee grinder"
-                class="equipment-card-img" loading="lazy">
-            </div>
-            <div class="equipment-compact-content">
-              <h3 class="equipment-card-title">Commercial Grinders</h3>
-              <p class="equipment-card-desc">
-                Professional grinders designed to grind beans with consistent particle size for cupping evaluation,
-                espresso, and filter brewing.
-              </p>
-              <a href="equipment-demo.html?category=commercial-grinders" target="_blank" rel="noopener noreferrer"
-                class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Commercial Grinders (opens in a new tab)</span> <span
-                  aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Equipment 3: Brewing and Espresso Equipment -->
-          <article class="equipment-compact-item">
-            <div class="equipment-compact-media">
-              <img src="assets/images/espresso-machine-studio.jpg" alt="Professional commercial espresso machine"
-                class="equipment-card-img" loading="lazy">
-            </div>
-            <div class="equipment-compact-content">
-              <h3 class="equipment-card-title">Brewing and Espresso Equipment</h3>
-              <p class="equipment-card-desc">
-                Commercial espresso machines and brewing equipment for temperature stability and balanced extraction in
-                roasteries and coffee businesses.
-              </p>
-              <a href="equipment-demo.html?category=brewing-espresso" target="_blank" rel="noopener noreferrer"
-                class="btn btn-outline equipment-partner-cta">
-                View on Partner Website<span class="sr-only">: Brewing and Espresso Equipment (opens in a new
-                  tab)</span> <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Frequently Asked Questions (static, native disclosure widgets) -->
-
     <!-- Section H: Simplified Single Contact Section -->
     <section class="contact-section contact-section-clean" id="contact">
       <div class="container">
@@ -1002,7 +869,8 @@
 
       <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40"
+            loading="lazy">
         </div>
         <div>
           <p class="footer-brand-name">MADECAF</p>
@@ -1018,7 +886,7 @@
             <li><a href="#catalogue">Coffee Collection</a></li>
             <li><a href="#embeddedMatchmaker">Coffee Matchmaker</a></li>
             <li><a href="#model">Value Chain</a></li>
-            <li><a href="#equipment">Partner Equipment</a></li>
+            <li><a href="equipment.html">Equipment &amp; Accessories</a></li>
             <li><a href="faq.html">FAQ</a></li>
           </ul>
         </nav>
@@ -1456,6 +1324,7 @@
 
   <!-- Core JavaScript -->
   <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/assistant.js?v=4" defer></script>
 </body>
 
 </html>

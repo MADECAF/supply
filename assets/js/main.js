@@ -1524,14 +1524,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (galleryTrack) {
     const galleryReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Duplicate slides once for seamless continuous looping (hidden from assistive tech)
-    const originalSlides = Array.from(galleryTrack.children);
-    originalSlides.forEach(slide => {
-      const clone = slide.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      galleryTrack.appendChild(clone);
-    });
-
     let userPaused = galleryReducedMotion;
     let interactionPaused = false;
     let isDragging = false;
@@ -1539,15 +1531,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let dragStartScroll = 0;
     let resumeTimer = null;
     let lastTimestamp = null;
+    let scrollDirection = 1;
     const pixelsPerSecond = 34; // Calm, unhurried editorial pace
 
-    const getLoopSpan = () => Math.max(1, galleryTrack.scrollWidth / 2);
+    const getLoopSpan = () => Math.max(1, galleryTrack.scrollWidth - galleryTrack.clientWidth);
 
     const updateProgressBar = () => {
       if (!galleryProgressFill) return;
-      const loopSpan = getLoopSpan();
-      const normalized = ((galleryTrack.scrollLeft % loopSpan) + loopSpan) % loopSpan;
-      const pct = Math.max(12, Math.min(100, (normalized / loopSpan) * 100));
+      const maxScroll = getLoopSpan();
+      const pct = maxScroll <= 1 ? 100 : Math.max(12, Math.min(100, (galleryTrack.scrollLeft / maxScroll) * 100));
       galleryProgressFill.style.width = `${pct.toFixed(1)}%`;
     };
 
@@ -1570,12 +1562,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const tick = (timestamp) => {
       if (lastTimestamp !== null && !userPaused && !interactionPaused && !isDragging) {
         const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
-        const loopSpan = getLoopSpan();
-        let nextScroll = galleryTrack.scrollLeft + pixelsPerSecond * dt;
-        if (nextScroll >= loopSpan) {
-          nextScroll -= loopSpan;
+        const maxScroll = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
+        if (maxScroll > 0) {
+          let nextScroll = galleryTrack.scrollLeft + pixelsPerSecond * dt * scrollDirection;
+          if (nextScroll >= maxScroll) {
+            nextScroll = maxScroll;
+            scrollDirection = -1;
+          } else if (nextScroll <= 0) {
+            nextScroll = 0;
+            scrollDirection = 1;
+          }
+          galleryTrack.scrollLeft = nextScroll;
         }
-        galleryTrack.scrollLeft = nextScroll;
         updateProgressBar();
       }
       lastTimestamp = timestamp;

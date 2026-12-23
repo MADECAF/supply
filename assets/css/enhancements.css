@@ -83,6 +83,7 @@ html {
 /* Tablet / small laptop: the full desktop bar does not fit, so drop the
    secondary items (social links and currency are repeated elsewhere) */
 @media (min-width: 769px) and (max-width: 1180px) {
+
   .nav-actions .nav-social-group,
   .currency-tag {
     display: none;
@@ -112,6 +113,7 @@ html {
 }
 
 @media (max-width: 768px) {
+
   .nav-links .nav-link,
   .nav-dropdown-link {
     min-height: 44px;
@@ -130,6 +132,7 @@ html {
 }
 
 @media (max-width: 600px) {
+
   /* Social links are repeated in the footer */
   .nav-actions .nav-social-group {
     display: none;
@@ -193,6 +196,7 @@ html {
 
 /* --- Comfortable touch targets on touch screens --- */
 @media (pointer: coarse) {
+
   .footer-links a,
   .footer-link-btn,
   .chapter-btn,
@@ -485,8 +489,52 @@ html {
 @media (max-width: 520px) {
   .footer-grid.footer-grid-extended {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.35rem;
   }
+}
+
+/* Compact Global Footer Sizing */
+.footer-apple {
+  padding: 2rem 0 1.2rem !important;
+}
+
+.footer-apple .footer-brand-header {
+  margin-bottom: 1.15rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.footer-apple .footer-grid.footer-grid-extended {
+  gap: 1.25rem 2rem !important;
+  margin-bottom: 1.2rem !important;
+}
+
+.footer-apple .footer-heading {
+  margin-bottom: 0.55rem !important;
+  font-size: 0.72rem !important;
+}
+
+.footer-apple .footer-links {
+  gap: 0.34rem !important;
+}
+
+.footer-apple .footer-links a,
+.footer-apple .footer-link-btn {
+  font-size: 0.84rem !important;
+  line-height: 1.35 !important;
+}
+
+.footer-apple .footer-social-icon-link {
+  width: 34px;
+  height: 34px;
+}
+
+.footer-apple .footer-bottom {
+  padding-top: 0.85rem !important;
+  margin-top: 0 !important;
+}
+
+.footer-apple .copyright-text {
+  font-size: 0.76rem !important;
 }
 
 /* --- Dialogs & drawer: keep content within small viewports --- */
@@ -518,9 +566,9 @@ html {
   }
 }
 
-.service-card-horizontal > *,
-.matchmaker-embedded-grid > *,
-.form-row > * {
+.service-card-horizontal>*,
+.matchmaker-embedded-grid>*,
+.form-row>* {
   min-width: 0;
 }
 
@@ -556,6 +604,7 @@ summary {
 
 /* --- Windows High Contrast / forced colours --- */
 @media (forced-colors: active) {
+
   .btn,
   .cart-pill-btn,
   .format-opt,
@@ -573,6 +622,7 @@ summary {
 
 /* --- Print: content only --- */
 @media print {
+
   .skip-link,
   .announcement-bar,
   .navbar-wrapper,

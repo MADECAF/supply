@@ -1,0 +1,534 @@
+/* ==========================================================================
+   MADECAF Product Detail — Frameless Magazine Showcase
+   (Unique subtle accent per coffee: Natural / Washed / Honey)
+   ========================================================================== */
+#productDetailCard {
+  --pdp-accent: #9A4C32;
+}
+
+#productDetailCard[data-id="p1"],
+body[data-coffee="p1"] {
+  --pdp-accent: #9A4C32;
+  /* Natural — warm cherry terracotta */
+}
+
+#productDetailCard[data-id="p2"],
+body[data-coffee="p2"] {
+  --pdp-accent: #1E5D42;
+  /* Washed — crisp botanical emerald */
+}
+
+#productDetailCard[data-id="p3"],
+body[data-coffee="p3"] {
+  --pdp-accent: #A96B1F;
+  /* Honey — warm golden amber */
+}
+
+/* 1. Smooth Opening Animation */
+@keyframes pdpRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pdpRevealMedia {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.product-detail-card.is-entering .product-detail-media {
+  animation: pdpRevealMedia 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.product-detail-card.is-entering .product-detail-info {
+  animation: pdpRevealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+/* Main Frameless Split Layout (clean, restored working proportions) */
+.product-detail-section {
+  background: #F6F2EA !important;
+  padding: 1.25rem 0 1.75rem !important;
+}
+
+.product-detail-section>.container,
+.pdp-experience-section>.container {
+  max-width: 1020px;
+}
+
+.product-detail-back {
+  display: inline-block;
+  margin-bottom: 0.9rem !important;
+  font-size: 0.82rem !important;
+  color: #365242 !important;
+  text-decoration: none;
+}
+
+.product-detail-back:hover {
+  color: var(--pdp-accent) !important;
+}
+
+.product-detail-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+  gap: 2rem !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.product-detail-media {
+  position: relative;
+  width: 100% !important;
+  max-width: 350px !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 350px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 48px -16px rgba(19, 42, 28, 0.28) !important;
+}
+
+.product-detail-img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-detail-media:hover .product-detail-img {
+  transform: scale(1.03);
+}
+
+.product-detail-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.25rem 0 !important;
+}
+
+.pdp-meta-line {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--pdp-accent, #9A4C32);
+  margin: 0 0 0.35rem;
+}
+
+.pdp-meta-sep {
+  margin: 0 0.35rem;
+  opacity: 0.65;
+}
+
+.product-detail-title {
+  font-size: clamp(1.85rem, 2.7vw, 2.35rem) !important;
+  line-height: 1.12 !important;
+  color: #133A27 !important;
+  margin: 0 0 0.55rem !important;
+}
+
+.product-detail-desc {
+  font-size: 0.94rem !important;
+  line-height: 1.54 !important;
+  color: #3E4F44 !important;
+  margin: 0 0 1.05rem !important;
+  max-width: 48ch;
+}
+
+/* Inline Interactive Sensory Profile right beside the photo */
+.pdp-sensory-inline {
+  padding: 0.85rem 0 0.95rem;
+  margin-bottom: 1rem;
+  border-top: 1px solid rgba(19, 58, 39, 0.12);
+  border-bottom: 1px solid rgba(19, 58, 39, 0.12);
+}
+
+.pdp-sensory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.pdp-sensory-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #133A27;
+}
+
+.pdp-roast-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.pdp-roast-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.5rem 0.32rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #5C6F63;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.pdp-roast-tab::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  right: 0.3rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--pdp-accent, #9A4C32);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.pdp-roast-tab.is-active,
+.pdp-roast-tab:hover {
+  color: #133A27;
+}
+
+.pdp-roast-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.pdp-sensory-visual-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.pdp-flavor-wheel {
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-flavor-wheel svg {
+  width: 92px;
+  height: 92px;
+  display: block;
+}
+
+.pdp-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.pdp-notes-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(19, 58, 39, 0.12);
+  flex-wrap: wrap;
+}
+
+.pdp-notes-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4A3525;
+  background: rgba(154, 76, 50, 0.1);
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pdp-notes-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.pdp-note-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 52px;
+}
+
+.pdp-note-chip svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.pdp-note-chip span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #2C3D32;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .pdp-sensory-visual-row {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .pdp-flavor-wheel,
+  .pdp-flavor-wheel svg {
+    width: 74px;
+    height: 74px;
+  }
+
+  .pdp-notes-icons {
+    gap: 0.65rem;
+  }
+}
+
+.pdp-bar-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.pdp-bar-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #1B3B25;
+}
+
+.pdp-bar-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(19, 58, 39, 0.1);
+  overflow: hidden;
+}
+
+.pdp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #133A27 0%, var(--pdp-accent, #9A4C32) 100%);
+  width: 0;
+  transition: width 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdp-bar-word {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5C6F63;
+  text-align: right;
+}
+
+.pdp-sensory-note {
+  font-size: 0.69rem;
+  font-style: italic;
+  color: #6B7970;
+  margin: 0.55rem 0 0;
+}
+
+/* Compact Format Selector (frameless!) */
+.product-detail-info .format-selector {
+  padding: 0 !important;
+  margin: 0 0 0.85rem !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.product-detail-info .product-action-row {
+  margin: 0 !important;
+}
+
+#productDetailCard .btn-add-cart {
+  background-color: #8F3F26 !important;
+  border-color: #8F3F26 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px -4px rgba(143, 63, 38, 0.35);
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+#productDetailCard .btn-add-cart:hover {
+  background-color: #77321D !important;
+  border-color: #77321D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -6px rgba(119, 50, 29, 0.42);
+}
+
+/* Only From Cherry to Cup right underneath (frameless on #F6F2EA) */
+.pdp-experience-section {
+  background: #F6F2EA;
+  padding: 0.5rem 0 2.35rem;
+  border-top: none;
+}
+
+.pdp-transform-wrap {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(19, 58, 39, 0.12);
+}
+
+.pdp-transform-head {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.pdp-transform-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #133A27;
+  margin: 0;
+}
+
+.pdp-stages-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 760px;
+  margin: 0 auto 0.75rem;
+}
+
+.pdp-stages-rail::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 20px;
+  height: 1.5px;
+  background: rgba(19, 58, 39, 0.14);
+  z-index: 0;
+}
+
+.pdp-stage-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  color: #56685E;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pdp-stage-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F6F2EA;
+  border: 1.5px solid rgba(19, 58, 39, 0.2);
+  color: #133A27;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.pdp-stage-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pdp-stage-btn:hover .pdp-stage-icon {
+  border-color: var(--pdp-accent, #9A4C32);
+  transform: translateY(-2px);
+}
+
+.pdp-stage-btn.is-active {
+  color: #133A27;
+}
+
+.pdp-stage-btn.is-active .pdp-stage-icon {
+  background: var(--pdp-accent, #133A27);
+  border-color: var(--pdp-accent, #133A27);
+  color: #F6F2EA;
+  transform: scale(1.08);
+  box-shadow: 0 8px 18px -6px rgba(19, 42, 28, 0.32);
+}
+
+.pdp-stage-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pdp-stage-caption {
+  min-height: 1.65rem;
+  max-width: 58ch;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #36453C;
+  transition: opacity 0.22s ease;
+}
+
+@media (max-width: 820px) {
+  .product-detail-card {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .product-detail-media {
+    height: 240px !important;
+    max-height: 240px !important;
+    aspect-ratio: auto;
+  }
+
+  .pdp-stages-rail {
+    gap: 0.45rem;
+  }
+
+  .pdp-stage-name {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .product-detail-card.is-entering .product-detail-media,
+  .product-detail-card.is-entering .product-detail-info {
+    animation: none;
+  }
+
+  .pdp-bar-fill,
+  .pdp-stage-icon,
+  .product-detail-img {
+    transition: none;
+  }
+}

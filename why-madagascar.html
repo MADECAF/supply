@@ -16,8 +16,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
+  <link rel="stylesheet" href="assets/css/origin-map.css?v=3">
+  <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -68,7 +70,7 @@
             <li><a href="index.html#catalogue" class="nav-dropdown-link">Coffee Collection</a></li>
             <li><a href="index.html#embeddedMatchmaker" class="nav-dropdown-link">Coffee
                 Matchmaker</a></li>
-            <li><a href="index.html#equipment" class="nav-dropdown-link">Partner Equipment</a></li>
+          <li><a href="equipment.html" class="nav-dropdown-link">Equipment &amp; Accessories</a></li>
           </ul>
         </li>
         <li><a href="index.html#model" class="nav-link">Value Chain</a></li>
@@ -118,11 +120,11 @@
       <div class="container">
         <div class="origin-map-layout origin-map-prominent">
 
-          <!-- Cartographic Map of Madagascar (Real Coastline Projection & Verified Project Localities) -->
+          <!-- Cartographic Map of Madagascar (Interactive Regions + Harvest Calendar) -->
           <div class="origin-map-visual reveal-story">
             <svg viewBox="0 0 430 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="madagascar-map-svg"
               role="img"
-              aria-label="Geographic map of Madagascar showing the coffee-growing localities of Sambirano, Masomeloka and Mananjary">
+              aria-label="Interactive geographic map of Madagascar showing Sambirano, Masomeloka and Mananjary">
               <defs>
                 <linearGradient id="madagascarLandGrad" x1="160" y1="38" x2="220" y2="510"
                   gradientUnits="userSpaceOnUse">
@@ -203,33 +205,36 @@
                 transform="rotate(-72 155 280)">MADAGASCAR</text>
 
               <!-- Locality 1: Sambirano (13.68°S, 48.45°E -> 226.5, 97.7) -->
-              <g>
-                <circle cx="226.5" cy="97.7" r="13" fill="#133A27" fill-opacity="0.14" />
-                <circle cx="226.5" cy="97.7" r="5.5" fill="#133A27" stroke="#F6F2EA" stroke-width="2" />
-                <polyline points="232 97.7 288 86 302 86" stroke="#133A27" stroke-width="1.15" fill="none" />
-                <text x="307" y="84" fill="#133A27" font-family="Space Grotesk, sans-serif" font-size="11.5"
+              <g class="map-pin" data-region="sambirano" role="button" tabindex="0" aria-pressed="false"
+                aria-label="Explore Sambirano coffee region">
+                <circle class="map-pin-halo" cx="226.5" cy="97.7" r="13" />
+                <circle class="map-pin-dot" cx="226.5" cy="97.7" r="5.5" />
+                <polyline class="map-pin-line" points="232 97.7 288 86 302 86" stroke-width="1.15" fill="none" />
+                <text class="map-pin-label" x="307" y="84" font-family="Space Grotesk, sans-serif" font-size="11.5"
                   font-weight="700" letter-spacing="0.8">SAMBIRANO</text>
                 <text x="307" y="97" fill="#3B6B4F" font-family="Plus Jakarta Sans, sans-serif"
                   font-size="9.5">North-West Valley</text>
               </g>
 
               <!-- Locality 2: Masomeloka (20.23°S, 48.66°E -> 233.3, 323.7) -->
-              <g>
-                <circle cx="233.3" cy="323.7" r="13" fill="#133A27" fill-opacity="0.14" />
-                <circle cx="233.3" cy="323.7" r="5.5" fill="#133A27" stroke="#F6F2EA" stroke-width="2" />
-                <polyline points="239 323.7 288 312 302 312" stroke="#133A27" stroke-width="1.15" fill="none" />
-                <text x="307" y="310" fill="#133A27" font-family="Space Grotesk, sans-serif" font-size="11.5"
+              <g class="map-pin" data-region="masomeloka" role="button" tabindex="0" aria-pressed="false"
+                aria-label="Explore Masomeloka coffee region">
+                <circle class="map-pin-halo" cx="233.3" cy="323.7" r="13" />
+                <circle class="map-pin-dot" cx="233.3" cy="323.7" r="5.5" />
+                <polyline class="map-pin-line" points="239 323.7 288 312 302 312" stroke-width="1.15" fill="none" />
+                <text class="map-pin-label" x="307" y="310" font-family="Space Grotesk, sans-serif" font-size="11.5"
                   font-weight="700" letter-spacing="0.8">MASOMELOKA</text>
                 <text x="307" y="323" fill="#3B6B4F" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Eastern
                   Coast</text>
               </g>
 
               <!-- Locality 3: Mananjary (21.23°S, 48.34°E -> 222.9, 358.2) -->
-              <g>
-                <circle cx="222.9" cy="358.2" r="13" fill="#133A27" fill-opacity="0.14" />
-                <circle cx="222.9" cy="358.2" r="5.5" fill="#133A27" stroke="#F6F2EA" stroke-width="2" />
-                <polyline points="228.5 358.2 288 368 302 368" stroke="#133A27" stroke-width="1.15" fill="none" />
-                <text x="307" y="366" fill="#133A27" font-family="Space Grotesk, sans-serif" font-size="11.5"
+              <g class="map-pin" data-region="mananjary" role="button" tabindex="0" aria-pressed="false"
+                aria-label="Explore Mananjary coffee region">
+                <circle class="map-pin-halo" cx="222.9" cy="358.2" r="13" />
+                <circle class="map-pin-dot" cx="222.9" cy="358.2" r="5.5" />
+                <polyline class="map-pin-line" points="228.5 358.2 288 368 302 368" stroke-width="1.15" fill="none" />
+                <text class="map-pin-label" x="307" y="366" font-family="Space Grotesk, sans-serif" font-size="11.5"
                   font-weight="700" letter-spacing="0.8">MANANJARY</text>
                 <text x="307" y="379" fill="#3B6B4F" font-family="Plus Jakarta Sans, sans-serif"
                   font-size="9.5">South-Eastern Coast</text>
@@ -258,11 +263,30 @@
                 <span>Madagascar landmass</span>
               </span>
             </div>
+            <p class="map-hint-text">Click a region pin to reveal its story and harvest calendar.</p>
+
+            <!-- Synchronized 12-Month Harvest & Shipping Calendar -->
+            <div class="harvest-calendar-box" aria-label="Annual harvest and export calendar">
+              <div class="harvest-cal-header">
+                <h3 class="harvest-cal-title">Harvest &amp; Export Calendar</h3>
+                <span class="harvest-cal-region" id="harvestCalRegion">Mananjary</span>
+              </div>
+              <div class="harvest-cal-grid" id="harvestCalGrid"></div>
+              <div class="harvest-cal-legend">
+                <span class="harvest-legend-item">
+                  <span class="harvest-legend-dot is-harvest" aria-hidden="true"></span>
+                  <span>Main harvest window</span>
+                </span>
+                <span class="harvest-legend-item">
+                  <span class="harvest-legend-dot is-shipping" aria-hidden="true"></span>
+                  <span>Peak export shipping</span>
+                </span>
+              </div>
+            </div>
           </div>
 
           <!-- Regions & Heritage Editorial Column -->
           <div class="origin-map-copy reveal-story">
-            <span class="about-editorial-label">COFFEE HERITAGE &amp; REGIONS</span>
             <h2 class="about-editorial-heading">An Island of Distinct Robusta Terroirs</h2>
             <p class="about-editorial-text" style="margin-bottom: 2rem;">
               Coffee is deeply woven into Madagascar’s agricultural heritage. Grown under native agroforestry canopies
@@ -270,36 +294,17 @@
               and valley microclimates.
             </p>
 
-            <div class="origin-regions-list">
-              <div class="origin-region-item">
-                <span class="origin-region-num">01</span>
-                <div>
-                  <h3>Mananjary</h3>
-                  <p>Southeastern coastal growing area rooted in Madagascar’s traditional Robusta cultivation.</p>
+            <!-- Frameless Region Spotlight (reveals on pin click) -->
+            <div class="origin-region-spotlight is-idle" id="regionSpotlight" aria-live="polite">
+              <div class="spotlight-idle-msg" id="spotlightIdle">
+                <p class="spotlight-idle-text">Select a locality on the map.</p>
+              </div>
+              <div class="spotlight-content" id="spotlightContent" hidden>
+                <div class="spotlight-body">
+                  <h3 class="spotlight-title" id="spotlightTitle">Mananjary</h3>
+                  <p class="spotlight-desc" id="spotlightDesc"></p>
                 </div>
               </div>
-              <div class="origin-region-item">
-                <span class="origin-region-num">02</span>
-                <div>
-                  <h3>Sambirano</h3>
-                  <p>Fertile northern valley where coffee trees grow alongside rich agroforestry biodiversity.</p>
-                </div>
-              </div>
-              <div class="origin-region-item">
-                <span class="origin-region-num">03</span>
-                <div>
-                  <h3>Masomeloka</h3>
-                  <p>Eastern coffee-growing zone contributing expressive Robusta green coffee lots.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="why-inline-note">
-              <p>
-                Across these growing areas, coffee is prepared through <strong>Natural</strong>, <strong>Washed</strong>
-                and <strong>Honey</strong> methods, offering professional buyers distinct cup expressions to evaluate.
-              </p>
-              <a href="index.html#catalogue" class="journal-read-link">Explore Our Coffee Collection &rarr;</a>
             </div>
           </div>
         </div>
@@ -344,7 +349,7 @@
             <li><a href="index.html#catalogue">Coffee Collection</a></li>
             <li><a href="index.html#embeddedMatchmaker">Coffee Matchmaker</a></li>
             <li><a href="index.html#model">Value Chain</a></li>
-            <li><a href="index.html#equipment">Partner Equipment</a></li>
+            <li><a href="equipment.html">Equipment &amp; Accessories</a></li>
             <li><a href="faq.html">FAQ</a></li>
           </ul>
         </nav>
@@ -648,8 +653,10 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=5"></script>
 
+  <script src="assets/js/origin-map.js?v=4" defer></script>
+  <script src="assets/js/assistant.js?v=4" defer></script>
 </body>
 
 </html>

@@ -15,8 +15,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
+  <link rel="stylesheet" href="assets/css/story-interactive.css?v=2">
+  <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
 
 <body class="bg-parchment text-botanical">
@@ -122,97 +124,88 @@
       </div>
     </section>
 
-    <!-- Deep Forest Green Editorial Band: Expressive Our Mission & Our Vision (No Numbers) -->
+    <!-- Deep Forest Green Editorial Band: Interactive Mission / Vision Switcher -->
     <section class="story-mission-vision-band">
       <div class="container">
-        <div class="story-mv-grid">
-          <article class="story-mv-col reveal-story">
-            <h2 class="story-mv-grand-title">Our Mission</h2>
-            <span class="story-mv-accent-rule" aria-hidden="true"></span>
-            <h3 class="story-mv-heading">Establishing Malagasy Robusta in Malaysia</h3>
-            <p class="story-mv-text">
-              To establish Malagasy Robusta coffee in the Malaysian market by providing professional coffee businesses
-              with access to coffee sourced from Madagascar, supported by clear product information and tailored
-              sourcing solutions.
+        <div class="mv-switcher-wrap">
+          <div class="mv-tabs" role="tablist" aria-label="Mission and Vision">
+            <button type="button" class="mv-tab is-active" role="tab" aria-selected="true" data-mv="mission">Our Mission</button>
+            <button type="button" class="mv-tab" role="tab" aria-selected="false" data-mv="vision">Our Vision</button>
+          </div>
+          <div class="mv-panel is-active" data-mv-panel="mission">
+            <p class="mv-statement">
+              Establishing Malagasy Robusta in Malaysia with clear product information and tailored sourcing solutions.
             </p>
-          </article>
-
-          <article class="story-mv-col reveal-story">
-            <h2 class="story-mv-grand-title">Our Vision</h2>
-            <span class="story-mv-accent-rule" aria-hidden="true"></span>
-            <h3 class="story-mv-heading">Promoting Malagasy Coffee Internationally</h3>
-            <p class="story-mv-text">
-              To promote the recognition of Malagasy coffee internationally, highlighting its origin, diversity and
-              potential while building opportunities in global coffee markets.
+          </div>
+          <div class="mv-panel" data-mv-panel="vision">
+            <p class="mv-statement">
+              Promoting the recognition of Malagasy coffee internationally through its origin, diversity and potential.
             </p>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Rethought Expressive Editorial USP Grid (Warm Ivory Ground) -->
+    <!-- Frameless Interactive USP Pillars (Warm Ivory Ground) -->
     <section class="usp-editorial-band" aria-label="What Distinguishes MADECAF">
       <div class="container">
-        <div class="usp-editorial-header reveal-story">
-          <div>
-            <span class="about-editorial-label">WHY MADECAF</span>
-            <h2 class="usp-editorial-main-title">A New Perspective on Malagasy Coffee</h2>
+        <h2 class="usp-editorial-main-title reveal-story">A New Perspective on Malagasy Coffee</h2>
+
+        <div class="usp-interactive-wrap">
+          <div class="usp-pillars-row" role="tablist" aria-label="What distinguishes MADECAF">
+            <button type="button" class="usp-pillar-btn is-active" role="tab" aria-selected="true" data-usp="origin">
+              <span class="usp-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+                  <circle cx="12" cy="10" r="2.3"></circle>
+                </svg>
+              </span>
+              <span class="usp-pillar-label">Undiscovered Origin</span>
+            </button>
+            <button type="button" class="usp-pillar-btn" role="tab" aria-selected="false" data-usp="character">
+              <span class="usp-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="12" rx="5.8" ry="8.4" transform="rotate(-22 12 12)"></ellipse>
+                  <path d="M9.6 6.2c1.7 3.2 1.7 8.2 4.3 11.4"></path>
+                </svg>
+              </span>
+              <span class="usp-pillar-label">Robusta Character</span>
+            </button>
+            <button type="button" class="usp-pillar-btn" role="tab" aria-selected="false" data-usp="exploration">
+              <span class="usp-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <line x1="12" y1="2.5" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="21.5"></line>
+                  <line x1="2.5" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="21.5" y2="12"></line>
+                  <line x1="5.3" y1="5.3" x2="7.1" y2="7.1"></line>
+                  <line x1="16.9" y1="16.9" x2="18.7" y2="18.7"></line>
+                </svg>
+              </span>
+              <span class="usp-pillar-label">Three Processes</span>
+            </button>
+            <button type="button" class="usp-pillar-btn" role="tab" aria-selected="false" data-usp="perspective">
+              <span class="usp-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polygon points="15.5 8.5 13.8 13.8 8.5 15.5 10.2 10.2 15.5 8.5"></polygon>
+                </svg>
+              </span>
+              <span class="usp-pillar-label">Fresh Perspective</span>
+            </button>
           </div>
-          <p class="usp-editorial-sub">
-            Built around discovery, sensory diversity and origin character, introducing professional buyers to
-            a coffee heritage still waiting to be explored.
-          </p>
-        </div>
 
-        <div class="usp-editorial-grid">
-          <article class="usp-editorial-item reveal-story">
-            <span class="usp-editorial-num">01</span>
-            <div class="usp-editorial-body">
-              <h3 class="usp-editorial-title">An Undiscovered Origin</h3>
-              <p class="usp-editorial-text">
-                Introducing Madagascar as a coffee origin with agricultural heritage and character still largely
-                unexplored in the international market.
-              </p>
-            </div>
-          </article>
-
-          <article class="usp-editorial-item reveal-story">
-            <span class="usp-editorial-num">02</span>
-            <div class="usp-editorial-body">
-              <h3 class="usp-editorial-title">Distinctive Robusta Character</h3>
-              <p class="usp-editorial-text">
-                Revealing the depth, structure and sensory potential of Malagasy Robusta beyond conventional
-                perceptions.
-              </p>
-            </div>
-          </article>
-
-          <article class="usp-editorial-item reveal-story">
-            <span class="usp-editorial-num">03</span>
-            <div class="usp-editorial-body">
-              <h3 class="usp-editorial-title">More Than One Way to Explore</h3>
-              <p class="usp-editorial-text">
-                Exploring natural, washed and honey preparation profiles alongside accessible sample and commercial
-                formats for informed evaluation.
-              </p>
-            </div>
-          </article>
-
-          <article class="usp-editorial-item reveal-story">
-            <span class="usp-editorial-num">04</span>
-            <div class="usp-editorial-body">
-              <h3 class="usp-editorial-title">A Fresh Market Perspective</h3>
-              <p class="usp-editorial-text">
-                Bringing renewed attention to Madagascar’s coffee heritage for forward-thinking roasters, caf&eacute;s
-                and coffee businesses in Malaysia.
-              </p>
-            </div>
-          </article>
+          <div class="usp-pillar-panel" aria-live="polite">
+            <p class="usp-pillar-text" id="uspPillarText">
+              Introducing Madagascar as an agricultural coffee heritage still largely unexplored on the international market.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Pure White Split: Target Clientele -->
+    <!-- Pure White Split: Who We Work With (All 3 Displayed Openly) -->
     <section class="story-band story-band-white">
       <div class="container">
         <div class="story-editorial-split">
@@ -236,8 +229,9 @@
             </ul>
           </div>
           <div class="story-editorial-media reveal-story">
-            <img src="assets/images/sourcing-evaluation.jpg" alt="Professional coffee cupping and evaluation"
-              class="story-media-img" loading="lazy">
+            <img src="assets/images/who-we-work-with-roaster.jpg"
+              alt="Copper drum coffee roaster cooling freshly roasted coffee beans" class="story-media-img"
+              loading="lazy">
           </div>
         </div>
       </div>
@@ -268,14 +262,6 @@
 
         <div class="community-slide community-slide-tall">
           <div class="community-slide-media">
-            <img src="assets/images/community-coffee-plantation.jpg"
-              alt="Coffee plantation rows laden with ripe red cherries against Madagascar hills" loading="lazy"
-              decoding="async">
-          </div>
-        </div>
-
-        <div class="community-slide community-slide-tall">
-          <div class="community-slide-media">
             <img src="assets/images/community-harvest-growers.png"
               alt="Smiling Malagasy coffee growers with a woven basket of freshly harvested red cherries" loading="lazy"
               decoding="async">
@@ -284,8 +270,48 @@
 
         <div class="community-slide community-slide-wide">
           <div class="community-slide-media">
+            <img src="assets/images/community-drying-beds.jpg"
+              alt="Coffee beans drying in the sun on raised wooden beds beneath flowering red trees" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+
+        <div class="community-slide community-slide-tall">
+          <div class="community-slide-media">
+            <img src="assets/images/community-sorting-mat.jpg"
+              alt="Producer sorting freshly harvested green coffee on a woven mat under shade trees" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+
+        <div class="community-slide community-slide-wide">
+          <div class="community-slide-media">
+            <img src="assets/images/community-coffee-plantation.jpg"
+              alt="Coffee plantation rows laden with ripe red cherries against Madagascar hills" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+
+        <div class="community-slide community-slide-tall">
+          <div class="community-slide-media">
             <img src="assets/images/community-everyday-sharing.jpg"
               alt="Malagasy women sharing freshly poured coffee together around a wooden table" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+
+        <div class="community-slide community-slide-wide">
+          <div class="community-slide-media">
+            <img src="assets/images/community-enamel-cups.jpg"
+              alt="Freshly brewed coffee poured into two floral enamel cups on a woven mat" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+
+        <div class="community-slide community-slide-tall">
+          <div class="community-slide-media">
+            <img src="assets/images/community-red-cherries-hands.jpg"
+              alt="Hands holding ripe red coffee cherries over a woven basket" loading="lazy"
               decoding="async">
           </div>
         </div>
@@ -314,7 +340,8 @@
 
       <div class="footer-brand-header">
         <div class="footer-logo-badge">
-          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40" loading="lazy">
+          <img src="assets/images/logo-madecaf.png" alt="" class="footer-logo-img" width="31" height="40"
+            loading="lazy">
         </div>
         <div>
           <p class="footer-brand-name">MADECAF</p>
@@ -634,8 +661,10 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=5"></script>
 
+  <script src="assets/js/story-interactive.js?v=1" defer></script>
+  <script src="assets/js/assistant.js?v=4" defer></script>
 </body>
 
 </html>

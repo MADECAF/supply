@@ -1,0 +1,226 @@
+/* ==========================================================================
+   About Us (our-story.html) — Minimal Frameless Interactive Sections
+   ========================================================================== */
+
+/* Mission / Vision Switcher (on deep forest band) */
+.mv-switcher-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mv-tabs {
+  display: inline-flex;
+  gap: 2.25rem;
+  border-bottom: 1px solid rgba(246, 242, 234, 0.22);
+  margin-bottom: 1.85rem;
+}
+
+.mv-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.2rem 0.7rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: rgba(246, 242, 234, 0.56);
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.mv-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #C47255;
+  transform: scaleX(0);
+  transition: transform 0.24s ease;
+}
+
+.mv-tab:hover,
+.mv-tab.is-active {
+  color: #F6F2EA;
+}
+
+.mv-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.mv-panel {
+  display: none;
+  animation: storyFade 0.3s ease;
+}
+
+.mv-panel.is-active {
+  display: block;
+}
+
+.mv-statement {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+  color: #F6F2EA;
+  margin: 0;
+}
+
+/* Interactive USP Pillars (Warm Ivory, Frameless) */
+.usp-interactive-wrap {
+  margin-top: 1.25rem;
+}
+
+.usp-pillars-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.14);
+}
+
+.usp-pillar-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0.75rem 0 1rem;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #5C6F63;
+  transition: color 0.2s ease;
+}
+
+.usp-pillar-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #9A4C32;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s ease;
+}
+
+.usp-pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #9A4C32;
+  margin-bottom: 0.4rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.usp-pillar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.usp-pillar-btn:hover .usp-pillar-icon,
+.usp-pillar-btn.is-active .usp-pillar-icon {
+  transform: translateY(-2px);
+  color: #9A4C32;
+}
+
+.usp-pillar-label {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.usp-pillar-btn:hover,
+.usp-pillar-btn.is-active {
+  color: #133A27;
+}
+
+.usp-pillar-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.usp-pillar-panel {
+  padding-top: 1.35rem;
+  max-width: 60ch;
+}
+
+.usp-pillar-text {
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: #36453C;
+  margin: 0;
+  transition: opacity 0.22s ease;
+}
+
+/* Interactive Who We Work With Audience Tabs */
+.audience-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.14);
+  margin: 1.15rem 0 1.25rem;
+}
+
+.audience-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0 0.6rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #5C6F63;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.audience-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #9A4C32;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.audience-tab:hover,
+.audience-tab.is-active {
+  color: #133A27;
+}
+
+.audience-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.audience-panel-text {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #36453C;
+  margin: 0;
+  min-height: 3.4rem;
+  transition: opacity 0.22s ease;
+}
+
+@keyframes storyFade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 780px) {
+  .usp-pillars-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.25rem;
+  }
+
+  .mv-tabs {
+    gap: 1.5rem;
+  }
+}
