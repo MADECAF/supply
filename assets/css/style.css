@@ -10266,4 +10266,28 @@ main>section:not(.hero-editorial-forest) .section-header {
       rgba(10, 14, 10, 0.50) 52%,
       rgba(10, 14, 10, 0.36) 100%) !important;
   }
+
+  /* Hide Coffee Matchmaker on mobile homepage (dedicated matchmaker.html page) */
+  #matchmaker-section.mm-home-only {
+    display: none !important;
+  }
+
+  /* Clean unmasked mobile photo on matchmaker.html */
+  .mm-mobile-photo {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .mm-mobile-photo::after {
+    display: none !important;
+  }
+
+  .mm-mobile-photo img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
 }

@@ -195,11 +195,11 @@
       weight: 2.4,
       en: {
         body: 'Malagasy Robusta works well at <strong>10–40% in espresso blends</strong> for crema, sweetness and body (especially under milk), or as a standalone roast for bold profiles. Sample flights let you test exact ratios on your own grinder.',
-        link: { text: 'Use Coffee Matchmaker →', href: 'index.html#embeddedMatchmaker' }
+        link: { text: 'Use Coffee Matchmaker →', href: 'matchmaker.html' }
       },
       fr: {
         body: 'Le Robusta malgache s’intègre idéalement entre <strong>10 et 40 % en blend espresso</strong> pour la crema et le corps (surtout avec le lait), ou en single-origin corsé. Nos échantillons permettent de tester vos ratios.',
-        link: { text: 'Ouvrir le Coffee Matchmaker →', href: 'index.html#embeddedMatchmaker' }
+        link: { text: 'Ouvrir le Coffee Matchmaker →', href: 'matchmaker.html' }
       }
     },
     {
