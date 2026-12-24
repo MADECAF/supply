@@ -18,6 +18,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=36">
   <link rel="stylesheet" href="assets/css/journal.css?v=2">
+  <link rel="stylesheet" href="assets/css/journal-flipbook.css?v=2">
   <link rel="stylesheet" href="assets/css/enhancements.css?v=7">
   <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
@@ -114,150 +115,234 @@
 
   <main id="mainContent" tabindex="-1">
 
-    <!-- 1. Warm Editorial Masthead / Opening Spread -->
-    <section class="jnl-masthead" aria-labelledby="journalTitle">
-      <div class="jnl-wrap">
-        <div class="jnl-topbar">
-          <a href="index.html" class="jnl-back-link">&larr; Back to Home</a>
-          <span class="jnl-edition-note">Madagascar &middot; Coffee &amp; Culture</span>
-        </div>
-
-        <div class="jnl-opener-grid">
-          <div>
-            <h1 class="jnl-title" id="journalTitle">The MADECAF Journal</h1>
-            <p class="jnl-subtitle">Stories, history and knowledge behind Malagasy coffee.</p>
-            <div class="jnl-rule" aria-hidden="true"></div>
-            <p class="jnl-intro">
-              An independent editorial space dedicated to Madagascar&rsquo;s coffee landscape, exploring the
-              island&rsquo;s agricultural history, its growing regions, post-harvest processing methods, and the living
-              coffee culture carried by generations of growers.
-            </p>
-          </div>
-
-          <figure class="jnl-figure">
-            <div class="jnl-img-frame jnl-opener-frame">
-              <img src="assets/images/journal/journal-home-hero.jpg"
-                alt="Freshly brewed coffee, unroasted green beans, ripe red cherries and coffee leaves on a rustic wooden table">
-            </div>
-            <figcaption class="jnl-caption">From ripe cherry to green bean and cup: field notes from Madagascar.
-            </figcaption>
-          </figure>
-        </div>
+    <section class="jnl-stage-section" aria-labelledby="journalTitle">
+      <div class="jnl-stage-topbar">
+        <a href="index.html" class="jnl-stage-back">&larr; Back to Home</a>
       </div>
-    </section>
 
-    <!-- 2. Feature 01 — Lead Editorial Story (Asymmetric Landscape Spread) -->
-    <section class="jnl-feature-band" aria-labelledby="storyHistoryTitle">
-      <div class="jnl-wrap">
-        <article class="jnl-lead-article">
-          <a href="journal-article.html" class="jnl-lead-media-link" tabindex="-1">
-            <figure class="jnl-figure">
-              <div class="jnl-img-frame jnl-lead-frame">
-                <img src="assets/images/journal/journal-home-history.jpg"
-                  alt="Misty morning light over terraced eastern Madagascar hills and shade-grown coffee groves"
-                  loading="lazy">
+      <!-- DESKTOP 3D DOUBLE-PAGE FLIPBOOK -->
+      <div class="fb-desktop-stage">
+        <div class="fb-book-viewport">
+          <div class="fb-book" id="fbBook" data-state="cover" role="region" aria-label="The MADECAF Journal interactive flipbook">
+
+            <!-- SHEET 1: Front = Cover | Back = Page 02 (Editor's Note) -->
+            <div class="fb-sheet" data-sheet="1">
+              <!-- Front Cover -->
+              <div class="fb-face fb-face-front fb-cover">
+                <div class="fb-cover-head">
+                  <h1 class="fb-cover-title" id="journalTitle">The MADECAF Journal</h1>
+                  <p class="fb-cover-sub">Stories, history and knowledge behind Malagasy coffee.</p>
+                </div>
+                <div class="fb-cover-photo">
+                  <img src="assets/images/journal/journal-home-hero.jpg"
+                    alt="Freshly brewed coffee, unroasted green beans, ripe red cherries and coffee leaves on a rustic wooden table">
+                </div>
+                <div class="fb-cover-foot">
+                  <button type="button" class="fb-open-pill" data-fb-goto="1" data-fb-mobile-goto="1">
+                    <span>Open Journal</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
               </div>
-              <figcaption class="jnl-caption">Eastern terraced valleys and shade-grown coffee slopes of Madagascar.
-              </figcaption>
-            </figure>
-          </a>
 
-          <div>
-            <h2 class="jnl-article-heading" id="storyHistoryTitle">
-              <a href="journal-article.html">Madagascar&rsquo;s Coffee Story</a>
-            </h2>
-            <p class="jnl-article-deck">From colonial trade to a changing agricultural heritage</p>
-            <p class="jnl-article-excerpt">
-              Long before international export booms, coffee took quiet root in Madagascar&rsquo;s highlands and eastern
-              coast. Trace how Robusta reshaped the island&rsquo;s farms, how colonial trade and post-independence
-              programmes built a major export sector, and how smallholder heritage continues to evolve today.
-            </p>
-            <a href="journal-article.html" class="jnl-read-cta">
-              <span>Read the story</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. Quiet Editorial Interlude -->
-    <section class="jnl-interlude" aria-label="Editorial reflection">
-      <div class="jnl-wrap">
-        <div class="jnl-interlude-inner">
-          <span class="jnl-interlude-mark" aria-hidden="true"></span>
-          <p class="jnl-interlude-quote">
-            &ldquo;Understanding a coffee begins long before the roaster, in the history of its landscapes and
-            the craft that shapes every harvest.&rdquo;
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Feature 02 — Educational Processing Guide (Reversed Asymmetric Portrait Spread) -->
-    <section class="jnl-second-band" aria-labelledby="storyProcessingTitle">
-      <div class="jnl-wrap">
-        <article class="jnl-second-article">
-          <div>
-            <h2 class="jnl-article-heading" id="storyProcessingTitle">
-              <a href="journal-processing.html">Natural, Washed &amp; Honey</a>
-            </h2>
-            <p class="jnl-article-deck">How processing methods shape Malagasy coffee in the cup</p>
-            <p class="jnl-article-excerpt">
-              Between harvest and export, post-harvest processing defines a coffee&rsquo;s clarity, sweetness and body.
-              An accessible guide to the three core methods practised across Madagascar&rsquo;s producing regions,
-              and what each brings to the roasting drum and cupping table.
-            </p>
-
-            <div class="jnl-methods-strip" role="group" aria-label="Coffee processing methods overview">
-              <div>
-                <span class="jnl-method-name">Natural</span>
-                <span class="jnl-method-note">Whole cherries dried in the sun for depth and body.</span>
-              </div>
-              <div>
-                <span class="jnl-method-name">Washed</span>
-                <span class="jnl-method-note">Pulped and fermented clean for crisp structure.</span>
-              </div>
-              <div>
-                <span class="jnl-method-name">Honey</span>
-                <span class="jnl-method-note">Dried with golden mucilage for rounded sweetness.</span>
+              <!-- Page 02: Editor's Note -->
+              <div class="fb-face fb-face-back">
+                <div class="fb-page-inner">
+                  <div class="fb-page-body">
+                    <h2 class="fb-page-title">Field Notes from Madagascar</h2>
+                    <p class="fb-page-copy">
+                      An independent editorial space dedicated to Madagascar&rsquo;s coffee landscape, exploring the
+                      island&rsquo;s agricultural history, its growing regions, post-harvest processing methods, and
+                      the living coffee culture carried by generations of growers.
+                    </p>
+                    <blockquote class="fb-quote-block">
+                      &ldquo;Understanding a coffee begins long before the roaster, in the history of its landscapes
+                      and the craft that shapes every harvest.&rdquo;
+                    </blockquote>
+                  </div>
+                  <div class="fb-folio">
+                    <span class="fb-folio-num">02</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <a href="journal-processing.html" class="jnl-read-cta">
-              <span>Explore the guide</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-
-          <a href="journal-processing.html" class="jnl-second-media jnl-second-media-link" tabindex="-1">
-            <figure class="jnl-figure">
-              <div class="jnl-img-frame jnl-second-frame">
-                <img src="assets/images/journal/journal-home-processing.jpg"
-                  alt="Ripe coffee cherries and honey-process parchment beans drying on a raised bamboo table"
-                  loading="lazy">
+            <!-- SHEET 2: Front = Page 03 (Table of Contents) | Back = Page 04 (History Photo) -->
+            <div class="fb-sheet" data-sheet="2">
+              <!-- Page 03: Contents -->
+              <div class="fb-face fb-face-front">
+                <div class="fb-page-inner">
+                  <div class="fb-page-body">
+                    <h2 class="fb-page-title">Table of Contents</h2>
+                    <ul class="fb-toc-list">
+                      <li class="fb-toc-item">
+                        <button type="button" class="fb-toc-btn" data-fb-goto="2" data-fb-mobile-goto="3">
+                          <span class="fb-toc-name">Madagascar&rsquo;s Coffee Story</span>
+                          <span class="fb-toc-pg" aria-hidden="true">&rarr;</span>
+                        </button>
+                        <p class="fb-toc-desc">
+                          From colonial trade to a changing agricultural heritage: how Robusta shaped the island.
+                        </p>
+                      </li>
+                      <li class="fb-toc-item">
+                        <button type="button" class="fb-toc-btn" data-fb-goto="3" data-fb-mobile-goto="5">
+                          <span class="fb-toc-name">Natural, Washed &amp; Honey</span>
+                          <span class="fb-toc-pg" aria-hidden="true">&rarr;</span>
+                        </button>
+                        <p class="fb-toc-desc">
+                          An accessible guide to the three post-harvest methods and what each brings to the cup.
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="fb-folio fb-folio-right">
+                    <span class="fb-folio-num">03</span>
+                  </div>
+                </div>
               </div>
-              <figcaption class="jnl-caption">Ripe cherries and golden honey parchment turned by hand on raised drying
-                beds.</figcaption>
-            </figure>
-          </a>
-        </article>
-      </div>
-    </section>
 
-    <!-- 5. Warm Closing Invitation -->
-    <section class="jnl-closing">
-      <div class="jnl-wrap jnl-closing-inner">
-        <div>
-          <h2 class="jnl-closing-title">From the Journal to the Cupping Table</h2>
-          <p class="jnl-closing-sub">
-            Discover our unroasted Malagasy Robusta green coffee lots and request sample pouches directly from origin.
-          </p>
+              <!-- Page 04: Feature 01 Photo -->
+              <div class="fb-face fb-face-back">
+                <div class="fb-page-inner">
+                  <div class="fb-photo-wrap">
+                    <div class="fb-photo-frame">
+                      <img src="assets/images/journal/journal-home-history.jpg"
+                        alt="Misty morning light over terraced eastern Madagascar hills and shade-grown coffee groves"
+                        loading="lazy">
+                    </div>
+                    <p class="fb-photo-caption">
+                      Eastern terraced valleys and shade-grown coffee slopes of Madagascar.
+                    </p>
+                  </div>
+                  <div class="fb-folio">
+                    <span class="fb-folio-num">04</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHEET 3: Front = Page 05 (Feature 01 Text) | Back = Page 06 (Feature 02 Text) -->
+            <div class="fb-sheet" data-sheet="3">
+              <!-- Page 05: Feature 01 Story -->
+              <div class="fb-face fb-face-front">
+                <div class="fb-page-inner">
+                  <div class="fb-page-body">
+                    <h2 class="fb-page-title">Madagascar&rsquo;s Coffee Story</h2>
+                    <p class="fb-page-deck">From colonial trade to a changing agricultural heritage</p>
+                    <p class="fb-page-copy">
+                      Long before international export booms, coffee took quiet root in Madagascar&rsquo;s highlands
+                      and eastern coast. Trace how Robusta reshaped the island&rsquo;s farms, how colonial trade and
+                      post-independence programmes built a major export sector, and how smallholder heritage continues
+                      to evolve today.
+                    </p>
+                    <a href="journal-article.html" class="fb-article-cta">
+                      <span>Read the full story</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                  <div class="fb-folio fb-folio-right">
+                    <span class="fb-folio-num">05</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Page 06: Feature 02 Story -->
+              <div class="fb-face fb-face-back">
+                <div class="fb-page-inner">
+                  <div class="fb-page-body">
+                    <h2 class="fb-page-title">Natural, Washed &amp; Honey</h2>
+                    <p class="fb-page-deck">How processing methods shape Malagasy coffee in the cup</p>
+                    <p class="fb-page-copy">
+                      Between harvest and export, post-harvest processing defines a coffee&rsquo;s clarity, sweetness
+                      and body across Madagascar&rsquo;s producing regions.
+                    </p>
+                    <div class="fb-methods-compact">
+                      <div class="fb-method-row">
+                        <strong>Natural</strong>
+                        <span>Whole cherries sun-dried for depth and full body.</span>
+                      </div>
+                      <div class="fb-method-row">
+                        <strong>Washed</strong>
+                        <span>Pulped and fermented clean for crisp structure.</span>
+                      </div>
+                      <div class="fb-method-row">
+                        <strong>Honey</strong>
+                        <span>Dried with golden mucilage for rounded sweetness.</span>
+                      </div>
+                    </div>
+                    <a href="journal-processing.html" class="fb-article-cta">
+                      <span>Explore the full guide</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                  <div class="fb-folio">
+                    <span class="fb-folio-num">06</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHEET 4: Front = Page 07 (Processing Photo) | Back = Back Cover -->
+            <div class="fb-sheet" data-sheet="4">
+              <!-- Page 07: Feature 02 Photo -->
+              <div class="fb-face fb-face-front">
+                <div class="fb-page-inner">
+                  <div class="fb-photo-wrap">
+                    <div class="fb-photo-frame">
+                      <img src="assets/images/journal/journal-home-processing.jpg"
+                        alt="Ripe coffee cherries and honey-process parchment beans drying on a raised bamboo table"
+                        loading="lazy">
+                    </div>
+                    <p class="fb-photo-caption">
+                      Ripe cherries and golden honey parchment turned by hand on raised drying beds.
+                    </p>
+                  </div>
+                  <div class="fb-folio fb-folio-right">
+                    <span class="fb-folio-num">07</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Cover -->
+              <div class="fb-face fb-face-back fb-back-cover">
+                <div class="fb-back-inner">
+                  <div class="fb-back-crest">
+                    <img src="assets/images/logo-madecaf.png" alt="MADECAF">
+                  </div>
+                  <h2 class="fb-back-title">From the Journal to the Cupping Table</h2>
+                  <p class="fb-back-desc">
+                    Discover our unroasted Malagasy Robusta green coffee lots and request 1 kg or 5 kg sample pouches
+                    directly from origin.
+                  </p>
+                  <div class="fb-back-actions">
+                    <a href="index.html#catalogue" class="fb-back-btn-light">
+                      <span>Explore Our Coffee</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <button type="button" class="fb-back-btn-ghost" data-fb-goto="0" data-fb-mobile-goto="0">
+                      <span aria-hidden="true">&larr;</span>
+                      <span>Back to Cover</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
-        <a href="index.html#catalogue" class="btn-light-editorial">
-          <span>Explore Our Coffee</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+      </div>
+
+      <!-- MOBILE SINGLE-PAGE SWIPE READER -->
+      <div class="fb-mobile-reader" aria-label="Mobile journal reader">
+        <div class="fb-m-viewport">
+          <article class="fb-m-card" id="fbMobileCard" aria-live="polite"></article>
+        </div>
+        <div class="fb-m-controls">
+          <button type="button" class="fb-nav-btn" id="fbMobilePrev" disabled>&larr; Prev</button>
+          <span class="fb-m-counter" id="fbMobileCounter">Cover / 8</span>
+          <button type="button" class="fb-nav-btn" id="fbMobileNext">Next &rarr;</button>
+        </div>
+        <div class="fb-m-dots" id="fbMobileDots" role="tablist" aria-label="Journal page indicators"></div>
       </div>
     </section>
 
@@ -622,8 +707,8 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=6"></script>
-
+  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/journal-flipbook.js?v=1" defer></script>
   <script src="assets/js/assistant.js?v=6" defer></script>
 </body>
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none">
+  <!-- Soft Warm Organic Backdrop Halo -->
+  <ellipse cx="130" cy="108" rx="92" ry="72" fill="#EAE0CE" opacity="0.72"/>
+  <ellipse cx="130" cy="168" rx="90" ry="11" fill="#D8CAB2" opacity="0.55"/>
+
+  <!-- Arrival Location Pin (Malaysia Roastery) -->
+  <path d="M188 42 C178 42 170 50 170 60 C170 72 188 86 188 86 C188 86 206 72 206 60 C206 50 198 42 188 42 Z" fill="#96452E" stroke="#583B2A" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="188" cy="59" r="6" fill="#FAF6F0"/>
+
+  <!-- Delivered Green Coffee Sack (Left) -->
+  <path d="M58 84 C49 92 44 116 46 148 C47 157 53 163 62 163 H104 C113 163 119 157 120 148 C122 116 117 92 108 84 Z" fill="#C7AD8C" stroke="#583B2A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M64 84 L59 73 C68 77 78 77 83 77 C88 77 98 77 107 73 L102 84 Z" fill="#B5936B" stroke="#583B2A" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="60" y="82" width="46" height="5.5" rx="2.75" fill="#243220"/>
+  <path d="M83 108 C76 114 76 123 83 129 C90 123 90 114 83 108 Z" fill="#243220"/>
+  <path d="M83 110 C81 116 85 122 83 127" stroke="#C8A464" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Roastery Cup & Saucer (Right Foreground) -->
+  <!-- Warm Steam Ribbons -->
+  <path d="M150 96 Q146 88 151 80" stroke="#96452E" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+  <path d="M164 94 Q160 85 165 76" stroke="#C8A464" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M178 96 Q174 88 179 80" stroke="#96452E" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Ceramic Cup -->
+  <path d="M132 106 H196 V132 C196 147 183 158 164 158 C145 158 132 147 132 132 Z" fill="#243220" stroke="#182216" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M196 114 H206 C212 114 216 118 216 124 C216 130 212 134 206 134 H196" stroke="#182216" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="164" cy="106" rx="32" ry="6" fill="#583B2A" stroke="#182216" stroke-width="1.8"/>
+  <!-- Saucer -->
+  <path d="M122 158 H206 C202 164 186 167 164 167 C142 167 126 164 122 158 Z" fill="#FAF6F0" stroke="#583B2A" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Roasted Beans Beside Saucer -->
+  <ellipse cx="126" cy="162" rx="6" ry="3.8" transform="rotate(-15 126 162)" fill="#583B2A"/>
+  <ellipse cx="212" cy="162" rx="5.8" ry="3.6" transform="rotate(18 212 162)" fill="#96452E"/>
+</svg>

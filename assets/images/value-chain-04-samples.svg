@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none">
+  <!-- Soft Warm Organic Backdrop Halo -->
+  <ellipse cx="130" cy="108" rx="92" ry="72" fill="#EAE0CE" opacity="0.72"/>
+  <ellipse cx="130" cy="168" rx="88" ry="11" fill="#D8CAB2" opacity="0.55"/>
+
+  <!-- Express Air Dispatch Arc -->
+  <path d="M64 56 Q130 22 198 54" stroke="#C8A464" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M192 48 L202 55 L191 59" stroke="#96452E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 5 kg Pilot Pouch (Back Right) -->
+  <path d="M126 68 H192 L198 156 C198 160 194 164 190 164 H128 C124 164 120 160 120 156 Z" fill="#C7AD8C" stroke="#583B2A" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="126" y1="80" x2="192" y2="80" stroke="#583B2A" stroke-width="1.6"/>
+  <rect x="136" y="96" width="46" height="40" rx="2" fill="#FAF6F0" stroke="#243220" stroke-width="1.4"/>
+  <rect x="136" y="96" width="46" height="10" rx="1" fill="#243220"/>
+  <text x="159" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#96452E">5 KG</text>
+
+  <!-- 1 kg Evaluation Sample Pouch (Foreground Left) -->
+  <path d="M68 84 H126 L131 158 C131 162 128 164 124 164 H70 C66 164 63 162 63 158 Z" fill="#243220" stroke="#182216" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="68" y1="95" x2="126" y2="95" stroke="#C8A464" stroke-width="1.6"/>
+  <rect x="76" y="108" width="42" height="36" rx="2" fill="#FAF6F0"/>
+  <path d="M97 114 C92 119 92 125 97 129 C102 125 102 119 97 114 Z" fill="#96452E"/>
+  <text x="97" y="140" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#243220">1 KG</text>
+
+  <!-- Accent Green Beans in Foreground -->
+  <ellipse cx="52" cy="162" rx="6.5" ry="4" transform="rotate(-16 52 162)" fill="#7E8D6A" stroke="#243220" stroke-width="1.2"/>
+  <ellipse cx="206" cy="162" rx="6.2" ry="3.8" transform="rotate(14 206 162)" fill="#A4AA91" stroke="#243220" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none">
+  <!-- Soft Warm Organic Backdrop Halo -->
+  <ellipse cx="130" cy="108" rx="92" ry="72" fill="#EAE0CE" opacity="0.72"/>
+  <ellipse cx="130" cy="168" rx="88" ry="11" fill="#D8CAB2" opacity="0.55"/>
+
+  <!-- Round Grading Sieve / Woven Sorting Tray -->
+  <ellipse cx="116" cy="126" rx="64" ry="30" fill="#C7AD8C" stroke="#583B2A" stroke-width="2.2"/>
+  <ellipse cx="116" cy="122" rx="56" ry="24" fill="#FAF6F0" stroke="#583B2A" stroke-width="1.6"/>
+  <!-- Subtle Sieve Grid Lines -->
+  <path d="M74 114 H158 M66 122 H166 M74 130 H158" stroke="#C8A464" stroke-width="1.1" opacity="0.55"/>
+  <path d="M92 101 V143 M116 98 V146 M140 101 V143" stroke="#C8A464" stroke-width="1.1" opacity="0.55"/>
+
+  <!-- Sorted Green Robusta Beans in Tray -->
+  <ellipse cx="92" cy="118" rx="8" ry="5" transform="rotate(-18 92 118)" fill="#7E8D6A" stroke="#243220" stroke-width="1.4"/>
+  <ellipse cx="110" cy="114" rx="8.5" ry="5.2" transform="rotate(14 110 114)" fill="#A4AA91" stroke="#243220" stroke-width="1.4"/>
+  <ellipse cx="128" cy="120" rx="8" ry="5" transform="rotate(-10 128 120)" fill="#7E8D6A" stroke="#243220" stroke-width="1.4"/>
+  <ellipse cx="102" cy="129" rx="7.8" ry="4.8" transform="rotate(22 102 129)" fill="#7E8D6A" stroke="#243220" stroke-width="1.4"/>
+  <ellipse cx="122" cy="131" rx="8.2" ry="5" transform="rotate(-24 122 131)" fill="#A4AA91" stroke="#243220" stroke-width="1.4"/>
+  <ellipse cx="142" cy="116" rx="7.5" ry="4.6" transform="rotate(18 142 116)" fill="#7E8D6A" stroke="#243220" stroke-width="1.4"/>
+
+  <!-- Quality Inspection Magnifier / Loupe -->
+  <line x1="176" y1="118" x2="206" y2="148" stroke="#583B2A" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="176" y1="118" x2="206" y2="148" stroke="#96452E" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="156" cy="94" r="30" fill="#FAF6F0" fill-opacity="0.88" stroke="#243220" stroke-width="2.6"/>
+  <circle cx="156" cy="94" r="24" stroke="#C8A464" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+
+  <!-- Inspected Bean + Quality Checkmark inside Loupe -->
+  <path d="M148 82 C140 89 140 99 148 106 C156 99 156 89 148 82 Z" fill="#243220"/>
+  <path d="M148 84 C146 91 150 98 148 104" stroke="#C8A464" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="169" cy="102" r="9.5" fill="#96452E" stroke="#FAF6F0" stroke-width="1.8"/>
+  <path d="M165 102.5 L168 105.5 L173.5 99" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

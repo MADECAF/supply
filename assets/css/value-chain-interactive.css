@@ -1,0 +1,281 @@
+/* ==========================================================================
+   INTERACTIVE 7-STEP VALUE CHAIN — COMPACT VISUAL EDITORIAL JOURNEY
+   Forest Green · Warm Ivory · Terracotta Progress & Step Visual
+   ========================================================================== */
+
+.vc-interactive-section {
+  background: #F6F2EA;
+  padding: 2.9rem 0 3.1rem;
+}
+
+.vc-interactive-section .section-header {
+  margin-bottom: 1.85rem;
+}
+
+.vc-journey-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+/* --- Horizontal 7-Node Track --- */
+.vc-track-outer {
+  position: relative;
+  padding: 0.45rem 0 0.7rem;
+}
+
+.vc-progress-rail {
+  position: absolute;
+  top: 30px;
+  left: 7%;
+  right: 7%;
+  height: 2px;
+  background: rgba(19, 58, 39, 0.14);
+  z-index: 1;
+}
+
+.vc-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #133A27 0%, #8F3F26 100%);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vc-nodes-list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vc-node-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0.2rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.52rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: #55635A;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.vc-node-circle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FBF8F1;
+  border: 1.5px solid rgba(19, 58, 39, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #133A27;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vc-node-circle svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.vc-node-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.28;
+  text-align: center;
+  max-width: 112px;
+  transition: color 0.2s ease;
+}
+
+/* Completed step (before active) */
+.vc-node-btn.is-passed .vc-node-circle {
+  background: #133A27;
+  border-color: #133A27;
+  color: #F6F2EA;
+}
+
+/* Active step with subtle pulsing halo */
+.vc-node-btn.is-active .vc-node-circle {
+  background: #8F3F26;
+  border-color: #8F3F26;
+  color: #FFFFFF;
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 5px rgba(143, 63, 38, 0.14),
+    0 8px 20px rgba(143, 63, 38, 0.24);
+}
+
+.vc-node-btn.is-active .vc-node-label {
+  color: #8F3F26;
+  font-weight: 700;
+}
+
+.vc-node-btn:hover:not(.is-active) .vc-node-circle {
+  border-color: #8F3F26;
+  color: #8F3F26;
+  transform: translateY(-2px);
+}
+
+/* --- Compact Visual Spotlight Panel (Photo + Text, Frameless) --- */
+.vc-detail-panel {
+  margin-top: 1.45rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid rgba(19, 58, 39, 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vc-detail-media {
+  flex: 0 0 210px;
+  height: 150px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vc-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: vcPhotoIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vcPhotoIn {
+  from { opacity: 0.15; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.vc-detail-body {
+  flex: 1 1 auto;
+  animation: vcFadeUp 0.28s ease;
+}
+
+@keyframes vcFadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vc-detail-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.28rem, 1.85vw, 1.55rem);
+  font-weight: 600;
+  color: #8F3F26;
+  margin: 0 0 0.4rem;
+  line-height: 1.22;
+}
+
+.vc-detail-desc {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #2E3A33;
+  margin: 0;
+  max-width: 50ch;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE (Compact Visual Strip)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .vc-interactive-section {
+    padding: 2.15rem 0 2.3rem;
+  }
+
+  .vc-interactive-section .section-header {
+    margin-bottom: 1.15rem;
+  }
+
+  .vc-progress-rail {
+    display: none;
+  }
+
+  .vc-nodes-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.55rem;
+    padding: 0.3rem 0.15rem 0.6rem;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .vc-nodes-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vc-nodes-list > li {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+  }
+
+  .vc-node-btn {
+    width: auto;
+    min-width: 80px;
+    padding: 0.15rem 0.25rem;
+    gap: 0.4rem;
+  }
+
+  .vc-node-circle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .vc-node-circle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .vc-node-label {
+    font-size: 0.68rem;
+    max-width: 86px;
+  }
+
+  .vc-detail-panel {
+    margin-top: 0.95rem;
+    padding-top: 1.1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .vc-detail-media {
+    flex: none;
+    width: 185px;
+    height: 138px;
+    margin: 0 auto;
+  }
+
+  .vc-detail-title {
+    font-size: 1.22rem;
+  }
+
+  .vc-detail-desc {
+    font-size: 0.89rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-progress-fill,
+  .vc-detail-media img,
+  .vc-detail-body {
+    animation: none !important;
+    transition: none !important;
+  }
+}

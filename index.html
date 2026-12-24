@@ -32,6 +32,7 @@
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css?v=36">
+  <link rel="stylesheet" href="assets/css/value-chain-interactive.css?v=3">
   <link rel="stylesheet" href="assets/css/enhancements.css?v=7">
   <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
@@ -365,105 +366,127 @@
       </div>
     </section>
 
-    <!-- Section G: 4-Step Illustrated Horizontal Value Chain Timeline -->
-    <section class="model-section value-chain-timeline-section" id="model">
+    <!-- Section G: Interactive 7-Step Value Chain Journey -->
+    <section class="model-section vc-interactive-section" id="model">
       <div class="container">
 
         <div class="section-header text-center">
           <h2 class="section-title">From Malagasy Canopy to Malaysian Roasters</h2>
         </div>
 
-        <!-- Horizontal Illustrated 4-Step Timeline (Exact 4 MADECAF Steps) -->
-        <ol class="vc-timeline">
-          <!-- Step 1: Origin & Harvesting -->
-          <li class="vc-step reveal-story">
-            <div class="vc-step-top">
-              <div class="vc-step-illustration">
-                <img src="assets/images/value-chain-01-origin.svg"
-                  alt="Editorial illustration of Madagascar Robusta coffee branches, ripe cherries and harvest basket"
-                  class="vc-illust-img" loading="lazy">
-              </div>
-              <div class="vc-connector" aria-hidden="true">
-                <svg viewBox="0 0 64 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="2" y1="8" x2="56" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  <polyline points="50 3 57 8 50 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
+        <div class="vc-journey-wrap" id="vcJourneyWrap">
+          <div class="vc-track-outer">
+            <div class="vc-progress-rail" aria-hidden="true">
+              <div class="vc-progress-fill" id="vcProgressFill"></div>
             </div>
-            <div class="vc-step-copy">
-              <h3 class="vc-step-title">Origin &amp; Harvesting</h3>
-              <p class="vc-step-desc">
-                Green Robusta cherries are harvested by partner producers across Mananjary, Sambirano and Masomeloka.
-              </p>
-            </div>
-          </li>
 
-          <!-- Step 2: Processing & Quality Control -->
-          <li class="vc-step reveal-story">
-            <div class="vc-step-top">
-              <div class="vc-step-illustration">
-                <img src="assets/images/value-chain-02-processing.svg"
-                  alt="Editorial illustration of raised bamboo coffee drying bed, green Robusta beans and grading sieve"
-                  class="vc-illust-img" loading="lazy">
-              </div>
-              <div class="vc-connector" aria-hidden="true">
-                <svg viewBox="0 0 64 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="2" y1="8" x2="56" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  <polyline points="50 3 57 8 50 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
-            </div>
-            <div class="vc-step-copy">
-              <h3 class="vc-step-title">Processing &amp; Quality Control</h3>
-              <p class="vc-step-desc">
-                Beans are dried, sorted, and checked at origin according to agreed quality specifications.
-              </p>
-            </div>
-          </li>
+            <ol class="vc-nodes-list" role="tablist" aria-label="MADECAF 7-step coffee value chain">
+              <li>
+                <button type="button" class="vc-node-btn is-active" role="tab" aria-selected="true" data-vc-step="0">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21V9" />
+                      <path d="M12 13C8 13 5 10.5 5 6.5C8.8 6.5 11.5 8.8 12 13Z" />
+                      <path d="M12 10C15.5 10 18.5 7.8 18.5 4C15 4 12.5 6.2 12 10Z" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Origin &amp; Harvesting</span>
+                </button>
+              </li>
 
-          <!-- Step 3: Sample Evaluation -->
-          <li class="vc-step reveal-story">
-            <div class="vc-step-top">
-              <div class="vc-step-illustration">
-                <img src="assets/images/value-chain-03-evaluation.svg"
-                  alt="Editorial illustration of green coffee sample pouch, green bean tray, cupping bowl and brass spoon"
-                  class="vc-illust-img" loading="lazy">
-              </div>
-              <div class="vc-connector" aria-hidden="true">
-                <svg viewBox="0 0 64 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="2" y1="8" x2="56" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  <polyline points="50 3 57 8 50 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
-            </div>
-            <div class="vc-step-copy">
-              <h3 class="vc-step-title">Sample Evaluation</h3>
-              <p class="vc-step-desc">
-                1 kg and 5 kg samples are dispatched to Malaysian roasters for testing before larger orders.
-              </p>
-            </div>
-          </li>
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="1">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Processing &amp; Drying</span>
+                </button>
+              </li>
 
-          <!-- Step 4: Delivery to Malaysia -->
-          <li class="vc-step reveal-story">
-            <div class="vc-step-top">
-              <div class="vc-step-illustration">
-                <img src="assets/images/value-chain-04-delivery.svg"
-                  alt="Editorial illustration of export jute green coffee sack and maritime cargo ship heading to Malaysia"
-                  class="vc-illust-img" loading="lazy">
-              </div>
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="2">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M21 21l-4.35-4.35" />
+                      <path d="M8.5 11.2l1.8 1.8 3.4-3.6" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Sorting &amp; Quality</span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="3">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+                      <path d="M3 8v8l9 5 9-5V8" />
+                      <path d="M12 13v8" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Sample Dispatch</span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="4">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
+                      <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
+                      <line x1="6" y1="2" x2="6" y2="4" />
+                      <line x1="10" y1="2" x2="10" y2="4" />
+                      <line x1="14" y1="2" x2="14" y2="4" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Evaluation &amp; Order</span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="5">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 20c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5" />
+                      <path d="M4 16l1.5-6h13L20 16" />
+                      <path d="M9 10V6h6v4" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Export &amp; Shipping</span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="vc-node-btn" role="tab" aria-selected="false" data-vc-step="6">
+                  <span class="vc-node-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                      <circle cx="12" cy="11" r="2.2" />
+                    </svg>
+                  </span>
+                  <span class="vc-node-label">Delivery in Malaysia</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="vc-detail-panel" role="tabpanel" aria-live="polite">
+            <div class="vc-detail-media" id="vcDetailMedia">
+              <img src="assets/images/value-chain-01-origin.svg" alt="Illustration of Malagasy coffee cherries and harvest basket" id="vcDetailImg" loading="lazy">
             </div>
-            <div class="vc-step-copy">
-              <h3 class="vc-step-title">Delivery to Malaysia</h3>
-              <p class="vc-step-desc">
-                Approved orders are shipped to buyers in Malaysia according to scheduled logistics arrangements.
+            <div class="vc-detail-body" id="vcDetailBody">
+              <h3 class="vc-detail-title" id="vcDetailTitle">Origin &amp; Harvesting</h3>
+              <p class="vc-detail-desc" id="vcDetailDesc">
+                Coffee cherries are sourced from coffee-growing areas in Madagascar and harvested at origin.
               </p>
             </div>
-          </li>
-        </ol>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1310,7 +1333,8 @@
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
-  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/value-chain-interactive.js?v=3" defer></script>
   <script src="assets/js/assistant.js?v=6" defer></script>
 </body>
 

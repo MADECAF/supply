@@ -1750,6 +1750,40 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
+  // 11D. RESPONSIVE COFFEE MATCHMAKER ROUTING (Desktop: Home Scroll | Mobile: matchmaker.html)
+  // =========================================================================
+  if (window.innerWidth <= 768 && (window.location.hash === '#matchmaker-section' || window.location.hash === '#embeddedMatchmaker')) {
+    const homeMm = document.querySelector('#matchmaker-section.mm-home-only');
+    if (homeMm) {
+      window.location.replace('matchmaker.html');
+      return;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href="matchmaker.html"]');
+    if (!link) return;
+    if (window.innerWidth > 768) {
+      e.preventDefault();
+      // Close any open nav dropdown
+      document.querySelectorAll('.nav-item-dropdown.open').forEach((dd) => {
+        dd.classList.remove('open');
+        const btn = dd.querySelector('.nav-dropdown-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      const homeMm = document.querySelector('#matchmaker-section.mm-home-only');
+      if (homeMm) {
+        const headerEl = document.getElementById('mainHeader');
+        const headerOffset = headerEl ? headerEl.offsetHeight : 68;
+        const topPos = Math.ceil(homeMm.getBoundingClientRect().top + window.scrollY - headerOffset);
+        window.scrollTo({ top: Math.max(0, topPos), behavior: scrollBehavior });
+      } else {
+        window.location.href = 'index.html#matchmaker-section';
+      }
+    }
+  });
+
+  // =========================================================================
   // 12. INITIALIZATION
   // =========================================================================
   loadCartFromStorage();
