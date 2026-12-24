@@ -129,7 +129,7 @@
   updateBookState(0);
 
   // =========================================================================
-  // MOBILE SINGLE-PAGE SWIPE READER (Clones the 8 faces cleanly in order)
+  // MOBILE SINGLE-PAGE SWIPE READER (6 Compact Combined Pages: Photo + Story Together)
   // =========================================================================
   const mobileCard = document.getElementById('fbMobileCard');
   const mobileCounter = document.getElementById('fbMobileCounter');
@@ -137,15 +137,57 @@
   const mobileNextBtn = document.getElementById('fbMobileNext');
   const mobileDotsWrap = document.getElementById('fbMobileDots');
 
-  const mobileFaces = [];
+  // Extract raw desktop faces (0=Cover, 1=P2, 2=P3, 3=P4 Photo1, 4=P5 Story1, 5=P6 Story2, 6=P7 Photo2, 7=Back)
+  const rawFaces = [];
   sheets.forEach((sheet) => {
     const front = sheet.querySelector('.fb-face-front');
     const back = sheet.querySelector('.fb-face-back');
-    if (front) mobileFaces.push(front.innerHTML);
-    if (back) mobileFaces.push(back.innerHTML);
+    if (front) rawFaces.push(front);
+    if (back) rawFaces.push(back);
   });
 
-  const mobileLabels = ['Cover', '02', '03', '04', '05', '06', '07', 'Back'];
+  function buildCombinedMobileFeature(photoFace, storyFace, pageNum) {
+    const imgEl = photoFace ? photoFace.querySelector('img') : null;
+    const clone = storyFace.cloneNode(true);
+    const body = clone.querySelector('.fb-page-body');
+
+    if (imgEl && body) {
+      const thumb = document.createElement('div');
+      thumb.className = 'fb-m-inline-photo';
+      const newImg = document.createElement('img');
+      newImg.src = imgEl.getAttribute('src') || '';
+      newImg.alt = imgEl.getAttribute('alt') || '';
+      newImg.loading = 'lazy';
+      thumb.appendChild(newImg);
+      body.insertBefore(thumb, body.firstChild);
+    }
+
+    const folioNum = clone.querySelector('.fb-folio-num');
+    if (folioNum) folioNum.textContent = pageNum;
+    return clone.innerHTML;
+  }
+
+  const mobileFaces = [];
+  if (rawFaces.length >= 8) {
+    // 0: Cover
+    mobileFaces.push(rawFaces[0].innerHTML);
+    // 1: Editor's Note
+    mobileFaces.push(rawFaces[1].innerHTML);
+    // 2: Table of Contents (update mobile jump targets to 3 and 4)
+    const tocClone = rawFaces[2].cloneNode(true);
+    const tocBtns = tocClone.querySelectorAll('[data-fb-mobile-goto]');
+    if (tocBtns[0]) tocBtns[0].setAttribute('data-fb-mobile-goto', '3');
+    if (tocBtns[1]) tocBtns[1].setAttribute('data-fb-mobile-goto', '4');
+    mobileFaces.push(tocClone.innerHTML);
+    // 3: Feature 01 (Compact Photo + Story on same page, no photo caption)
+    mobileFaces.push(buildCombinedMobileFeature(rawFaces[3], rawFaces[4], '04'));
+    // 4: Feature 02 (Compact Photo + Processing Guide on same page, no photo caption)
+    mobileFaces.push(buildCombinedMobileFeature(rawFaces[6], rawFaces[5], '05'));
+    // 5: Back Cover
+    mobileFaces.push(rawFaces[7].innerHTML);
+  }
+
+  const mobileLabels = ['Cover', '02', '03', '04', '05', 'Back'];
   let mobileIndex = 0;
 
   function renderMobilePage(direction) {
@@ -154,7 +196,6 @@
     const animClass = direction === 'next' ? 'is-turning-next' : (direction === 'prev' ? 'is-turning-prev' : '');
     const commit = () => {
       mobileCard.innerHTML = mobileFaces[mobileIndex];
-      // Copy cover/back-cover styling if needed
       const isCover = mobileIndex === 0;
       const isBack = mobileIndex === mobileFaces.length - 1;
       mobileCard.classList.toggle('fb-cover', isCover);
@@ -173,7 +214,6 @@
         });
       }
 
-      // Wire mobile internal jump buttons (Open Journal, TOC, Back to Cover)
       mobileCard.querySelectorAll('[data-fb-mobile-goto]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = parseInt(btn.getAttribute('data-fb-mobile-goto'), 10);

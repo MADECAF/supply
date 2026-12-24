@@ -717,13 +717,64 @@
   .fb-m-card .fb-cover,
   .fb-m-card .fb-back-cover,
   .fb-m-card .fb-page-inner {
-    min-height: 485px;
-    padding: 1.5rem 1.35rem 1.25rem;
+    min-height: 460px;
+    padding: 1.25rem 1.2rem 1.05rem;
   }
 
-  .fb-m-card .fb-photo-frame {
-    max-height: 290px;
-    min-height: 230px;
+  /* Compact inline photo merged above article text on mobile */
+  .fb-m-inline-photo {
+    width: 100%;
+    height: 132px;
+    overflow: hidden;
+    border: 1px solid rgba(48, 39, 28, 0.14);
+    padding: 3px;
+    background: #FCF9F2;
+    margin-bottom: 0.75rem;
+  }
+
+  .fb-m-inline-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fb-m-card .fb-page-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .fb-m-card .fb-page-deck {
+    font-size: 0.82rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .fb-m-card .fb-page-copy {
+    font-size: 0.79rem;
+    line-height: 1.54;
+    margin-bottom: 0.7rem;
+  }
+
+  .fb-m-card .fb-methods-compact {
+    padding: 0.55rem 0.7rem;
+    gap: 0.35rem;
+    margin: 0.1rem 0 0.7rem;
+  }
+
+  .fb-m-card .fb-method-row {
+    font-size: 0.75rem;
+    line-height: 1.38;
+  }
+
+  .fb-m-card .fb-article-cta {
+    padding: 0.48rem 0.9rem;
+    font-size: 0.76rem;
+  }
+
+  .fb-m-card .fb-folio {
+    margin-top: 0.65rem;
+    padding-top: 0.45rem;
   }
 
   .fb-m-controls {
