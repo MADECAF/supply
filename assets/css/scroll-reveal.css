@@ -1,0 +1,131 @@
+/* ==========================================================================
+   EDITORIAL SCROLL EXPERIENCE — REVEAL, STAGGER, IMAGE UNVEIL & MICRO-MOTION
+   Slow, natural, zero-bounce motion · Respects prefers-reduced-motion
+   ========================================================================== */
+
+/* Base smooth scrolling continuity */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Progressive enhancement: elements only start hidden when JS confirms observer support */
+html.mc-motion-ready .mc-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.mc-motion-ready .mc-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Elegant Image Curtain Reveal (soft clip-path unveil + gentle scale settle) */
+html.mc-motion-ready .mc-img-reveal {
+  opacity: 0;
+  clip-path: inset(8% 0 0 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.mc-motion-ready .mc-img-reveal img {
+  transform: scale(1.05);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.mc-motion-ready .mc-img-reveal.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+html.mc-motion-ready .mc-img-reveal.is-visible img {
+  transform: scale(1);
+}
+
+/* Subtle Parallax Target (GPU-only translate3d, oversized slightly to avoid edge gaps) */
+.mc-parallax-img {
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* ==========================================================================
+   DISCREET EDITORIAL MICRO-INTERACTIONS (Buttons, Links & Product Cards)
+   ========================================================================== */
+.product-card.product-card-compact {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease !important;
+}
+
+.product-card.product-card-compact:hover {
+  transform: translateY(-4px);
+}
+
+.product-card.product-card-compact .product-bean-photo {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card.product-card-compact:hover .product-bean-photo {
+  transform: scale(1.04);
+}
+
+/* Gentle arrow glide on interactive buttons & editorial links */
+.btn,
+.btn-light-editorial,
+.product-view-btn,
+.btn-compare-coffees,
+.origin-split-secondary-link,
+.announcement-link {
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.btn:hover,
+.btn-light-editorial:hover,
+.product-view-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn svg,
+.btn span[aria-hidden="true"],
+.product-view-btn span[aria-hidden="true"],
+.btn-light-editorial span[aria-hidden="true"],
+.announcement-link .arrow {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover svg,
+.btn:hover span[aria-hidden="true"],
+.product-view-btn:hover span[aria-hidden="true"],
+.btn-light-editorial:hover span[aria-hidden="true"],
+.announcement-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* Respect Reduced Motion Strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.mc-motion-ready .mc-reveal,
+  html.mc-motion-ready .mc-img-reveal,
+  html.mc-motion-ready .mc-img-reveal img,
+  .mc-parallax-img,
+  .product-card.product-card-compact,
+  .product-card.product-card-compact .product-bean-photo {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

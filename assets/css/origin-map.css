@@ -89,10 +89,76 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Interactive SVG locality pins */
+/* Interactive SVG locality pins + Cinematic Map Zoom */
+.map-zoom-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.madagascar-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.map-zoom-reset {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  padding: 0.36rem 0.78rem;
+  background: rgba(19, 58, 39, 0.92);
+  color: #F6F2EA;
+  border: 1px solid rgba(246, 242, 234, 0.25);
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 30, 22, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.map-zoom-reset:hover {
+  background: #8F3F26;
+  transform: translateY(-1px);
+}
+
+.map-zoom-coords {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 6;
+  padding: 0.28rem 0.68rem;
+  background: rgba(250, 246, 238, 0.94);
+  color: #8F3F26;
+  border: 1px solid rgba(143, 63, 38, 0.28);
+  border-radius: 999px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(24, 34, 24, 0.1);
+}
+
 .madagascar-map-svg .map-pin {
   cursor: pointer;
   outline: none;
+}
+
+.madagascar-map-svg .map-pin.is-active .map-pin-halo {
+  fill: #8F3F26;
+  fill-opacity: 0.26;
+  animation: pinRadarPulse 1.8s ease-out infinite;
+}
+
+@keyframes pinRadarPulse {
+  0%   { transform: scale(0.95); fill-opacity: 0.34; }
+  70%  { transform: scale(1.75); fill-opacity: 0.04; }
+  100% { transform: scale(1.75); fill-opacity: 0; }
 }
 
 .madagascar-map-svg .map-pin-halo {
@@ -224,17 +290,26 @@
   margin: 0.15rem 0 0;
 }
 
-/* Frameless 12-Month Harvest & Export Strip */
+/* Frameless 12-Month Harvest & Export Strip (Centered) */
+.map-hint-text {
+  margin-top: 0.65rem !important;
+  margin-bottom: 0 !important;
+  text-align: center;
+}
+
 .harvest-calendar-box {
-  margin-top: 1.35rem;
-  padding-top: 1rem;
+  margin: 1rem auto 0;
+  padding-top: 0.95rem;
   border-top: 1px solid rgba(19, 58, 39, 0.14);
+  max-width: 390px;
+  width: 100%;
+  text-align: center;
 }
 
 .harvest-cal-header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   margin-bottom: 0.65rem;
   flex-wrap: wrap;
@@ -306,6 +381,7 @@
 .harvest-cal-legend {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin-top: 0.65rem;
   font-size: 0.72rem;

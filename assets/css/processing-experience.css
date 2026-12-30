@@ -1,0 +1,608 @@
+/* ==========================================================================
+   NATURAL, WASHED & HONEY — OPEN FRAMELESS EDITORIAL PAGE
+   Uniform Warm Ivory · Harmonized Photos · Zero Cards · Full-Width Green Finale
+   ========================================================================== */
+
+.proc-article-main {
+  background-color: #F3EFE6;
+  color: #1D261F;
+  overflow-x: clip;
+}
+
+.proc-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* ==========================================================================
+   1. LUMINOUS IVORY INTRO + ORGANIC CURVED COFFEE CHERRIES PHOTO
+   ========================================================================== */
+.proc-hero-organic {
+  position: relative;
+  background: #F3EFE6;
+  min-height: 400px;
+  overflow: hidden;
+  padding: 1.5rem 0 2.6rem;
+}
+
+.proc-hero-leaves {
+  position: absolute;
+  left: -18px;
+  top: 24px;
+  width: 185px;
+  height: 290px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.proc-hero-photo-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.proc-hero-photo-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.proc-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.proc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1B4332;
+  text-decoration: none;
+  margin-bottom: 1.45rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.proc-back-link:hover {
+  color: #A44B30;
+  transform: translateX(-2px);
+}
+
+.proc-hero-copy {
+  max-width: 470px;
+  padding-top: 0.35rem;
+}
+
+.proc-hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 3.1vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #173526;
+  margin: 0 0 0.9rem;
+}
+
+.proc-hero-rule {
+  width: 44px;
+  height: 2.5px;
+  background: #B25335;
+  margin-bottom: 1rem;
+}
+
+.proc-hero-lead {
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: #2F3D34;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. FRAMELESS INTERACTIVE CHERRY-TO-BEAN LAB (Directly on Ivory)
+   ========================================================================== */
+.proc-lab-section {
+  background: #F3EFE6;
+  padding: 2rem 0 2.6rem;
+}
+
+.proc-lab-grid {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.4rem;
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.proc-cherry-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.proc-cherry-svg {
+  width: 225px;
+  height: 188px;
+  display: block;
+  overflow: visible;
+}
+
+.cherry-skin,
+.cherry-mucilage,
+.cherry-sun,
+.cherry-water,
+.cherry-honey-drop {
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.proc-cherry-svg[data-method="natural"] .cherry-skin { opacity: 1; transform: scale(1); }
+.proc-cherry-svg[data-method="natural"] .cherry-mucilage { opacity: 0.85; transform: scale(1); }
+.proc-cherry-svg[data-method="natural"] .cherry-sun { opacity: 1; animation: procSpinSlow 16s linear infinite; }
+.proc-cherry-svg[data-method="natural"] .cherry-water { opacity: 0; transform: translateY(-10px); }
+.proc-cherry-svg[data-method="natural"] .cherry-honey-drop { opacity: 0; }
+
+.proc-cherry-svg[data-method="washed"] .cherry-skin { opacity: 0; transform: scale(1.16); }
+.proc-cherry-svg[data-method="washed"] .cherry-mucilage { opacity: 0; transform: scale(1.08); }
+.proc-cherry-svg[data-method="washed"] .cherry-sun { opacity: 0; }
+.proc-cherry-svg[data-method="washed"] .cherry-water { opacity: 1; animation: procDropFall 2.2s ease-in-out infinite; }
+.proc-cherry-svg[data-method="washed"] .cherry-honey-drop { opacity: 0; }
+
+.proc-cherry-svg[data-method="honey"] .cherry-skin { opacity: 0; transform: scale(1.16); }
+.proc-cherry-svg[data-method="honey"] .cherry-mucilage { opacity: 1; transform: scale(1.03); }
+.proc-cherry-svg[data-method="honey"] .cherry-sun { opacity: 0.7; animation: procSpinSlow 18s linear infinite; }
+.proc-cherry-svg[data-method="honey"] .cherry-water { opacity: 0; }
+.proc-cherry-svg[data-method="honey"] .cherry-honey-drop { opacity: 1; animation: procHoneyBob 2.4s ease-in-out infinite; }
+
+@keyframes procSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes procDropFall {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50%      { transform: translateY(7px); opacity: 0.35; }
+}
+
+@keyframes procHoneyBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+
+.proc-layer-legend {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.78rem;
+  color: #5D5549;
+  font-style: italic;
+  margin: 0.35rem 0 0;
+  text-align: center;
+}
+
+.proc-tabs {
+  display: inline-flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.proc-tab {
+  padding: 0.36rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 53, 38, 0.2);
+  background: transparent;
+  color: #2B3B31;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.proc-tab.is-active[data-proc="natural"] {
+  background: #A44B30;
+  border-color: #A44B30;
+  color: #FAF6EE;
+}
+
+.proc-tab.is-active[data-proc="washed"] {
+  background: #173526;
+  border-color: #173526;
+  color: #FAF6EE;
+}
+
+.proc-tab.is-active[data-proc="honey"] {
+  background: #B67B28;
+  border-color: #B67B28;
+  color: #FAF6EE;
+}
+
+.proc-lab-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.42rem;
+  font-weight: 600;
+  color: #A44B30;
+  margin: 0 0 0.35rem;
+  transition: color 0.25s ease;
+}
+
+.proc-lab-title[data-tone="washed"] { color: #173526; }
+.proc-lab-title[data-tone="honey"]  { color: #9E681E; }
+
+.proc-lab-summary {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: #354139;
+  margin: 0 0 0.95rem;
+}
+
+.proc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.proc-bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.proc-bar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1F2E24;
+}
+
+.proc-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(23, 53, 38, 0.11);
+  overflow: hidden;
+}
+
+.proc-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #A44B30;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.proc-bar-fill[data-tone="washed"] { background: #173526; }
+.proc-bar-fill[data-tone="honey"]  { background: #B67B28; }
+
+/* ==========================================================================
+   3. OPEN FRAMELESS EDITORIAL SECTIONS — HARMONIZED PHOTO SIZES
+   ========================================================================== */
+.proc-method-band {
+  background: #F3EFE6;
+  padding: 2.85rem 0;
+}
+
+.proc-method-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.proc-method-grid.is-reversed {
+  grid-template-columns: 1.08fr 0.92fr;
+}
+
+/* Harmonized frameless photographs across all 3 methods (zero border/shadow/radius) */
+.proc-editorial-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.proc-editorial-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proc-editorial-photo:hover img {
+  transform: scale(1.035);
+}
+
+.proc-figcaption {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #5F574C;
+  margin-top: 0.55rem;
+}
+
+.proc-medallion {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #173526;
+  color: #F6F1E6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.proc-medallion svg {
+  width: 21px;
+  height: 21px;
+}
+
+.proc-method-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  color: #173526;
+  margin: 0 0 0.75rem;
+  line-height: 1.18;
+}
+
+.proc-method-prose p {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: #2E3B33;
+  margin: 0 0 0.9rem;
+}
+
+.proc-method-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pedagogical 4-Step Process Strip */
+.proc-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 1.05rem 0 0;
+  border-top: 1px solid rgba(23, 53, 38, 0.12);
+}
+
+.proc-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.proc-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.proc-step-dot svg {
+  width: 13px;
+  height: 13px;
+}
+
+.proc-step-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1A2920;
+  line-height: 1.25;
+}
+
+.proc-step-desc {
+  font-size: 0.71rem;
+  color: #5A645D;
+  line-height: 1.36;
+}
+
+.tone-terracotta { color: #A44B30; }
+.tone-forest     { color: #173526; }
+.tone-ochre      { color: #A87020; }
+
+/* ==========================================================================
+   4. FULL-WIDTH DEEP FOREST CLOSING SECTION (NO CARD, FLOWS INTO FOOTER)
+   ========================================================================== */
+.proc-closing-full {
+  position: relative;
+  background: #173124;
+  color: #F3EFE6;
+  padding: 3.4rem 0 3.6rem;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: 1.25rem;
+}
+
+.proc-closing-art {
+  position: absolute;
+  right: 12px;
+  bottom: -14px;
+  width: 215px;
+  height: 195px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.proc-closing-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.proc-closing-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.16;
+  color: #FFFFFF;
+  margin: 0 0 0.75rem;
+}
+
+.proc-closing-rule {
+  width: 40px;
+  height: 2.5px;
+  background: #B25335;
+  margin-bottom: 0.9rem;
+}
+
+.proc-closing-prose p {
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: #DFD8C8;
+  margin: 0 0 0.75rem;
+}
+
+.proc-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.proc-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding-right: 3.2rem;
+}
+
+.proc-pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1rem;
+  border-left: 1px solid rgba(243, 239, 230, 0.2);
+}
+
+.proc-pillar svg {
+  width: 34px;
+  height: 34px;
+  color: #EFE9DC;
+}
+
+.proc-pillar-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #F3EFE6;
+}
+
+/* ==========================================================================
+   5. SUBTLE SCROLL REVEAL & MOBILE RESPONSIVE
+   ========================================================================== */
+.proc-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proc-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .proc-hero-organic {
+    min-height: auto;
+    padding: 1.25rem 0 1.6rem;
+  }
+
+  .proc-hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    margin-top: 1.25rem;
+  }
+
+  .proc-hero-copy {
+    max-width: 100%;
+  }
+
+  .proc-lab-grid,
+  .proc-method-grid,
+  .proc-method-grid.is-reversed,
+  .proc-closing-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .proc-method-grid.is-reversed figure {
+    order: -1;
+  }
+
+  .proc-method-band {
+    padding: 2rem 0;
+  }
+
+  .proc-pillars {
+    padding-right: 0;
+    border-top: 1px solid rgba(243, 239, 230, 0.16);
+    padding-top: 1.35rem;
+  }
+
+  .proc-pillar:first-child {
+    border-left: none;
+  }
+
+  .proc-closing-full {
+    padding: 2.5rem 0 2.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .proc-wrap {
+    padding: 0 1.15rem;
+  }
+
+  .proc-steps-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 0.65rem;
+  }
+
+  .proc-pillars {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .proc-pillar {
+    border-left: none;
+    flex-direction: row;
+    text-align: left;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proc-cherry-svg *,
+  .proc-reveal,
+  .proc-editorial-photo img {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

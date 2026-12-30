@@ -31,9 +31,12 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=36">
-  <link rel="stylesheet" href="assets/css/value-chain-interactive.css?v=3">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=41">
+  <link rel="stylesheet" href="assets/css/value-chain-interactive.css?v=5">
+  <link rel="stylesheet" href="assets/css/coffee-compare.css?v=1">
+  <link rel="stylesheet" href="assets/css/scroll-reveal.css?v=3">
+  <link rel="stylesheet" href="assets/css/matchmaker-premium.css?v=6">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=8">
   <link rel="stylesheet" href="assets/css/assistant.css?v=3">
 </head>
 
@@ -44,7 +47,12 @@
   <aside class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
     <div class="container announcement-inner">
       <div class="announcement-content">
-        <span class="badge-pulsing" aria-hidden="true"></span>
+        <span class="badge-bean-pulsing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M16.9 4.2C13.6 2.1 8.8 3.6 6.1 7.6c-2.6 3.9-2.1 8.9 1.1 11.1 3.3 2.1 8.1.6 10.8-3.4 2.6-3.9 2.1-8.9-1.1-11.1zm-1.7 2.2c-1.7 1.4-2.8 3.3-3.5 5.3-.6 1.7-1.6 3.3-3 4.5-.3.3-.8.2-1.1-.1-.3-.3-.2-.8.1-1.1 1.2-1 2.1-2.4 2.6-3.9.8-2.2 2-4.4 4-6 .3-.3.8-.2 1.1.1.2.4.1.9-.2 1.2z" />
+          </svg>
+        </span>
         <span class="announcement-text">
           Direct air sourcing: Get your coffee sample.
         </span>
@@ -132,8 +140,8 @@
         </div>
 
         <!-- Email Direct Icon -->
-        <a href="mailto:madecafsupply@yahoo.com" class="nav-wa-pill" id="navEmailBtn"
-          title="madecafsupply@yahoo.com" aria-label="Email MADECAF: madecafsupply@yahoo.com">
+        <a href="mailto:madecafsupply@yahoo.com" class="nav-wa-pill" id="navEmailBtn" title="madecafsupply@yahoo.com"
+          aria-label="Email MADECAF: madecafsupply@yahoo.com">
           <svg class="icon-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -339,6 +347,22 @@
 
         </div>
 
+        <!-- Subtle 3-Coffee Quick Comparator Trigger -->
+        <div class="compare-trigger-wrap">
+          <button type="button" class="btn-compare-coffees" id="btnCompareCoffees" aria-controls="modalCompareCoffees">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <circle cx="9" cy="7" r="2"></circle>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <circle cx="15" cy="12" r="2"></circle>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+              <circle cx="11" cy="17" r="2"></circle>
+            </svg>
+            <span>Compare our 3 coffees</span>
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -498,6 +522,129 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Animated Madagascar -> Processing -> Air & Sea Freight -> Malaysian Roasters Process Panorama -->
+      <div class="vc-scenic-strip" aria-hidden="true">
+        <svg class="vc-scenic-svg" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <!-- Warm Horizon Sun (Malaysia side) -->
+          <circle cx="1135" cy="134" r="36" fill="#E8C35B" opacity="0.52" />
+
+          <!-- Subtle Air-Sample Flight Arc (Madagascar -> Malaysia) -->
+          <path d="M350 96 Q740 12 1130 92" stroke="#C8A464" stroke-width="1.6" stroke-dasharray="5 6"
+            stroke-linecap="round" opacity="0.65" />
+
+          <!-- Animated Air-Courier Sample Plane Gliding Along the Sky -->
+          <g class="vc-plane-anim">
+            <path d="M0 0 L18 -4 L8 3 L12 8 L6 4 L0 6 L3 2 Z" fill="#8F3F26" />
+          </g>
+
+          <!-- Unclipped Kuala Lumpur Skyline (Right: Petronas Twin Towers & KL Tower) -->
+          <g fill="#C8BBA6" opacity="0.72">
+            <rect x="1188" y="66" width="12" height="72" rx="1" />
+            <polygon points="1194,46 1190,66 1198,66" />
+            <rect x="1200" y="90" width="11" height="3.5" />
+            <rect x="1211" y="66" width="12" height="72" rx="1" />
+            <polygon points="1217,46 1213,66 1221,66" />
+            <rect x="1248" y="76" width="4.5" height="62" />
+            <ellipse cx="1250.2" cy="76" rx="8.5" ry="4.5" />
+            <rect x="1249.3" y="56" width="1.8" height="17" />
+            <rect x="1266" y="96" width="17" height="42" rx="1" />
+            <rect x="1164" y="102" width="15" height="36" rx="1" />
+          </g>
+
+          <!-- 1. MADAGASCAR ORIGIN & DRYING (Left Zone: 0..480) -->
+          <path d="M0 126 Q155 88 330 116 T520 144 L520 190 L0 190 Z" fill="#829B7B" opacity="0.48" />
+          <path d="M0 142 Q190 116 390 136 T530 156 L530 190 L0 190 Z" fill="#4E7358" opacity="0.82" />
+
+          <!-- Coffee Tree with Ripe Red Cherries (Harvest) -->
+          <g transform="translate(86, 98)">
+            <rect x="16" y="24" width="5" height="26" rx="2" fill="#583B2A" />
+            <circle cx="18" cy="18" r="18" fill="#1F4A33" />
+            <circle cx="8" cy="22" r="12" fill="#2A5E42" />
+            <circle cx="29" cy="22" r="12" fill="#183C29" />
+            <circle cx="12" cy="14" r="2.6" fill="#B5432A" />
+            <circle cx="23" cy="11" r="2.6" fill="#B5432A" />
+            <circle cx="27" cy="22" r="2.4" fill="#B5432A" />
+            <circle cx="15" cy="25" r="2.4" fill="#B5432A" />
+          </g>
+
+          <!-- Raised Bamboo Drying Bed (Processing & Drying) -->
+          <g transform="translate(200, 128)">
+            <line x1="6" y1="12" x2="6" y2="26" stroke="#583B2A" stroke-width="2" />
+            <line x1="58" y1="12" x2="58" y2="26" stroke="#583B2A" stroke-width="2" />
+            <rect x="0" y="7" width="64" height="6" rx="2" fill="#C7AD8C" stroke="#583B2A" stroke-width="1.3" />
+            <path d="M4 7 Q16 1 32 4 Q48 1 60 7 Z" fill="#C8934A" />
+          </g>
+
+          <!-- Export Jute Sack & 1kg Sample Pouch (Sorting & Sample Prep) -->
+          <g transform="translate(322, 114)">
+            <!-- 60kg Jute Sack -->
+            <path d="M6 12 C2 16 0 28 1 40 C2 44 5 46 10 46 H26 C31 46 34 44 35 40 C36 28 34 16 30 12 Z" fill="#C7AD8C"
+              stroke="#583B2A" stroke-width="1.5" />
+            <rect x="7" y="10" width="22" height="4" rx="2" fill="#8F3F26" />
+            <path d="M18 22 C14.5 25 14.5 30 18 33 C21.5 30 21.5 25 18 22 Z" fill="#133A27" />
+            <!-- 1kg Sample Pouch -->
+            <rect x="42" y="24" width="16" height="22" rx="2" fill="#133A27" stroke="#0C2418" stroke-width="1.2" />
+            <rect x="45" y="30" width="10" height="8" rx="1" fill="#F6F2EA" />
+          </g>
+
+          <!-- 2. INDIAN OCEAN SEA FREIGHT (Center Zone: 470..940) -->
+          <path d="M460 148 Q700 138 950 148 L950 190 L460 190 Z" fill="#2A5847" opacity="0.86" />
+          <g class="vc-waves" stroke="#E8DFCE" stroke-width="1.5" stroke-linecap="round" opacity="0.45">
+            <path d="M510 166 Q535 161 560 166 T610 166" />
+            <path d="M670 161 Q695 156 720 161 T770 161" />
+            <path d="M810 168 Q835 163 860 168 T910 168" />
+          </g>
+
+          <!-- Animated MADECAF Cargo Ship Sailing Strictly Across Ocean -->
+          <g class="vc-ship-anim">
+            <g transform="translate(0, 128)">
+              <path d="M0 16 L66 16 L59 27 L7 27 Z" fill="#133A27" stroke="#0B2216" stroke-width="1.3" />
+              <line x1="4" y1="22" x2="62" y2="22" stroke="#8F3F26" stroke-width="2.2" />
+              <rect x="10" y="6" width="14" height="10" rx="1" fill="#8F3F26" />
+              <rect x="25" y="6" width="14" height="10" rx="1" fill="#E8C35B" />
+              <rect x="17" y="-2" width="14" height="8" rx="1" fill="#2D573E" />
+              <rect x="44" y="2" width="12" height="14" rx="1" fill="#F6F2EA" stroke="#133A27" stroke-width="1.1" />
+              <rect x="47" y="-3" width="4" height="5" fill="#8F3F26" />
+            </g>
+          </g>
+
+          <!-- 3. MALAYSIA ROASTERS & DELIVERY (Right Zone: 930..1440) -->
+          <path d="M920 144 Q1120 118 1310 134 T1440 130 L1440 190 L920 190 Z" fill="#3B6349" opacity="0.9" />
+          <!-- Malaysian Road Strip (Right Side Only — Van Drives Here Without Crossing Ocean!) -->
+          <path d="M920 166 Q1180 158 1440 164 L1440 190 L920 190 Z" fill="#133A27" />
+          <path d="M930 178 Q1180 171 1440 176" stroke="#F6F2EA" stroke-width="1.4" stroke-dasharray="9 12"
+            opacity="0.3" />
+
+          <!-- Foreground Earth Strip under Madagascar -->
+          <path d="M0 166 Q230 158 475 166 L475 190 L0 190 Z" fill="#133A27" />
+
+          <!-- Animated MADECAF Delivery Van Driving Strictly Along Malaysia Road -->
+          <g class="vc-van-anim">
+            <g transform="translate(0, 142)">
+              <rect x="0" y="2" width="52" height="25" rx="4" fill="#FAF6EE" stroke="#133A27" stroke-width="1.4" />
+              <circle cx="26" cy="14.5" r="7" fill="#133A27" />
+              <path d="M26 9.8 C23.3 12.6 23.3 16.4 26 19.2 C28.7 16.4 28.7 12.6 26 9.8 Z" fill="#E8C35B" />
+              <path d="M52 10 H65 C68 10 70 12 71 15 L73 21 V27 H52 Z" fill="#8F3F26" stroke="#5E2716"
+                stroke-width="1.2" />
+              <path d="M55 13 H64 L67 19 H55 Z" fill="#F6F2EA" opacity="0.88" />
+              <circle cx="14" cy="28" r="4.8" fill="#1B241E" stroke="#F6F2EA" stroke-width="1.3" />
+              <circle cx="60" cy="28" r="4.8" fill="#1B241E" stroke="#F6F2EA" stroke-width="1.3" />
+            </g>
+          </g>
+
+          <!-- Destination Steaming Cup / Roastery Symbol (Far Right) -->
+          <g transform="translate(1352, 128)">
+            <path d="M12 4 Q10 0 13 -4" stroke="#E8C35B" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+            <path d="M20 3 Q18 -1 21 -5" stroke="#F6F2EA" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+            <path d="M4 10 H28 V20 C28 26 23 30 16 30 C9 30 4 26 4 20 Z" fill="#FAF6EE" stroke="#133A27"
+              stroke-width="1.4" />
+            <path d="M28 13 H32 C34.5 13 36 14.5 36 17 C36 19.5 34.5 21 32 21 H28" stroke="#FAF6EE" stroke-width="1.8"
+              stroke-linecap="round" />
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -685,8 +832,7 @@
                       <button type="button" class="select-apple flavour-dropdown-trigger" id="flavourDropdownTrigger"
                         aria-expanded="false" aria-controls="flavourDropdownPanel"
                         aria-labelledby="flavourGroupLabel flavourDropdownSummary">
-                        <span class="flavour-dropdown-summary" id="flavourDropdownSummary">Almond, Dark
-                          Chocolate</span>
+                        <span class="flavour-dropdown-summary" id="flavourDropdownSummary">Select desired flavour notes...</span>
                         <svg class="flavour-dropdown-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor"
                           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <polyline points="4 6 8 10 12 6"></polyline>
@@ -733,8 +879,8 @@
                           <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatNutty">
                             <div class="flavour-cat-heading" id="flavourCatNutty">Nutty</div>
                             <div class="flavour-check-grid">
-                              <label class="flavour-check-item"><input type="checkbox" value="Almond"
-                                  checked><span>Almond</span></label>
+                              <label class="flavour-check-item"><input type="checkbox"
+                                  value="Almond"><span>Almond</span></label>
                               <label class="flavour-check-item"><input type="checkbox"
                                   value="Hazelnut"><span>Hazelnut</span></label>
                               <label class="flavour-check-item"><input type="checkbox"
@@ -745,8 +891,8 @@
                           <div class="flavour-cat-group" role="group" aria-labelledby="flavourCatChocolate">
                             <div class="flavour-cat-heading" id="flavourCatChocolate">Chocolate</div>
                             <div class="flavour-check-grid">
-                              <label class="flavour-check-item"><input type="checkbox" value="Dark Chocolate"
-                                  checked><span>Dark Chocolate</span></label>
+                              <label class="flavour-check-item"><input type="checkbox"
+                                  value="Dark Chocolate"><span>Dark Chocolate</span></label>
                               <label class="flavour-check-item"><input type="checkbox" value="Milk Chocolate"><span>Milk
                                   Chocolate</span></label>
                               <label class="flavour-check-item"><input type="checkbox"
@@ -902,7 +1048,7 @@
                   d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.94a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.2 8.2 0 0 0 4.76 1.52V6.8a4.82 4.82 0 0 1-1-.11z" />
               </svg>
             </a>
-            <a href="https://linkedin.com/in/madecaf-madagascar-0412b2457" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.linkedin.com/company/madecaf-madagascar/" target="_blank" rel="noopener noreferrer"
               class="footer-social-icon-link" aria-label="MADECAF on LinkedIn (opens in a new tab)" title="LinkedIn">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
@@ -1356,12 +1502,150 @@
     </div>
   </div>
 
+  <!-- Modal: Quick 3-Coffee Visual Comparator -->
+  <div class="modal-overlay" id="modalCompareCoffees" role="dialog" aria-modal="true"
+    aria-labelledby="compareCoffeesTitle" aria-hidden="true" inert>
+    <div class="modal-card compare-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="compareCoffeesTitle">Compare Our 3 Coffees</h3>
+        <button type="button" class="modal-close" data-close-compare aria-label="Close comparison"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-grid">
+          <article class="compare-col">
+            <div class="compare-head">
+              <img src="assets/images/product-natural-robusta.png" alt="Highland Robusta" class="compare-thumb"
+                loading="lazy">
+              <div>
+                <h4 class="compare-name">Highland Robusta</h4>
+                <span class="compare-process">Natural</span>
+              </div>
+            </div>
+            <div class="compare-bars">
+              <div class="compare-bar-row"><span class="compare-bar-label">Body</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:90%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Sweetness</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:78%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Clarity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:55%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Acidity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:35%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="compare-notes">
+              <span class="compare-note-tag">Cocoa</span>
+              <span class="compare-note-tag">Roasted Nuts</span>
+              <span class="compare-note-tag">Woody</span>
+            </div>
+            <a href="product.html?id=p1" class="compare-view-link">View Details <span
+                aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="compare-col">
+            <div class="compare-head">
+              <img src="assets/images/product-washed-robusta.png" alt="Select Robusta" class="compare-thumb"
+                loading="lazy">
+              <div>
+                <h4 class="compare-name">Select Robusta</h4>
+                <span class="compare-process">Washed</span>
+              </div>
+            </div>
+            <div class="compare-bars">
+              <div class="compare-bar-row"><span class="compare-bar-label">Body</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:72%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Sweetness</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:65%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Clarity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:86%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Acidity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:55%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="compare-notes">
+              <span class="compare-note-tag">Dark Chocolate</span>
+              <span class="compare-note-tag">Almond</span>
+              <span class="compare-note-tag">Clean Finish</span>
+            </div>
+            <a href="product.html?id=p2" class="compare-view-link">View Details <span
+                aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="compare-col">
+            <div class="compare-head">
+              <img src="assets/images/product-honey-robusta.png" alt="Signature Robusta" class="compare-thumb"
+                loading="lazy">
+              <div>
+                <h4 class="compare-name">Signature Robusta</h4>
+                <span class="compare-process">Honey</span>
+              </div>
+            </div>
+            <div class="compare-bars">
+              <div class="compare-bar-row"><span class="compare-bar-label">Body</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:82%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Sweetness</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:88%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Clarity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:74%"></div>
+                </div>
+              </div>
+              <div class="compare-bar-row"><span class="compare-bar-label">Acidity</span>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill" style="width:45%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="compare-notes">
+              <span class="compare-note-tag">Caramel</span>
+              <span class="compare-note-tag">Honey</span>
+              <span class="compare-note-tag">Warm Spice</span>
+            </div>
+            <a href="product.html?id=p3" class="compare-view-link">View Details <span
+                aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification System -->
   <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Core JavaScript -->
   <script src="assets/js/main.js?v=7"></script>
   <script src="assets/js/value-chain-interactive.js?v=3" defer></script>
+  <script src="assets/js/coffee-compare.js?v=1" defer></script>
+  <script src="assets/js/scroll-reveal.js?v=3" defer></script>
+  <script src="assets/js/matchmaker-ui.js?v=5" defer></script>
   <script src="assets/js/assistant.js?v=6" defer></script>
 </body>
 
