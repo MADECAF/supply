@@ -1,0 +1,341 @@
+/* ==========================================================================
+   MADAGASCAR'S COFFEE STORY — CONTINUOUS BROADSHEET NEWSPAPER EXPERIENCE
+   Unified Cotton-Newsprint Paper · Double Editorial Rules · Fluid Scroll Reveal
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Continuous warm cotton-newsprint paper sheet across the entire article */
+main#mainContent {
+  background-color: #F6F1E6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+}
+
+/* Classic Printed Newspaper Masthead */
+.ed-masthead {
+  background: transparent !important;
+  padding: 1.35rem 0 2.35rem !important;
+  border-bottom: none !important;
+  position: relative;
+}
+
+.ed-masthead .ed-wrap::after {
+  content: "";
+  display: block;
+  margin-top: 2.15rem;
+  height: 4px;
+  border-top: 2px solid #133A27;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.35);
+}
+
+.ed-topbar {
+  border-bottom: 1px solid rgba(19, 58, 39, 0.16) !important;
+  padding-bottom: 0.7rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Sticky Era Dateline Ribbon (Smooth Scroll Companion) */
+.ed-era-nav {
+  position: sticky;
+  top: 66px;
+  z-index: 40;
+  background: rgba(246, 241, 230, 0.88);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-top: 1px solid rgba(19, 58, 39, 0.1);
+  border-bottom: 1px solid rgba(19, 58, 39, 0.14);
+}
+
+.ed-era-nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ed-era-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.ed-era-link {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0.62rem 0.15rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #55665B;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ed-era-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #9E472D;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-era-link:hover,
+.ed-era-link.is-active {
+  color: #133A27;
+}
+
+.ed-era-link.is-active {
+  color: #9E472D;
+}
+
+.ed-era-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Remove heavy alternating rectangular blocks — unify onto continuous paper */
+.ed-band {
+  padding: 2.75rem 0 !important;
+  background: transparent !important;
+  position: relative;
+  scroll-margin-top: 118px;
+}
+
+/* Hairline broadsheet double rule between chapters */
+.ed-band:not(.ed-band-forest) + .ed-band:not(.ed-band-forest) .ed-wrap::before {
+  content: "";
+  display: block;
+  height: 3px;
+  border-top: 1px solid rgba(19, 58, 39, 0.2);
+  border-bottom: 1px solid rgba(19, 58, 39, 0.08);
+  margin-bottom: 2.6rem;
+}
+
+/* Newspaper column hairlines between text & imagery on desktop */
+@media (min-width: 901px) {
+  .ed-split-1870s > div:last-child,
+  .ed-split-1980s > div:last-child,
+  .ed-1947-layout > div:last-child {
+    border-left: 1px solid rgba(19, 58, 39, 0.14);
+    padding-left: 2.5rem;
+  }
+
+  .ed-split-1900s > .ed-figure,
+  .ed-spread-1895 > .ed-sidebar-note,
+  .ed-spread-1966 > .ed-opcafe-col {
+    border-left: 1px solid rgba(19, 58, 39, 0.14);
+    padding-left: 2.5rem;
+  }
+}
+
+/* 1895 Historical Sidebar — Frameless archival newspaper inset */
+.ed-sidebar-note {
+  background: rgba(235, 227, 212, 0.55) !important;
+  color: #1F2E25 !important;
+  border: none !important;
+  border-top: 2px solid #133A27 !important;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.22) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.ed-sidebar-note .ed-sidebar-year {
+  color: #9E472D !important;
+}
+
+.ed-sidebar-note p {
+  color: #2C3D32 !important;
+}
+
+.ed-sidebar-note .ed-stamp-caption {
+  color: #55665B !important;
+}
+
+/* 1930s Export Boom — Inlaid Broadsheet Archival Data Spread (No Heavy Dark Block!) */
+.ed-band-coffee {
+  background: rgba(234, 226, 210, 0.52) !important;
+  color: #1C2B22 !important;
+  border-top: 2px solid rgba(19, 58, 39, 0.28);
+  border-bottom: 2px solid rgba(19, 58, 39, 0.28);
+}
+
+.ed-band-coffee .ed-wrap::before {
+  display: none !important;
+}
+
+.ed-band-coffee .ed-eyebrow-gold {
+  color: #9E472D !important;
+}
+
+.ed-band-coffee .ed-heading {
+  color: #133A27 !important;
+}
+
+.ed-band-coffee .ed-prose p {
+  color: #24352B !important;
+}
+
+.ed-band-coffee .ed-stats-row {
+  border-top: 1px solid rgba(19, 58, 39, 0.24) !important;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.24) !important;
+  background: transparent !important;
+}
+
+.ed-band-coffee .ed-stat-col {
+  border-color: rgba(19, 58, 39, 0.16) !important;
+}
+
+.ed-band-coffee .ed-stat-year {
+  color: #9E472D !important;
+}
+
+.ed-band-coffee .ed-stat-num {
+  color: #133A27 !important;
+}
+
+.ed-band-coffee .ed-stat-caption,
+.ed-band-coffee .ed-figcaption {
+  color: #4E5F54 !important;
+}
+
+.ed-band-coffee .ed-1930s-quote {
+  color: #133A27 !important;
+  border-left-color: #9E472D !important;
+  background: transparent !important;
+}
+
+/* 1947 Pullquote — Broadsheet typographic centerpiece */
+.ed-pullquote-wrap {
+  border-top: 1px solid rgba(19, 58, 39, 0.18);
+  border-bottom: 1px solid rgba(19, 58, 39, 0.18);
+  padding: 1.75rem 0 !important;
+  margin-top: 2.1rem !important;
+}
+
+/* Operation Café & 1980s Sober Stats — Clean paper integration */
+.ed-opcafe-col {
+  background: transparent !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+.ed-vol-pair {
+  background: rgba(235, 227, 212, 0.55) !important;
+  border-top: 1px solid rgba(19, 58, 39, 0.22) !important;
+  border-bottom: 1px solid rgba(19, 58, 39, 0.22) !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0 !important;
+}
+
+/* Archival Newspaper Photos — Delicate Print Frame & Soft Hover */
+.ed-img-box {
+  border: 1px solid rgba(55, 44, 30, 0.14);
+  padding: 4px;
+  background: #FAF6EE !important;
+  border-radius: 1px !important;
+}
+
+.ed-img-box img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-figure:hover .ed-img-box img {
+  transform: scale(1.028);
+}
+
+/* Closing Botanical Green Band — Seamless into Footer */
+.ed-band-forest {
+  background-color: #133122 !important;
+  color: #F6F2EA !important;
+  padding: 3.2rem 0 3.4rem !important;
+}
+
+/* ==========================================================================
+   FLUID EDITORIAL SCROLL-REVEAL ANIMATIONS
+   ========================================================================== */
+.bs-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bs-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.bs-img-reveal {
+  clip-path: inset(0 0 10% 0);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bs-img-reveal.is-in {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 768px) {
+  .ed-era-nav {
+    top: 58px;
+  }
+
+  .ed-era-nav-inner {
+    justify-content: flex-start;
+    padding: 0 1rem;
+    gap: 1.05rem;
+  }
+
+  .ed-band {
+    padding: 2rem 0 !important;
+    scroll-margin-top: 108px;
+  }
+
+  .ed-band:not(.ed-band-forest) + .ed-band:not(.ed-band-forest) .ed-wrap::before {
+    margin-bottom: 1.85rem;
+  }
+
+  .ed-masthead {
+    padding: 1rem 0 1.6rem !important;
+  }
+
+  .ed-masthead .ed-wrap::after {
+    margin-top: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bs-reveal,
+  .bs-img-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
