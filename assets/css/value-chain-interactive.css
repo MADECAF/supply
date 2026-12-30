@@ -346,10 +346,13 @@
 
 @media (max-width: 768px) {
   .vc-scenic-strip {
-    margin-top: 1.25rem;
+    margin-top: 1.15rem;
   }
 
   .vc-scenic-svg {
-    height: 112px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 205;
+    min-height: 54px;
   }
 }

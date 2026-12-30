@@ -189,65 +189,114 @@
 
   const mobileLabels = ['Cover', '02', '03', '04', '05', 'Back'];
   let mobileIndex = 0;
+  let mobileTurning = false;
+  const mobileViewport = mobileCard ? mobileCard.parentElement : null;
 
-  function renderMobilePage(direction) {
+  function applyMobileCardContent(index) {
+    mobileCard.innerHTML = mobileFaces[index];
+    const isCover = index === 0;
+    const isBack = index === mobileFaces.length - 1;
+    mobileCard.classList.toggle('fb-cover', isCover);
+    mobileCard.classList.toggle('fb-back-cover', isBack);
+
+    if (mobileCounter) {
+      mobileCounter.textContent = `${mobileLabels[index] || (index + 1)} / ${mobileFaces.length}`;
+    }
+    if (mobilePrevBtn) mobilePrevBtn.disabled = index === 0;
+    if (mobileNextBtn) mobileNextBtn.disabled = index === mobileFaces.length - 1;
+
+    if (mobileDotsWrap) {
+      Array.from(mobileDotsWrap.children).forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === index);
+        dot.setAttribute('aria-current', idx === index ? 'page' : 'false');
+      });
+    }
+
+    mobileCard.querySelectorAll('[data-fb-mobile-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = parseInt(btn.getAttribute('data-fb-mobile-goto'), 10);
+        if (!Number.isNaN(target) && target !== mobileIndex) {
+          const prevIdx = mobileIndex;
+          const dir = target > mobileIndex ? 'next' : 'prev';
+          mobileIndex = Math.max(0, Math.min(mobileFaces.length - 1, target));
+          renderMobilePage(dir, prevIdx);
+        }
+      });
+    });
+  }
+
+  function renderMobilePage(direction, fromIndex) {
     if (!mobileCard || !mobileFaces.length) return;
 
-    const animClass = direction === 'next' ? 'is-turning-next' : (direction === 'prev' ? 'is-turning-prev' : '');
-    const commit = () => {
-      mobileCard.innerHTML = mobileFaces[mobileIndex];
-      const isCover = mobileIndex === 0;
-      const isBack = mobileIndex === mobileFaces.length - 1;
-      mobileCard.classList.toggle('fb-cover', isCover);
-      mobileCard.classList.toggle('fb-back-cover', isBack);
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!direction || !mobileViewport || prefersReduced || typeof fromIndex !== 'number') {
+      applyMobileCardContent(mobileIndex);
+      return;
+    }
 
-      if (mobileCounter) {
-        mobileCounter.textContent = `${mobileLabels[mobileIndex] || (mobileIndex + 1)} / ${mobileFaces.length}`;
-      }
-      if (mobilePrevBtn) mobilePrevBtn.disabled = mobileIndex === 0;
-      if (mobileNextBtn) mobileNextBtn.disabled = mobileIndex === mobileFaces.length - 1;
+    if (mobileTurning) return;
+    mobileTurning = true;
 
-      if (mobileDotsWrap) {
-        Array.from(mobileDotsWrap.children).forEach((dot, idx) => {
-          dot.classList.toggle('is-active', idx === mobileIndex);
-          dot.setAttribute('aria-current', idx === mobileIndex ? 'page' : 'false');
-        });
-      }
+    // Remove any lingering sheet
+    const oldSheet = mobileViewport.querySelector('.fb-m-turn-sheet');
+    if (oldSheet) oldSheet.remove();
 
-      mobileCard.querySelectorAll('[data-fb-mobile-goto]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = parseInt(btn.getAttribute('data-fb-mobile-goto'), 10);
-          if (!Number.isNaN(target)) {
-            const dir = target > mobileIndex ? 'next' : 'prev';
-            mobileIndex = Math.max(0, Math.min(mobileFaces.length - 1, target));
-            renderMobilePage(dir);
-          }
-        });
-      });
+    const sheet = document.createElement('div');
+    sheet.className = 'fb-m-turn-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
 
-      if (animClass) {
-        mobileCard.classList.remove('is-turning-next', 'is-turning-prev');
-      }
-    };
+    const front = document.createElement('div');
+    front.className = 'fb-m-turn-front';
+    const back = document.createElement('div');
+    back.className = 'fb-m-turn-back';
 
-    if (animClass) {
-      mobileCard.classList.add(animClass);
-      window.setTimeout(commit, 150);
+    if (direction === 'next') {
+      // Top sheet shows the departing page; underlying card immediately reveals the next page
+      front.innerHTML = mobileFaces[fromIndex];
+      if (fromIndex === 0) front.classList.add('fb-cover');
+      if (fromIndex === mobileFaces.length - 1) front.classList.add('fb-back-cover');
+      sheet.appendChild(front);
+      sheet.appendChild(back);
+      applyMobileCardContent(mobileIndex);
+      mobileViewport.appendChild(sheet);
+      void sheet.offsetWidth;
+      sheet.classList.add('anim-next');
+
+      window.setTimeout(() => {
+        sheet.remove();
+        mobileTurning = false;
+      }, 600);
     } else {
-      commit();
+      // Top sheet swings back from left spine carrying the returning page, then commits underneath
+      front.innerHTML = mobileFaces[mobileIndex];
+      if (mobileIndex === 0) front.classList.add('fb-cover');
+      if (mobileIndex === mobileFaces.length - 1) front.classList.add('fb-back-cover');
+      sheet.appendChild(front);
+      sheet.appendChild(back);
+      mobileViewport.appendChild(sheet);
+      void sheet.offsetWidth;
+      sheet.classList.add('anim-prev');
+
+      window.setTimeout(() => {
+        applyMobileCardContent(mobileIndex);
+        sheet.remove();
+        mobileTurning = false;
+      }, 600);
     }
   }
 
   function mobileGoNext() {
-    if (mobileIndex >= mobileFaces.length - 1) return;
+    if (mobileTurning || mobileIndex >= mobileFaces.length - 1) return;
+    const prevIdx = mobileIndex;
     mobileIndex += 1;
-    renderMobilePage('next');
+    renderMobilePage('next', prevIdx);
   }
 
   function mobileGoPrev() {
-    if (mobileIndex <= 0) return;
+    if (mobileTurning || mobileIndex <= 0) return;
+    const prevIdx = mobileIndex;
     mobileIndex -= 1;
-    renderMobilePage('prev');
+    renderMobilePage('prev', prevIdx);
   }
 
   if (mobileDotsWrap && mobileFaces.length) {
@@ -257,9 +306,11 @@
       dot.className = 'fb-m-dot';
       dot.setAttribute('aria-label', `Go to page ${mobileLabels[idx] || idx + 1}`);
       dot.addEventListener('click', () => {
+        if (mobileTurning || idx === mobileIndex) return;
+        const prevIdx = mobileIndex;
         const dir = idx > mobileIndex ? 'next' : 'prev';
         mobileIndex = idx;
-        renderMobilePage(dir);
+        renderMobilePage(dir, prevIdx);
       });
       mobileDotsWrap.appendChild(dot);
     });
@@ -268,7 +319,7 @@
   if (mobilePrevBtn) mobilePrevBtn.addEventListener('click', mobileGoPrev);
   if (mobileNextBtn) mobileNextBtn.addEventListener('click', mobileGoNext);
 
-  // Touch swipe detection on mobile
+  // Touch swipe + tap-to-turn detection on mobile
   if (mobileCard) {
     let touchStartX = 0;
     let touchStartY = 0;
@@ -283,7 +334,7 @@
       if (!e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx < 0) {
           mobileGoNext();
         } else {
@@ -291,6 +342,17 @@
         }
       }
     }, { passive: true });
+
+    mobileCard.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      const rect = mobileCard.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.28) {
+        mobileGoPrev();
+      } else if (relX > 0.55) {
+        mobileGoNext();
+      }
+    });
 
     renderMobilePage();
   }

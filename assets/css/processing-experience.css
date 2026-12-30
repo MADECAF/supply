@@ -573,6 +573,27 @@
   }
 }
 
+/* Mobile-only organic curved dividers between Natural / Washed / Honey */
+.proc-mobile-curve {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .proc-mobile-curve {
+    display: block;
+    width: 100%;
+    padding: 0.35rem 1.25rem;
+    background: #F3EFE6;
+    line-height: 0;
+  }
+
+  .proc-mobile-curve svg {
+    width: 100%;
+    height: 30px;
+    display: block;
+  }
+}
+
 @media (max-width: 600px) {
   .proc-wrap {
     padding: 0 1.15rem;
