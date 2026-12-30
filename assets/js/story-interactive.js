@@ -5,10 +5,10 @@
   'use strict';
 
   const USP_COPY = {
-    origin: 'Introducing Madagascar as an agricultural coffee heritage still largely unexplored on the international market.',
-    character: 'Highlighting the depth, structure and sensory potential of Malagasy Robusta beyond conventional perceptions.',
-    exploration: 'Natural, Washed and Honey preparation profiles in accessible 1 kg, 5 kg and wholesale formats.',
-    perspective: 'Bringing renewed attention to Madagascar’s coffee for forward-thinking roasters and cafés in Malaysia.',
+    origin: 'Discover an underrepresented coffee origin with distinctive terroirs.',
+    character: 'A focus on carefully selected green coffee for professional roasters.',
+    exploration: 'Explore different processing methods and their unique sensory potential.',
+    perspective: 'Coffee rooted in Madagascar’s landscapes, heritage and agricultural traditions.',
   };
 
   const AUDIENCE_COPY = {
