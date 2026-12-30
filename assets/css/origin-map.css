@@ -92,6 +92,9 @@
 /* Interactive SVG locality pins + Cinematic Map Zoom */
 .map-zoom-viewport {
   position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 4px;
 }
@@ -100,6 +103,7 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 430 / 560;
   transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -502,10 +506,18 @@
     padding: 1.25rem 0 1.75rem !important;
   }
 
+  .map-zoom-viewport {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+
   .madagascar-map-svg {
-    max-height: 320px !important;
-    width: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
     max-width: 100% !important;
+    aspect-ratio: 430 / 560;
     margin: 0 auto !important;
     display: block !important;
   }
