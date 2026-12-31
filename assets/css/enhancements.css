@@ -681,3 +681,84 @@ summary {
     filter: drop-shadow(0 0 5px rgba(232, 195, 91, 0.65));
   }
 }
+
+/* ==========================================================================
+   TEMPORARY 7-DAY EXCLUSIVE OFFER BANNER (COFFEE SAMPLES / #catalogue)
+   ========================================================================== */
+.samples-promo-banner {
+  width: 100%;
+  margin: 0 auto 1.75rem;
+  padding: 1.25rem 1.75rem;
+  background-color: #363F32;
+  color: #F3EEE5;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+.samples-promo-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #F3EEE5;
+  margin: 0 0 0.45rem;
+  line-height: 1.25;
+  display: inline-block;
+  animation: promoOfferBlink 1.85s ease-in-out infinite;
+}
+
+@keyframes promoOfferBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+.samples-promo-copy {
+  max-width: 68ch;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: #F3EEE5;
+  margin: 0 auto 0.45rem;
+}
+
+.samples-promo-dates {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #E8D5B5;
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .samples-promo-banner {
+    padding: 1.05rem 1.1rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .samples-promo-title {
+    font-size: 1.08rem;
+    margin-bottom: 0.38rem;
+  }
+
+  .samples-promo-copy {
+    font-size: 0.84rem;
+    line-height: 1.52;
+    margin-bottom: 0.42rem;
+  }
+
+  .samples-promo-dates {
+    font-size: 0.77rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samples-promo-title {
+    animation: none;
+  }
+}
